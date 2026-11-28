@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#0A5C36">
     <script>
         (function () {
-            var META_COLORS = { green: '#0A5C36', teal: '#0D4F54', burgundy: '#7F1D1D' };
+            var META_COLORS = { green: '#0A5C36', teal: '#0D4F54', burgundy: '#7F1D1D', rose: '#BE185D' };
             var saved = 'green';
             try {
                 var stored = window.localStorage && window.localStorage.getItem('nour_ui_theme');
@@ -276,6 +276,85 @@
             --footer-copy: #FDECEF;
         }
 
+        [data-theme="rose"] {
+            --primary: #BE185D;
+            --primary-dark: #831843;
+            --primary-deep: #500724;
+            --gold: #EAB308;
+            --gold-light: #FDE68A;
+            --bg-light: #FEF5F9;
+            --page-bg: linear-gradient(180deg, #FBE7F0 0%, #FEF5F9 50%, #F7DFEB 100%);
+            --surface: #FFFBFD;
+            --surface-hover: #FDF2F8;
+            --text-dark: #500724;
+            --text-muted: #701A3E;
+            --placeholder-color: #8A3358;
+            --border-subtle: rgba(190, 24, 93, 0.18);
+            --border-strong: rgba(190, 24, 93, 0.34);
+            --border-soft: #F3B8D2;
+            --card-shadow: 0 4px 16px rgba(80, 7, 36, 0.08);
+            --card-shadow-hover: 0 8px 24px rgba(80, 7, 36, 0.14);
+            --header-bg: linear-gradient(160deg, #831843 0%, #BE185D 52%, #DB2777 100%);
+            --header-shadow: 0 10px 30px rgba(80, 7, 36, 0.24);
+            --header-sub: #FDF2F8;
+            --dark-text-shadow: 0 1px 3px rgba(80, 7, 36, 0.55);
+            --dark-sub-shadow: 0 1px 2px rgba(80, 7, 36, 0.35);
+            --gold-text-shadow: 0 1px 4px rgba(80, 7, 36, 0.65);
+            --glass-dark: rgba(80, 7, 36, 0.36);
+            --glass-meta: rgba(80, 7, 36, 0.36);
+            --gold-border: rgba(234, 179, 8, 0.50);
+            --gold-border-soft: rgba(234, 179, 8, 0.40);
+            --gold-border-hover: rgba(253, 230, 138, 0.80);
+            --gold-glow: rgba(234, 179, 8, 0.18);
+            --gold-grid: rgba(234, 179, 8, 0.05);
+            --nav-bg: rgba(251, 231, 240, 0.96);
+            --nav-border: #F3B8D2;
+            --nav-inner-bg: rgba(190, 24, 93, 0.08);
+            --nav-active-bg: #BE185D;
+            --nav-active-shadow: 0 3px 10px rgba(190, 24, 93, 0.28);
+            --btn-bg: linear-gradient(135deg, #BE185D, #DB2777);
+            --btn-bg-hover: linear-gradient(135deg, #831843, #BE185D);
+            --btn-shadow: 0 3px 10px rgba(80, 7, 36, 0.22);
+            --banner-bg: #FCECF4;
+            --banner-border: #F3B8D2;
+            --stat-banner-bg: linear-gradient(135deg, #831843 0%, #BE185D 55%, #DB2777 100%);
+            --stat-pill-bg: #FDF0F6;
+            --stat-pill-hover: #FADEEB;
+            --stat-num-color: #BE185D;
+            --portal-card-bg: linear-gradient(135deg, #831843 0%, #BE185D 55%, #DB2777 100%);
+            --tile-top-border: #BE185D;
+            --tile-icon-1-bg: #FCE7F3;
+            --tile-icon-1-color: #BE185D;
+            --tile-icon-1-border: rgba(190, 24, 93, 0.22);
+            --tile-icon-2-bg: #FEF7E6;
+            --tile-icon-2-color: #B45309;
+            --tile-icon-2-border: rgba(180, 83, 9, 0.26);
+            --grievance-bg: #FFFBEB;
+            --grievance-bg-hover: #FEF3C7;
+            --grievance-border: #FDE68A;
+            --grievance-border-hover: #FCD34D;
+            --grievance-accent: #B45309;
+            --grievance-accent-hover: #92400E;
+            --grievance-title: #78350F;
+            --grievance-desc: #6B3F15;
+            --grievance-shadow: 0 5px 16px rgba(180, 83, 9, 0.10);
+            --ai-card-bg: linear-gradient(135deg, #500724 0%, #831843 55%, #BE185D 100%);
+            --ai-card-bg-2: linear-gradient(135deg, #47061F 0%, #78153C 55%, #AE1554 100%);
+            --ai-card-bg-3: linear-gradient(135deg, #5A092A 0%, #8F1B4A 55%, #C91D64 100%);
+            --office-bg: #FFFBEB;
+            --office-bg-hover: #FEF3C7;
+            --office-border: #EAB308;
+            --office-icon-color: #A16207;
+            --council-bg: #FCE7F3;
+            --council-bg-hover: #FBCFE8;
+            --council-border: #BE185D;
+            --coord-bg: linear-gradient(135deg, #44051E, #7A143D);
+            --region-bg: linear-gradient(135deg, #9D174D 0%, #BE185D 60%, #DB2777 100%);
+            --region-bg-hover: linear-gradient(135deg, #831843 0%, #9D174D 60%, #BE185D 100%);
+            --footer-bg: linear-gradient(135deg, #500724 0%, #831843 100%);
+            --footer-copy: #FCE7F3;
+        }
+
         html {
             scroll-behavior: smooth;
             max-width: 100%;
@@ -303,7 +382,7 @@
             transition: background 0.3s ease, color 0.3s ease;
         }
 
-        /* رأس الصفحة الوطني الرسمي المتكيّف مع السمات الثلاث */
+        /* رأس الصفحة الوطني الرسمي المتكيّف مع السمات الأربع */
         header {
             background: var(--header-bg);
             color: #ffffff;
@@ -329,36 +408,37 @@
             pointer-events: none;
         }
 
-        /* كبسولة مبدّل الألوان الزجاجية في الزاوية العليا المقابلة لشارة متصل */
+        /* كبسولة مبدّل الألوان الزجاجية الهادئة والمضغوطة في الزاوية العليا المقابلة لشارة متصل */
         .theme-switcher-capsule {
             position: absolute;
-            top: 10px;
+            top: 12px;
             right: 12px;
             z-index: 6;
             display: inline-flex;
             align-items: center;
             gap: 6px;
             padding: 4px 8px;
-            background: rgba(0, 0, 0, 0.22);
-            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(0, 0, 0, 0.20);
+            border: 1px solid rgba(255, 255, 255, 0.22);
             border-radius: 999px;
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
         }
 
         .theme-switcher-icon {
-            color: #FCD34D;
-            font-size: 11.5px;
-            margin-left: 1px;
+            width: 13px;
+            height: 13px;
+            display: block;
+            flex-shrink: 0;
             pointer-events: none;
         }
 
         .theme-dot-btn {
-            width: 22px;
-            height: 22px;
+            width: 14px;
+            height: 14px;
             border-radius: 50%;
-            border: 1.5px solid rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.58);
             padding: 0;
             cursor: pointer;
             position: relative;
@@ -366,20 +446,23 @@
             transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
 
-        /* توسيع مساحة اللمس غير المرئية لراحة الإصبع على الهاتف */
+        /* توسيع مساحة اللمس غير المرئية دون تضخيم القطر البصري للدوائر */
         .theme-dot-btn::after {
             content: "";
             position: absolute;
-            inset: -6px;
-            border-radius: 50%;
+            top: -8px;
+            bottom: -8px;
+            left: -3px;
+            right: -3px;
+            border-radius: 999px;
         }
 
         .theme-dot-btn:hover {
-            transform: scale(1.1);
+            transform: scale(1.08);
         }
 
         .theme-dot-btn:focus-visible {
-            outline: 2px solid #FFFFFF;
+            outline: 1.5px solid #FFFFFF;
             outline-offset: 2px;
         }
 
@@ -395,11 +478,15 @@
             background: #9F1239;
         }
 
+        .theme-dot-btn.swatch-rose {
+            background: #DB2777;
+        }
+
         .theme-dot-btn.is-active,
         .theme-dot-btn[aria-pressed="true"] {
-            transform: scale(1.15);
+            transform: scale(1.12);
             border-color: #FFFFFF;
-            box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #FCD34D;
+            box-shadow: 0 0 0 1.5px #FFFFFF, 0 0 0 3px rgba(255, 255, 255, 0.35);
         }
 
         .header-inner {
@@ -3223,10 +3310,17 @@
     <!-- الترويسة والشعار مع مؤشر حالة الاتصال ومُبدّل الألوان الزجاجي -->
     <header>
         <div id="nour-theme-switcher" class="theme-switcher-capsule" role="group" aria-label="تغيير مظهر المنصة">
-            <i class="fas fa-palette theme-switcher-icon" aria-hidden="true"></i>
+            <svg class="theme-switcher-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="13.5" cy="6.5" r=".5" fill="rgba(255, 255, 255, 0.85)"></circle>
+                <circle cx="17.5" cy="10.5" r=".5" fill="rgba(255, 255, 255, 0.85)"></circle>
+                <circle cx="8.5" cy="7.5" r=".5" fill="rgba(255, 255, 255, 0.85)"></circle>
+                <circle cx="6.5" cy="12.5" r=".5" fill="rgba(255, 255, 255, 0.85)"></circle>
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+            </svg>
             <button type="button" class="theme-dot-btn swatch-green is-active" data-theme-choice="green" title="الأخضر الرسمي" aria-label="المظهر الأخضر الرسمي" aria-pressed="true"></button>
             <button type="button" class="theme-dot-btn swatch-teal" data-theme-choice="teal" title="التركوازي البترولي" aria-label="المظهر التركوازي البترولي" aria-pressed="false"></button>
             <button type="button" class="theme-dot-btn swatch-burgundy" data-theme-choice="burgundy" title="العنابي النضالي" aria-label="المظهر العنابي النضالي" aria-pressed="false"></button>
+            <button type="button" class="theme-dot-btn swatch-rose" data-theme-choice="rose" title="الوردي الأنيق" aria-label="المظهر الوردي الأنيق" aria-pressed="false"></button>
         </div>
         <div id="connection-status-bar" class="connection-status-bar is-online" role="status" aria-live="polite">
             <span class="connection-status-dot" aria-hidden="true"></span>
@@ -15385,7 +15479,8 @@ ${tailoredPoints.map((pt, i) => `${i + 1}) ${pt}`).join('\n')}
             var THEME_META_COLORS = {
                 green: '#0A5C36',
                 teal: '#0D4F54',
-                burgundy: '#7F1D1D'
+                burgundy: '#7F1D1D',
+                rose: '#BE185D'
             };
 
             function applyTheme(themeName, persist) {
