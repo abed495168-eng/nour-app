@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="green">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +7,20 @@
     
     <!-- إعدادات تطبيق الويب التقدمي (PWA) -->
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#7F1D1D">
+    <meta name="theme-color" content="#0A5C36">
+    <script>
+        (function () {
+            var META_COLORS = { green: '#0A5C36', teal: '#0D4F54', burgundy: '#7F1D1D' };
+            var saved = 'green';
+            try {
+                var stored = window.localStorage && window.localStorage.getItem('nour_ui_theme');
+                if (stored && META_COLORS[stored]) saved = stored;
+            } catch (e) {}
+            document.documentElement.setAttribute('data-theme', saved);
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', META_COLORS[saved]);
+        })();
+    </script>
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="نور">
@@ -22,19 +35,245 @@
     <!-- مكتبة توليد ملفات PDF الحقيقية (html2pdf.js) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <style>
-        :root {
+        /* ============================================================== */
+        /* نظام السمات الثلاث عالية التباين (الأخضر الرسمي | التركوازي البترولي | العنابي النضالي) */
+        /* ============================================================== */
+        :root,
+        [data-theme="green"] {
+            --primary: #0A5C36;
+            --primary-dark: #052E16;
+            --primary-deep: #042213;
+            --gold: #D4AF37;
+            --gold-light: #FFE066;
+            --bg-light: #EEF6F1;
+            --page-bg: linear-gradient(180deg, #DFEEE5 0%, #EEF6F1 50%, #DCECE2 100%);
+            --surface: #F6FBF8;
+            --surface-hover: #ECF6F0;
+            --text-dark: #052E16;
+            --text-muted: #1B4332;
+            --placeholder-color: #2D5A43;
+            --border-subtle: rgba(10, 92, 54, 0.18);
+            --border-strong: rgba(10, 92, 54, 0.34);
+            --border-soft: #A7D3B9;
+            --card-shadow: 0 4px 16px rgba(5, 46, 22, 0.08);
+            --card-shadow-hover: 0 8px 24px rgba(5, 46, 22, 0.14);
+            --header-bg: linear-gradient(160deg, #05381F 0%, #0A5C36 52%, #0F7546 100%);
+            --header-shadow: 0 10px 30px rgba(5, 56, 31, 0.24);
+            --header-sub: #ECFDF5;
+            --dark-text-shadow: 0 1px 3px rgba(4, 34, 19, 0.55);
+            --dark-sub-shadow: 0 1px 2px rgba(4, 34, 19, 0.35);
+            --gold-text-shadow: 0 1px 4px rgba(4, 34, 19, 0.65);
+            --glass-dark: rgba(4, 34, 19, 0.36);
+            --glass-meta: rgba(4, 34, 19, 0.38);
+            --gold-border: rgba(212, 175, 55, 0.50);
+            --gold-border-soft: rgba(212, 175, 55, 0.40);
+            --gold-border-hover: rgba(255, 224, 102, 0.80);
+            --gold-glow: rgba(212, 175, 55, 0.18);
+            --gold-grid: rgba(212, 175, 55, 0.05);
+            --nav-bg: rgba(223, 238, 229, 0.96);
+            --nav-border: #A7D3B9;
+            --nav-inner-bg: rgba(10, 92, 54, 0.08);
+            --nav-active-bg: #0A5C36;
+            --nav-active-shadow: 0 3px 10px rgba(10, 92, 54, 0.28);
+            --btn-bg: linear-gradient(135deg, #0A5C36, #0F7546);
+            --btn-bg-hover: linear-gradient(135deg, #05381F, #0A5C36);
+            --btn-shadow: 0 3px 10px rgba(5, 56, 31, 0.22);
+            --banner-bg: #E5F3EB;
+            --banner-border: #9DCFB1;
+            --stat-banner-bg: linear-gradient(135deg, #05381F 0%, #0A5C36 55%, #0F7546 100%);
+            --stat-pill-bg: #E7F4EC;
+            --stat-pill-hover: #D7ECDF;
+            --stat-num-color: #0A5C36;
+            --portal-card-bg: linear-gradient(135deg, #063F24 0%, #0A5C36 55%, #0F7546 100%);
+            --tile-top-border: #0F7546;
+            --tile-icon-1-bg: #E2F3E9;
+            --tile-icon-1-color: #0A5C36;
+            --tile-icon-1-border: rgba(10, 92, 54, 0.22);
+            --tile-icon-2-bg: #FEF6E4;
+            --tile-icon-2-color: #B45309;
+            --tile-icon-2-border: rgba(180, 83, 9, 0.26);
+            --grievance-bg: #FDF2F2;
+            --grievance-bg-hover: #FEE2E2;
+            --grievance-border: #FECACA;
+            --grievance-border-hover: #FCA5A5;
+            --grievance-accent: #991B1B;
+            --grievance-accent-hover: #7F1D1D;
+            --grievance-title: #881337;
+            --grievance-desc: #4C1D24;
+            --grievance-shadow: 0 5px 16px rgba(153, 27, 27, 0.10);
+            --ai-card-bg: linear-gradient(135deg, #042917 0%, #084829 55%, #0D6B3E 100%);
+            --ai-card-bg-2: linear-gradient(135deg, #032213 0%, #073E23 55%, #0B5E36 100%);
+            --ai-card-bg-3: linear-gradient(135deg, #05301B 0%, #0A5230 55%, #107646 100%);
+            --office-bg: #FBF6E9;
+            --office-bg-hover: #F6EDD6;
+            --office-border: #D4AF37;
+            --office-icon-color: #9A7420;
+            --council-bg: #E7F4EC;
+            --council-bg-hover: #D7ECDF;
+            --council-border: #0F7546;
+            --coord-bg: linear-gradient(135deg, #031F11, #094527);
+            --region-bg: linear-gradient(135deg, #09522F 0%, #0E693D 60%, #127A48 100%);
+            --region-bg-hover: linear-gradient(135deg, #063E23 0%, #0B5632 60%, #0E693D 100%);
+            --footer-bg: linear-gradient(135deg, #042917 0%, #084829 100%);
+            --footer-copy: #D7F2E3;
+        }
+
+        [data-theme="teal"] {
+            --primary: #0D4F54;
+            --primary-dark: #042F2E;
+            --primary-deep: #021C1E;
+            --gold: #F59E0B;
+            --gold-light: #FCD34D;
+            --bg-light: #EAF6F6;
+            --page-bg: linear-gradient(180deg, #D9EFEF 0%, #EAF6F6 50%, #D5ECEC 100%);
+            --surface: #F7FCFC;
+            --surface-hover: #EDF8F8;
+            --text-dark: #042F2E;
+            --text-muted: #1E4E52;
+            --placeholder-color: #2B5B5E;
+            --border-subtle: rgba(13, 79, 84, 0.18);
+            --border-strong: rgba(13, 79, 84, 0.34);
+            --border-soft: #99D5D2;
+            --card-shadow: 0 4px 16px rgba(4, 47, 46, 0.08);
+            --card-shadow-hover: 0 8px 24px rgba(4, 47, 46, 0.14);
+            --header-bg: linear-gradient(160deg, #042F2E 0%, #0D4F54 52%, #0F766E 100%);
+            --header-shadow: 0 10px 30px rgba(4, 47, 46, 0.24);
+            --header-sub: #ECFEFF;
+            --dark-text-shadow: 0 1px 3px rgba(2, 28, 30, 0.55);
+            --dark-sub-shadow: 0 1px 2px rgba(2, 28, 30, 0.35);
+            --gold-text-shadow: 0 1px 4px rgba(2, 28, 30, 0.65);
+            --glass-dark: rgba(2, 28, 30, 0.38);
+            --glass-meta: rgba(4, 47, 46, 0.40);
+            --gold-border: rgba(245, 158, 11, 0.50);
+            --gold-border-soft: rgba(245, 158, 11, 0.38);
+            --gold-border-hover: rgba(252, 211, 77, 0.80);
+            --gold-glow: rgba(245, 158, 11, 0.18);
+            --gold-grid: rgba(245, 158, 11, 0.05);
+            --nav-bg: rgba(217, 239, 239, 0.96);
+            --nav-border: #99D5D2;
+            --nav-inner-bg: rgba(13, 79, 84, 0.08);
+            --nav-active-bg: #0D4F54;
+            --nav-active-shadow: 0 3px 10px rgba(13, 79, 84, 0.28);
+            --btn-bg: linear-gradient(135deg, #0D4F54, #0F766E);
+            --btn-bg-hover: linear-gradient(135deg, #06393A, #0D4F54);
+            --btn-shadow: 0 3px 10px rgba(4, 47, 46, 0.22);
+            --banner-bg: #E3F4F3;
+            --banner-border: #8AC9C6;
+            --stat-banner-bg: linear-gradient(135deg, #06393A 0%, #0D4F54 55%, #0F766E 100%);
+            --stat-pill-bg: #E6F5F4;
+            --stat-pill-hover: #D7EEEC;
+            --stat-num-color: #0D4F54;
+            --portal-card-bg: linear-gradient(135deg, #083D41 0%, #0D4F54 55%, #115E59 100%);
+            --tile-top-border: #0F766E;
+            --tile-icon-1-bg: #E0F2F1;
+            --tile-icon-1-color: #0D4F54;
+            --tile-icon-1-border: rgba(13, 79, 84, 0.22);
+            --tile-icon-2-bg: #FEF3C7;
+            --tile-icon-2-color: #B45309;
+            --tile-icon-2-border: rgba(180, 83, 9, 0.26);
+            --grievance-bg: #FDF2F2;
+            --grievance-bg-hover: #FEE2E2;
+            --grievance-border: #FECACA;
+            --grievance-border-hover: #FCA5A5;
+            --grievance-accent: #991B1B;
+            --grievance-accent-hover: #7F1D1D;
+            --grievance-title: #881337;
+            --grievance-desc: #4C1D24;
+            --grievance-shadow: 0 5px 16px rgba(153, 27, 27, 0.10);
+            --ai-card-bg: linear-gradient(135deg, #032426 0%, #0A3E44 55%, #0F6964 100%);
+            --ai-card-bg-2: linear-gradient(135deg, #021E20 0%, #08373C 55%, #0D5D59 100%);
+            --ai-card-bg-3: linear-gradient(135deg, #04292B 0%, #0C464C 55%, #11756F 100%);
+            --office-bg: #FFFBEB;
+            --office-bg-hover: #FEF3C7;
+            --office-border: #D97706;
+            --office-icon-color: #B45309;
+            --council-bg: #E6F5F4;
+            --council-bg-hover: #D7EEEC;
+            --council-border: #0F766E;
+            --coord-bg: linear-gradient(135deg, #021C1E, #093B40);
+            --region-bg: linear-gradient(135deg, #094549 0%, #0E6460 60%, #117A72 100%);
+            --region-bg-hover: linear-gradient(135deg, #063538 0%, #0B524F 60%, #0E6460 100%);
+            --footer-bg: linear-gradient(135deg, #032426 0%, #0A3E44 100%);
+            --footer-copy: #D1F2F1;
+        }
+
+        [data-theme="burgundy"] {
             --primary: #881337;
             --primary-dark: #4C0519;
             --primary-deep: #2A040F;
             --gold: #D4AF37;
             --gold-light: #FFE066;
             --bg-light: #FCF6F7;
+            --page-bg: linear-gradient(180deg, #F8ECEE 0%, #FCF6F7 50%, #F5E6E9 100%);
             --surface: #FFFDFD;
+            --surface-hover: #FDF5F7;
             --text-dark: #3B0715;
             --text-muted: #5C2434;
+            --placeholder-color: #6B3B48;
             --border-subtle: rgba(136, 19, 55, 0.16);
+            --border-strong: rgba(136, 19, 55, 0.34);
+            --border-soft: #E5B8C2;
             --card-shadow: 0 4px 16px rgba(76, 5, 25, 0.08);
             --card-shadow-hover: 0 8px 24px rgba(76, 5, 25, 0.14);
+            --header-bg: linear-gradient(160deg, #4C0519 0%, #7F1D1D 50%, #9F1239 100%);
+            --header-shadow: 0 10px 30px rgba(76, 5, 25, 0.24);
+            --header-sub: #FFF5F7;
+            --dark-text-shadow: 0 1px 3px rgba(42, 4, 15, 0.55);
+            --dark-sub-shadow: 0 1px 2px rgba(42, 4, 15, 0.35);
+            --gold-text-shadow: 0 1px 4px rgba(42, 4, 15, 0.65);
+            --glass-dark: rgba(42, 4, 15, 0.36);
+            --glass-meta: rgba(42, 4, 15, 0.36);
+            --gold-border: rgba(212, 175, 55, 0.50);
+            --gold-border-soft: rgba(212, 175, 55, 0.40);
+            --gold-border-hover: rgba(255, 224, 102, 0.80);
+            --gold-glow: rgba(212, 175, 55, 0.18);
+            --gold-grid: rgba(212, 175, 55, 0.05);
+            --nav-bg: rgba(248, 234, 237, 0.96);
+            --nav-border: #E5B8C2;
+            --nav-inner-bg: rgba(136, 19, 55, 0.08);
+            --nav-active-bg: #881337;
+            --nav-active-shadow: 0 3px 10px rgba(136, 19, 55, 0.28);
+            --btn-bg: linear-gradient(135deg, #7F1D1D, #9F1239);
+            --btn-bg-hover: linear-gradient(135deg, #5B0A20, #881337);
+            --btn-shadow: 0 3px 10px rgba(76, 5, 25, 0.22);
+            --banner-bg: #FDF2F4;
+            --banner-border: #E5B8C2;
+            --stat-banner-bg: linear-gradient(135deg, #5B0A20 0%, #881337 55%, #A3163B 100%);
+            --stat-pill-bg: #FAF0F2;
+            --stat-pill-hover: #F4E2E6;
+            --stat-num-color: #7F1D1D;
+            --portal-card-bg: linear-gradient(135deg, #6B0F26 0%, #881337 55%, #9F1239 100%);
+            --tile-top-border: #881337;
+            --tile-icon-1-bg: #FBECEF;
+            --tile-icon-1-color: #881337;
+            --tile-icon-1-border: rgba(136, 19, 55, 0.22);
+            --tile-icon-2-bg: #FEF7E6;
+            --tile-icon-2-color: #B45309;
+            --tile-icon-2-border: rgba(180, 83, 9, 0.26);
+            --grievance-bg: #FFFBEB;
+            --grievance-bg-hover: #FEF3C7;
+            --grievance-border: #FDE68A;
+            --grievance-border-hover: #FCD34D;
+            --grievance-accent: #B45309;
+            --grievance-accent-hover: #92400E;
+            --grievance-title: #78350F;
+            --grievance-desc: #6B3F15;
+            --grievance-shadow: 0 5px 16px rgba(180, 83, 9, 0.10);
+            --ai-card-bg: linear-gradient(135deg, #3B0615 0%, #6D0E2B 55%, #8F1537 100%);
+            --ai-card-bg-2: linear-gradient(135deg, #350513 0%, #640C27 55%, #841333 100%);
+            --ai-card-bg-3: linear-gradient(135deg, #420819 0%, #75102E 55%, #96173B 100%);
+            --office-bg: #FBF6E9;
+            --office-bg-hover: #F6EDD6;
+            --office-border: #D4AF37;
+            --office-icon-color: #9A7420;
+            --council-bg: #FBECEF;
+            --council-bg-hover: #F5DDE3;
+            --council-border: #881337;
+            --coord-bg: linear-gradient(135deg, #2A040F, #590D22);
+            --region-bg: linear-gradient(135deg, #6E0D28 0%, #8E1638 60%, #A61C43 100%);
+            --region-bg-hover: linear-gradient(135deg, #54091E 0%, #76112E 60%, #8E1638 100%);
+            --footer-bg: linear-gradient(135deg, #3B0615 0%, #590D22 100%);
+            --footer-copy: #FDECEF;
         }
 
         html {
@@ -51,7 +290,7 @@
         }
 
         body {
-            background: linear-gradient(180deg, #F8ECEE 0%, #FCF6F7 50%, #F5E6E9 100%);
+            background: var(--page-bg);
             background-attachment: fixed;
             color: var(--text-dark);
             min-height: 100vh;
@@ -61,20 +300,22 @@
             flex-direction: column;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
+            transition: background 0.3s ease, color 0.3s ease;
         }
 
-        /* رأس الصفحة الوطني الرسمي بالعنابي الملكي النضالي والذهبي الفاخر */
+        /* رأس الصفحة الوطني الرسمي المتكيّف مع السمات الثلاث */
         header {
-            background: linear-gradient(160deg, #4C0519 0%, #7F1D1D 50%, #9F1239 100%);
+            background: var(--header-bg);
             color: #ffffff;
             text-align: center;
-            padding: 40px 18px 46px;
-            border-bottom: 2px solid #D4AF37;
+            padding: 48px 18px 46px;
+            border-bottom: 2px solid var(--gold);
             border-bottom-left-radius: 28px;
             border-bottom-right-radius: 28px;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(76, 5, 25, 0.24);
+            box-shadow: var(--header-shadow);
+            transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         header::before {
@@ -82,10 +323,83 @@
             position: absolute;
             inset: 0;
             background-image:
-                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.18) 0%, transparent 58%),
-                repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.05) 0, rgba(212, 175, 55, 0.05) 1px, transparent 1px, transparent 22px),
-                repeating-linear-gradient(-45deg, rgba(212, 175, 55, 0.05) 0, rgba(212, 175, 55, 0.05) 1px, transparent 1px, transparent 22px);
+                radial-gradient(circle at 50% 0%, var(--gold-glow) 0%, transparent 58%),
+                repeating-linear-gradient(45deg, var(--gold-grid) 0, var(--gold-grid) 1px, transparent 1px, transparent 22px),
+                repeating-linear-gradient(-45deg, var(--gold-grid) 0, var(--gold-grid) 1px, transparent 1px, transparent 22px);
             pointer-events: none;
+        }
+
+        /* كبسولة مبدّل الألوان الزجاجية في الزاوية العليا المقابلة لشارة متصل */
+        .theme-switcher-capsule {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            z-index: 6;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            background: rgba(0, 0, 0, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 999px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+        }
+
+        .theme-switcher-icon {
+            color: #FCD34D;
+            font-size: 11.5px;
+            margin-left: 1px;
+            pointer-events: none;
+        }
+
+        .theme-dot-btn {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.72);
+            padding: 0;
+            cursor: pointer;
+            position: relative;
+            flex-shrink: 0;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        /* توسيع مساحة اللمس غير المرئية لراحة الإصبع على الهاتف */
+        .theme-dot-btn::after {
+            content: "";
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+        }
+
+        .theme-dot-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .theme-dot-btn:focus-visible {
+            outline: 2px solid #FFFFFF;
+            outline-offset: 2px;
+        }
+
+        .theme-dot-btn.swatch-green {
+            background: #0F7546;
+        }
+
+        .theme-dot-btn.swatch-teal {
+            background: #0F766E;
+        }
+
+        .theme-dot-btn.swatch-burgundy {
+            background: #9F1239;
+        }
+
+        .theme-dot-btn.is-active,
+        .theme-dot-btn[aria-pressed="true"] {
+            transform: scale(1.15);
+            border-color: #FFFFFF;
+            box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #FCD34D;
         }
 
         .header-inner {
@@ -99,11 +413,12 @@
             width: 76px;
             height: 76px;
             border-radius: 50%;
-            border: 2.5px solid #D4AF37;
+            border: 2.5px solid var(--gold);
             object-fit: cover;
             background: #ffffff;
             margin-bottom: 10px;
-            box-shadow: 0 6px 20px rgba(42, 4, 15, 0.34), 0 0 0 5px rgba(212, 175, 55, 0.16);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.30), 0 0 0 5px var(--gold-glow);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         header h1 {
@@ -113,14 +428,14 @@
             margin-bottom: 4px;
             letter-spacing: -0.01em;
             text-wrap: balance;
-            text-shadow: 0 1px 3px rgba(42, 4, 15, 0.55);
+            text-shadow: var(--dark-text-shadow);
         }
 
         header p {
             font-size: 13px;
-            color: #FFF5F7;
+            color: var(--header-sub);
             font-weight: 600;
-            text-shadow: 0 1px 2px rgba(42, 4, 15, 0.35);
+            text-shadow: var(--dark-sub-shadow);
         }
 
         .container {
@@ -144,28 +459,43 @@
             padding: 18px;
             margin-bottom: 16px;
             box-shadow: var(--card-shadow);
+            transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .card-title {
             font-size: 15.5px;
             font-weight: 800;
-            color: #3B0715;
+            color: var(--text-dark);
             margin-bottom: 14px;
             display: flex;
             align-items: center;
             gap: 8px;
-            border-bottom: 1px solid rgba(136, 19, 55, 0.12);
+            border-bottom: 1px solid var(--border-subtle);
             padding-bottom: 10px;
+            transition: color 0.3s ease, border-color 0.3s ease;
         }
 
         .card-title i {
             color: var(--primary);
+            transition: color 0.3s ease;
+        }
+
+        .stat-auto-badge {
+            font-size: 11px;
+            margin-right: auto;
+            color: var(--primary);
+            background: var(--banner-bg);
+            border: 1px solid var(--banner-border);
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-weight: 700;
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
         }
 
         /* شريط تحميل التطبيق الرسمي المضغوط (Compact Banner) */
         .app-download-card {
-            background: #FDF2F4;
-            border: 1px solid #E5B8C2;
+            background: var(--banner-bg);
+            border: 1px solid var(--banner-border);
             border-radius: 15px;
             padding: 10px 13px;
             margin-bottom: 14px;
@@ -176,6 +506,7 @@
             gap: 10px;
             text-align: right;
             position: relative;
+            transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .app-banner-lead {
@@ -191,13 +522,14 @@
             height: 38px;
             border-radius: 11px;
             background: #FFFFFF;
-            border: 1px solid rgba(136, 19, 55, 0.24);
-            color: #881337;
+            border: 1px solid var(--border-subtle);
+            color: var(--primary);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 18px;
             flex-shrink: 0;
+            transition: color 0.3s ease, border-color 0.3s ease;
         }
 
         .app-banner-text {
@@ -207,24 +539,26 @@
         .app-banner-title {
             font-size: 13px;
             font-weight: 800;
-            color: #3B0715;
+            color: var(--text-dark);
             line-height: 1.3;
+            transition: color 0.3s ease;
         }
 
         .app-banner-sub {
             font-size: 11px;
-            color: #5C2434;
+            color: var(--text-muted);
             font-weight: 600;
             margin-top: 1px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            transition: color 0.3s ease;
         }
 
         .btn-download-app {
-            background: linear-gradient(135deg, #7F1D1D, #9F1239);
+            background: var(--btn-bg);
             color: #ffffff;
-            border: 1px solid rgba(212, 175, 55, 0.55);
+            border: 1px solid var(--gold-border);
             padding: 9px 14px;
             border-radius: 10px;
             font-weight: 800;
@@ -237,45 +571,46 @@
             white-space: nowrap;
             flex-shrink: 0;
             min-height: 38px;
-            box-shadow: 0 3px 10px rgba(76, 5, 25, 0.22);
-            transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+            box-shadow: var(--btn-shadow);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.3s ease, border-color 0.3s ease;
         }
 
         .btn-download-app:hover {
-            background: linear-gradient(135deg, #5B0A20, #881337);
+            background: var(--btn-bg-hover);
             transform: translateY(-1px);
-            box-shadow: 0 6px 14px rgba(76, 5, 25, 0.30);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.24);
             color: #ffffff;
         }
 
         /* تنسيقات لوحة الإحصائيات التلقائية */
         .stat-total-banner {
-            background: linear-gradient(135deg, #5B0A20 0%, #881337 55%, #A3163B 100%);
-            border: 1px solid rgba(212, 175, 55, 0.50);
+            background: var(--stat-banner-bg);
+            border: 1px solid var(--gold-border);
             border-radius: 14px;
             padding: 14px 12px;
             text-align: center;
             color: #ffffff;
             margin-bottom: 12px;
-            box-shadow: 0 6px 18px rgba(76, 5, 25, 0.20);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
             position: relative;
             overflow: hidden;
+            transition: background 0.3s ease, border-color 0.3s ease;
         }
 
         .stat-total-banner::after {
             content: "";
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at 20% 0%, rgba(255, 224, 102, 0.18), transparent 60%);
+            background: radial-gradient(circle at 20% 0%, var(--gold-glow), transparent 60%);
             pointer-events: none;
         }
 
         .stat-total-title {
             font-size: 12.5px;
-            color: #FFF5F7;
+            color: var(--header-sub);
             margin-bottom: 4px;
             font-weight: 600;
-            text-shadow: 0 1px 2px rgba(42, 4, 15, 0.40);
+            text-shadow: var(--dark-sub-shadow);
             position: relative;
             z-index: 1;
         }
@@ -283,13 +618,14 @@
         .stat-total-num {
             font-size: 30px;
             font-weight: 800;
-            color: #FFE066;
+            color: var(--gold-light);
             letter-spacing: 0.5px;
             font-variant-numeric: tabular-nums;
-            text-shadow: 0 1px 4px rgba(42, 4, 15, 0.65);
+            text-shadow: var(--gold-text-shadow);
             position: relative;
             z-index: 1;
             line-height: 1.2;
+            transition: color 0.3s ease;
         }
 
         .stats-subgrid {
@@ -299,31 +635,33 @@
         }
 
         .stat-pill {
-            background: #FAF0F2;
-            border: 1px solid rgba(136, 19, 55, 0.16);
+            background: var(--stat-pill-bg);
+            border: 1px solid var(--border-subtle);
             border-radius: 12px;
             padding: 10px 6px;
             text-align: center;
-            transition: border-color 0.2s ease, background-color 0.2s ease;
+            transition: border-color 0.3s ease, background 0.3s ease;
         }
 
         .stat-pill:hover {
-            border-color: rgba(212, 175, 55, 0.65);
-            background: #F4E2E6;
+            border-color: var(--gold-border);
+            background: var(--stat-pill-hover);
         }
 
         .stat-pill-label {
             font-size: 11px;
-            color: #5C2434;
+            color: var(--text-muted);
             font-weight: 600;
             margin-bottom: 4px;
+            transition: color 0.3s ease;
         }
 
         .stat-pill-num {
             font-size: 18.5px;
             font-weight: 800;
-            color: #7F1D1D;
+            color: var(--stat-num-color);
             font-variant-numeric: tabular-nums;
+            transition: color 0.3s ease;
         }
 
         /* حقول الإدخال والأزرار */
@@ -336,33 +674,33 @@
         input[type="text"], input[type="password"], input[type="tel"] {
             flex: 1;
             padding: 11px 13px;
-            border: 1.5px solid #E5B8C2;
+            border: 1.5px solid var(--border-soft);
             border-radius: 11px;
             font-size: 14px;
             text-align: center;
             font-weight: 700;
-            color: #3B0715;
-            background: #FFFDFD;
+            color: var(--text-dark);
+            background: var(--surface);
             outline: none;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+            transition: border-color 0.3s ease, box-shadow 0.2s ease, background 0.3s ease, color 0.3s ease;
         }
 
         input[type="text"]::placeholder,
         input[type="password"]::placeholder,
         input[type="tel"]::placeholder {
-            color: #6B3B48;
+            color: var(--placeholder-color);
             opacity: 1;
             font-weight: 600;
         }
 
         input[type="text"]:focus, input[type="password"]:focus, input[type="tel"]:focus {
-            border-color: #881337;
+            border-color: var(--primary);
             background: #ffffff;
-            box-shadow: 0 0 0 3px rgba(136, 19, 55, 0.14);
+            box-shadow: 0 0 0 3px var(--border-subtle);
         }
 
         .btn {
-            background: linear-gradient(135deg, #7F1D1D, #9F1239);
+            background: var(--btn-bg);
             color: #ffffff;
             border: 1px solid transparent;
             padding: 11px 18px;
@@ -370,7 +708,7 @@
             font-weight: 800;
             font-size: 14px;
             cursor: pointer;
-            transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.3s ease, border-color 0.3s ease;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -379,8 +717,8 @@
         }
 
         .btn:hover {
-            background: linear-gradient(135deg, #5B0A20, #881337);
-            box-shadow: 0 4px 12px rgba(76, 5, 25, 0.24);
+            background: var(--btn-bg-hover);
+            box-shadow: var(--btn-shadow);
         }
 
         .btn-block {
@@ -390,22 +728,22 @@
         .btn-gold {
             background: #ffffff;
             color: var(--primary-dark);
-            border: 1px solid rgba(212, 175, 55, 0.50);
+            border: 1px solid var(--gold-border);
         }
 
         .btn-gold:hover {
-            background: #FCF9F0;
+            background: var(--office-bg);
             border-color: var(--gold);
         }
 
         .btn-outline {
             background: #ffffff;
             color: var(--primary-dark);
-            border: 1px solid rgba(136, 19, 55, 0.24);
+            border: 1px solid var(--border-subtle);
         }
 
         .btn-outline:hover {
-            background: #FDF2F4;
+            background: var(--stat-pill-bg);
             border-color: var(--primary);
         }
 
@@ -417,8 +755,8 @@
         }
 
         .btn-info:hover {
-            background: #FDF2F4;
-            border-color: rgba(136, 19, 55, 0.34);
+            background: var(--stat-pill-bg);
+            border-color: var(--border-strong);
         }
 
         .btn-whatsapp {
@@ -433,7 +771,7 @@
             color: #ffffff;
         }
 
-        /* شبكة بطاقات المنسقيات الجهوية (15 ولاية بلون النقابة السماوي الرسمي وارتفاع موحّد) */
+        /* شبكة بطاقات المنسقيات الجهوية (15 ولاية متكيّفة مع السمة وارتفاع موحّد) */
         .regions-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -459,9 +797,9 @@
         .regions-lock-pill {
             font-size: 10px;
             margin-right: auto;
-            color: #7D5E18;
-            background: #FBF6E9;
-            border: 1px solid rgba(212, 175, 55, 0.52);
+            color: var(--office-icon-color);
+            background: var(--office-bg);
+            border: 1px solid var(--gold-border);
             padding: 2px 7px;
             border-radius: 999px;
             font-weight: 800;
@@ -470,6 +808,7 @@
             display: inline-flex;
             align-items: center;
             gap: 4px;
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
         }
 
         @media (max-width: 410px) {
@@ -484,9 +823,9 @@
         }
 
         .region-btn {
-            background: linear-gradient(135deg, #6E0D28 0%, #8E1638 60%, #A61C43 100%);
+            background: var(--region-bg);
             color: #FFFFFF;
-            border: 1px solid rgba(212, 175, 55, 0.40);
+            border: 1px solid var(--gold-border-soft);
             border-radius: 13px;
             padding: 11px 11px;
             font-size: 13px;
@@ -499,16 +838,16 @@
             gap: 8px;
             min-height: 76px;
             text-align: right;
-            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
-            box-shadow: 0 4px 12px rgba(76, 5, 25, 0.20);
+            transition: transform 0.18s ease, border-color 0.3s ease, box-shadow 0.18s ease, background 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
             width: 100%;
             font-family: inherit;
         }
 
         .region-btn:hover {
-            background: linear-gradient(135deg, #54091E 0%, #76112E 60%, #8E1638 100%);
-            border-color: rgba(255, 224, 102, 0.80);
-            box-shadow: 0 7px 18px rgba(76, 5, 25, 0.28);
+            background: var(--region-bg-hover);
+            border-color: var(--gold-border-hover);
+            box-shadow: 0 7px 18px rgba(0, 0, 0, 0.24);
             transform: translateY(-2px);
         }
 
@@ -520,14 +859,14 @@
             color: #FFFFFF;
             font-weight: 800;
             font-size: 13px;
-            text-shadow: 0 1px 3px rgba(42, 4, 15, 0.55);
+            text-shadow: var(--dark-text-shadow);
         }
 
         .region-btn > span:first-child i {
-            color: #FFE066 !important;
+            color: var(--gold-light) !important;
             margin-top: 2px;
             flex-shrink: 0;
-            text-shadow: 0 1px 3px rgba(42, 4, 15, 0.55);
+            text-shadow: var(--dark-text-shadow);
         }
 
         .region-meta-badge {
@@ -535,7 +874,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 6px;
-            background: rgba(42, 4, 15, 0.36);
+            background: var(--glass-meta);
             border: 1px solid rgba(255, 255, 255, 0.26);
             backdrop-filter: blur(4px);
             -webkit-backdrop-filter: blur(4px);
@@ -553,11 +892,11 @@
             font-size: 12px;
             font-weight: 800;
             font-variant-numeric: tabular-nums;
-            text-shadow: 0 1px 2px rgba(42, 4, 15, 0.50);
+            text-shadow: var(--dark-sub-shadow);
         }
 
         .region-code-badge {
-            background: rgba(42, 4, 15, 0.34);
+            background: var(--glass-dark);
             color: #FDE68A;
             border: 1px solid rgba(253, 230, 138, 0.42);
             padding: 1px 7px;
@@ -716,9 +1055,9 @@
             z-index: 10;
         }
 
-        /* بطاقة العضو الرقمية */
+        /* بطاقة العضو الرقمية (ثابتة بألوان الطباعة الرسمية ولا تتأثر بتبديل سمة الواجهة) */
         .badge-card {
-            border: 2px solid var(--gold);
+            border: 2px solid #d4af37;
             border-radius: 12px;
             padding: 15px;
             background: #fff;
@@ -729,7 +1068,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 2px solid var(--primary);
+            border-bottom: 2px solid #116835;
             padding-bottom: 10px;
             margin-bottom: 12px;
         }
@@ -739,7 +1078,7 @@
             height: 80px;
             border-radius: 8px;
             object-fit: cover;
-            border: 2px solid var(--primary);
+            border: 2px solid #116835;
         }
 
         .badge-info-row {
@@ -1035,35 +1374,37 @@
             margin: 0;
         }
 
-        /* تحسينات الهوية البصرية النقابية والتربوية (العنابي الملكي النضالي والذهبي الفاخر) */
+        /* تحسينات الهوية البصرية النقابية والتربوية (متكيّفة مع السمات الثلاث) */
         .header-motto-badge {
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            background: rgba(42, 4, 15, 0.36);
-            border: 1px solid rgba(255, 224, 102, 0.50);
-            color: #FFE066;
+            background: var(--glass-dark);
+            border: 1px solid var(--gold-border);
+            color: var(--gold-light);
             padding: 3px 13px;
             border-radius: 999px;
             font-size: 11.5px;
             font-weight: 800;
             margin-top: 9px;
             letter-spacing: 0.3px;
-            text-shadow: 0 1px 3px rgba(42, 4, 15, 0.65);
+            text-shadow: var(--gold-text-shadow);
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
         }
 
-        /* شريط التنقل السريع المثبت (Sticky Quick Navigation Tabs) بالعنابي الملكي */
+        /* شريط التنقل السريع المثبت (Sticky Quick Navigation Tabs) */
         .quick-nav-sticky {
             position: sticky;
             top: 0;
             z-index: 50;
-            background: rgba(248, 234, 237, 0.96);
+            background: var(--nav-bg);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1.5px solid #E5B8C2;
+            border-bottom: 1.5px solid var(--nav-border);
             padding: 7px 12px;
             margin-bottom: 10px;
-            box-shadow: 0 3px 10px rgba(76, 5, 25, 0.08);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+            transition: background 0.3s ease, border-color 0.3s ease;
         }
 
         .quick-nav-inner {
@@ -1072,10 +1413,11 @@
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 5px;
-            background: rgba(136, 19, 55, 0.08);
+            background: var(--nav-inner-bg);
             padding: 4px;
             border-radius: 12px;
-            border: 1px solid rgba(136, 19, 55, 0.16);
+            border: 1px solid var(--border-subtle);
+            transition: background 0.3s ease, border-color 0.3s ease;
         }
 
         @media (min-width: 768px) {
@@ -1087,7 +1429,7 @@
         .quick-nav-tab {
             border: 1px solid transparent;
             background: transparent;
-            color: #4C0519;
+            color: var(--primary-dark);
             font-family: inherit;
             font-size: 12px;
             font-weight: 700;
@@ -1100,19 +1442,19 @@
             justify-content: center;
             gap: 4px;
             min-height: 34px;
-            transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+            transition: background 0.3s ease, color 0.3s ease, box-shadow 0.2s ease, border-color 0.3s ease;
         }
 
         .quick-nav-tab:hover {
-            color: #3B0715;
+            color: var(--primary-deep);
             background: rgba(255, 255, 255, 0.56);
         }
 
         .quick-nav-tab.is-active {
-            background: #881337;
+            background: var(--nav-active-bg);
             color: #FFFFFF;
-            border-color: rgba(212, 175, 55, 0.55);
-            box-shadow: 0 3px 10px rgba(136, 19, 55, 0.28);
+            border-color: var(--gold-border);
+            box-shadow: var(--nav-active-shadow);
             font-weight: 800;
         }
 
@@ -1123,28 +1465,31 @@
         .section-group-label {
             font-size: 14.5px;
             font-weight: 800;
-            color: #3B0715;
+            color: var(--text-dark);
             margin: 22px 2px 12px;
             display: flex;
             align-items: center;
             gap: 8px;
+            transition: color 0.3s ease;
         }
 
         .section-group-label i {
             color: var(--primary);
+            transition: color 0.3s ease;
         }
 
         .section-group-label::after {
             content: "";
             flex: 1;
             height: 1.5px;
-            background: linear-gradient(to left, rgba(212, 175, 55, 0.72), transparent);
+            background: linear-gradient(to left, var(--gold), transparent);
+            opacity: 0.72;
         }
 
-        /* بطاقات البوابة الحكومية الرسمية (موظف و NNS) بالعنابي الملكي الفاخر */
+        /* بطاقات البوابة الحكومية الرسمية (موظف و NNS) */
         .moudhaf-portal-card {
-            background: linear-gradient(135deg, #6B0F26 0%, #881337 55%, #9F1239 100%);
-            border: 1px solid rgba(212, 175, 55, 0.50);
+            background: var(--portal-card-bg);
+            border: 1px solid var(--gold-border);
             border-radius: 15px;
             padding: 13px 14px;
             color: #FFFFFF;
@@ -1153,8 +1498,8 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            box-shadow: 0 7px 20px rgba(76, 5, 25, 0.22);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.20);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.3s ease, background 0.3s ease;
             position: relative;
             overflow: hidden;
         }
@@ -1163,30 +1508,31 @@
             content: "";
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at 0% 0%, rgba(212, 175, 55, 0.16) 0%, transparent 55%);
+            background: radial-gradient(circle at 0% 0%, var(--gold-glow) 0%, transparent 55%);
             pointer-events: none;
         }
 
         .moudhaf-portal-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 11px 26px rgba(76, 5, 25, 0.30);
-            border-color: rgba(255, 224, 102, 0.80);
+            box-shadow: 0 11px 26px rgba(0, 0, 0, 0.26);
+            border-color: var(--gold-border-hover);
         }
 
         .moudhaf-icon-box {
             width: 44px;
             height: 44px;
             border-radius: 12px;
-            background: rgba(42, 4, 15, 0.34);
-            border: 1px solid rgba(255, 224, 102, 0.50);
+            background: var(--glass-dark);
+            border: 1px solid var(--gold-border);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 19px;
-            color: #FFE066;
+            color: var(--gold-light);
             flex-shrink: 0;
             position: relative;
             z-index: 1;
+            transition: color 0.3s ease, border-color 0.3s ease;
         }
 
         .moudhaf-info {
@@ -1201,15 +1547,16 @@
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            background: rgba(42, 4, 15, 0.36);
-            color: #FDE68A;
-            border: 1px solid rgba(255, 224, 102, 0.45);
+            background: var(--glass-dark);
+            color: var(--gold-light);
+            border: 1px solid var(--gold-border);
             font-size: 10.5px;
             font-weight: 800;
             padding: 2px 9px;
             border-radius: 999px;
             margin-bottom: 4px;
-            text-shadow: 0 1px 2px rgba(42, 4, 15, 0.55);
+            text-shadow: var(--dark-text-shadow);
+            transition: color 0.3s ease, border-color 0.3s ease;
         }
 
         .moudhaf-title {
@@ -1217,21 +1564,21 @@
             font-weight: 800;
             color: #FFFFFF;
             line-height: 1.35;
-            text-shadow: 0 1px 3px rgba(42, 4, 15, 0.55);
+            text-shadow: var(--dark-text-shadow);
         }
 
         .moudhaf-desc {
             font-size: 11.5px;
-            color: #FFF5F7;
+            color: var(--header-sub);
             font-weight: 600;
             margin-top: 2px;
             line-height: 1.45;
-            text-shadow: 0 1px 2px rgba(42, 4, 15, 0.35);
+            text-shadow: var(--dark-sub-shadow);
         }
 
         .moudhaf-arrow {
-            background: rgba(42, 4, 15, 0.34);
-            color: #FFE066;
+            background: var(--glass-dark);
+            color: var(--gold-light);
             border: 1px solid rgba(255, 255, 255, 0.26);
             width: 32px;
             height: 32px;
@@ -1243,15 +1590,15 @@
             flex-shrink: 0;
             position: relative;
             z-index: 1;
-            transition: background-color 0.18s ease, color 0.18s ease;
+            transition: background 0.18s ease, color 0.18s ease;
         }
 
         .moudhaf-portal-card:hover .moudhaf-arrow {
             background: var(--gold);
-            color: #3B0715;
+            color: var(--text-dark);
         }
 
-        /* شبكة الخدمات التربوية (عمودان ببطاقات بيضاء دافئة وشريط علوي عنابي وأيقونات عنابية وذهبية) */
+        /* شبكة الخدمات التربوية (عمودان) */
         .services-card-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -1259,9 +1606,9 @@
         }
 
         .service-tile-card {
-            background: #FFFDFD;
-            border: 1px solid rgba(136, 19, 55, 0.16);
-            border-top: 3px solid #881337;
+            background: var(--surface);
+            border: 1px solid var(--border-subtle);
+            border-top: 3px solid var(--tile-top-border);
             border-radius: 16px;
             padding: 15px 13px;
             text-align: right;
@@ -1272,17 +1619,17 @@
             gap: 9px;
             min-height: 124px;
             box-shadow: var(--card-shadow);
-            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.3s ease, background 0.3s ease;
             font-family: inherit;
             width: 100%;
         }
 
         .service-tile-card:hover {
             transform: translateY(-2px);
-            background: #FDF5F7;
+            background: var(--surface-hover);
             box-shadow: var(--card-shadow-hover);
-            border-color: rgba(136, 19, 55, 0.34);
-            border-top-color: #4C0519;
+            border-color: var(--border-strong);
+            border-top-color: var(--primary-dark);
         }
 
         .service-tile-icon {
@@ -1294,52 +1641,54 @@
             justify-content: center;
             font-size: 18px;
             flex-shrink: 0;
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
         }
 
-        /* توحيد ألوان الأيقونات بخلفيات دافئة متناسقة (#FBECEF و #FEF7E6) وأيقونات عنابية وذهبية داكنة */
         .service-tile-icon.pastel-sky {
-            background: #FBECEF;
-            color: #881337;
-            border: 1px solid rgba(136, 19, 55, 0.22);
+            background: var(--tile-icon-1-bg);
+            color: var(--tile-icon-1-color);
+            border: 1px solid var(--tile-icon-1-border);
         }
 
         .service-tile-icon.pastel-teal {
-            background: #FEF7E6;
-            color: #B45309;
-            border: 1px solid rgba(180, 83, 9, 0.26);
+            background: var(--tile-icon-2-bg);
+            color: var(--tile-icon-2-color);
+            border: 1px solid var(--tile-icon-2-border);
         }
 
         .service-tile-icon.pastel-indigo {
-            background: #FEF7E6;
-            color: #B45309;
-            border: 1px solid rgba(180, 83, 9, 0.26);
+            background: var(--tile-icon-2-bg);
+            color: var(--tile-icon-2-color);
+            border: 1px solid var(--tile-icon-2-border);
         }
 
         .service-tile-icon.pastel-emerald {
-            background: #FBECEF;
-            color: #881337;
-            border: 1px solid rgba(136, 19, 55, 0.22);
+            background: var(--tile-icon-1-bg);
+            color: var(--tile-icon-1-color);
+            border: 1px solid var(--tile-icon-1-border);
         }
 
         .service-tile-title {
             font-size: 13.5px;
             font-weight: 800;
-            color: #3B0715;
+            color: var(--text-dark);
             line-height: 1.3;
+            transition: color 0.3s ease;
         }
 
         .service-tile-desc {
             font-size: 11px;
-            color: #5C2434;
+            color: var(--text-muted);
             line-height: 1.45;
             font-weight: 600;
+            transition: color 0.3s ease;
         }
 
-        /* بطاقة تقديم شكوى أو تظلم رسمي للقيادة بخلفية كهرمانية ذهبية دافئة للتميّز الوظيفي عن العنابي */
+        /* بطاقة تقديم شكوى أو تظلم رسمي للقيادة (حمراء في الأخضر والتركوازي، وكهرمانية ذهبية في العنابي للتميّز الوظيفي) */
         .grievance-full-card {
-            background: #FFFBEB;
-            border: 1px solid #FDE68A;
-            border-right: 4px solid #B45309;
+            background: var(--grievance-bg);
+            border: 1px solid var(--grievance-border);
+            border-right: 4px solid var(--grievance-accent);
             border-radius: 16px;
             padding: 13px 15px;
             width: 100%;
@@ -1348,17 +1697,17 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            box-shadow: 0 5px 16px rgba(180, 83, 9, 0.10);
-            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+            box-shadow: var(--grievance-shadow);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.3s ease, background 0.3s ease;
             font-family: inherit;
         }
 
         .grievance-full-card:hover {
             transform: translateY(-2px);
-            background: #FEF3C7;
-            border-color: #FCD34D;
-            border-right-color: #92400E;
-            box-shadow: 0 8px 20px rgba(180, 83, 9, 0.16);
+            background: var(--grievance-bg-hover);
+            border-color: var(--grievance-border-hover);
+            border-right-color: var(--grievance-accent-hover);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
         }
 
         .grievance-icon-box {
@@ -1366,27 +1715,37 @@
             height: 42px;
             border-radius: 12px;
             background: #FFFFFF;
-            border: 1px solid #FCD34D;
-            color: #B45309;
+            border: 1px solid var(--grievance-border);
+            color: var(--grievance-accent);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 18px;
             flex-shrink: 0;
+            transition: color 0.3s ease, border-color 0.3s ease;
         }
 
         .grievance-card-title {
             font-size: 13.5px;
             font-weight: 800;
-            color: #78350F;
+            color: var(--grievance-title);
             line-height: 1.35;
+            transition: color 0.3s ease;
         }
 
         .grievance-card-desc {
             font-size: 11px;
-            color: #6B3F15;
+            color: var(--grievance-desc);
             margin-top: 2px;
             font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .grievance-chevron {
+            color: var(--grievance-accent);
+            font-size: 13px;
+            opacity: 0.85;
+            transition: color 0.3s ease;
         }
 
         /* بطاقات الهيئات القيادية والخدمات النقابية الموحّدة */
@@ -1404,7 +1763,7 @@
         }
 
         .union-body-card {
-            background: #FFFDFD;
+            background: var(--surface);
             border: 1px solid var(--border-subtle);
             border-radius: 14px;
             padding: 12px 13px;
@@ -1416,36 +1775,36 @@
             gap: 10px;
             min-height: 58px;
             box-shadow: var(--card-shadow);
-            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+            transition: transform 0.18s ease, border-color 0.3s ease, box-shadow 0.18s ease, background 0.3s ease;
             font-family: inherit;
         }
 
         .union-body-card.union-card-office {
-            background: #FBF6E9;
-            border: 1px solid #D4AF37;
+            background: var(--office-bg);
+            border: 1px solid var(--office-border);
             box-shadow: 0 5px 16px rgba(212, 175, 55, 0.14);
         }
 
         .union-body-card.union-card-office:hover {
-            background: #F6EDD6;
-            border-color: #B89222;
+            background: var(--office-bg-hover);
+            border-color: var(--office-icon-color);
         }
 
         .union-body-card.union-card-council {
-            background: #FBECEF;
-            border: 1px solid #881337;
-            box-shadow: 0 5px 16px rgba(136, 19, 55, 0.12);
+            background: var(--council-bg);
+            border: 1px solid var(--council-border);
+            box-shadow: 0 5px 16px rgba(0, 0, 0, 0.08);
         }
 
         .union-body-card.union-card-council:hover {
-            background: #F5DDE3;
-            border-color: #4C0519;
+            background: var(--council-bg-hover);
+            border-color: var(--primary-dark);
         }
 
         .union-body-card:hover {
             transform: translateY(-1px);
-            border-color: rgba(136, 19, 55, 0.34);
-            background: #FDF5F7;
+            border-color: var(--border-strong);
+            background: var(--surface-hover);
             box-shadow: var(--card-shadow-hover);
         }
 
@@ -1453,47 +1812,59 @@
             width: 36px;
             height: 36px;
             border-radius: 10px;
-            background: #FBECEF;
-            border: 1px solid rgba(136, 19, 55, 0.18);
-            color: #881337;
+            background: var(--tile-icon-1-bg);
+            border: 1px solid var(--tile-icon-1-border);
+            color: var(--primary);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 15px;
             flex-shrink: 0;
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
         }
 
         .union-body-icon.is-gold {
-            background: rgba(212, 175, 55, 0.15);
-            border-color: rgba(212, 175, 55, 0.38);
-            color: #94701F;
+            background: rgba(245, 158, 11, 0.15);
+            border-color: var(--gold-border);
+            color: var(--office-icon-color);
         }
 
         .union-body-title {
             font-size: 13px;
             font-weight: 800;
-            color: #3B0715;
+            color: var(--text-dark);
             line-height: 1.3;
+            transition: color 0.3s ease;
         }
 
         .union-body-sub {
             font-size: 11px;
-            color: #5C2434;
+            color: var(--text-muted);
             font-weight: 600;
             margin-top: 2px;
             line-height: 1.35;
+            transition: color 0.3s ease;
         }
 
         .union-lock-tag {
             margin-right: auto;
-            color: #5C2434;
+            color: var(--text-muted);
             font-size: 11.5px;
             flex-shrink: 0;
+            transition: color 0.3s ease;
+        }
+
+        .union-lock-tag.is-office-lock {
+            color: var(--office-icon-color);
+        }
+
+        .union-lock-tag.is-council-lock {
+            color: var(--primary);
         }
 
         .coord-portal-card {
-            background: linear-gradient(135deg, #2A040F, #590D22);
-            border: 1px solid rgba(212, 175, 55, 0.52);
+            background: var(--coord-bg);
+            border: 1px solid var(--gold-border);
             border-radius: 15px;
             padding: 13px 15px;
             width: 100%;
@@ -1503,54 +1874,114 @@
             align-items: center;
             gap: 11px;
             color: #ffffff;
-            box-shadow: 0 6px 18px rgba(42, 4, 15, 0.26);
-            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.3s ease, background 0.3s ease;
             font-family: inherit;
         }
 
         .coord-portal-card:hover {
             transform: translateY(-2px);
-            border-color: #FFE066;
-            box-shadow: 0 9px 22px rgba(42, 4, 15, 0.34);
+            border-color: var(--gold-light);
+            box-shadow: 0 9px 22px rgba(0, 0, 0, 0.32);
         }
 
         .coord-portal-icon {
             width: 38px;
             height: 38px;
             border-radius: 10px;
-            background: rgba(42, 4, 15, 0.45);
-            border: 1px solid rgba(255, 224, 102, 0.52);
-            color: #FFE066;
+            background: var(--glass-dark);
+            border: 1px solid var(--gold-border);
+            color: var(--gold-light);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 16px;
             flex-shrink: 0;
+            transition: color 0.3s ease, border-color 0.3s ease;
         }
 
-        /* تذييل المنصة الرسمي بالعنابي العميق والخط الذهبي */
+        .dark-card-title {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #FFFFFF;
+            line-height: 1.3;
+            text-shadow: var(--dark-text-shadow);
+        }
+
+        .dark-card-sub {
+            font-size: 11px;
+            color: var(--header-sub);
+            font-weight: 600;
+            margin-top: 2px;
+            line-height: 1.45;
+            text-shadow: var(--dark-sub-shadow);
+        }
+
+        .dark-card-gold-accent {
+            color: var(--gold-light);
+            transition: color 0.3s ease;
+        }
+
+        /* تذييل المنصة الرسمي المتكيّف مع السمات */
         .union-footer {
-            background: linear-gradient(135deg, #3B0615 0%, #590D22 100%);
-            color: #FFF5F7;
+            background: var(--footer-bg);
+            color: var(--header-sub);
             text-align: center;
             padding: 24px 15px;
-            border-top: 2px solid #D4AF37;
+            border-top: 2px solid var(--gold);
             font-size: 12.5px;
             margin-top: 24px;
+            transition: background 0.3s ease, border-color 0.3s ease;
         }
         .union-footer .footer-motto {
-            color: #FFE066;
+            color: var(--gold-light);
             font-weight: 800;
             font-size: 14.5px;
             margin-bottom: 6px;
-            text-shadow: 0 1px 4px rgba(42, 4, 15, 0.65);
+            text-shadow: var(--gold-text-shadow);
+            transition: color 0.3s ease;
+        }
+        .footer-subtitle {
+            margin-bottom: 10px;
+            font-size: 12px;
+            color: var(--header-sub);
+            font-weight: 600;
+            text-shadow: var(--dark-sub-shadow);
+        }
+        .footer-email-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+            font-size: 12.5px;
+        }
+        .footer-email-label {
+            color: #FFFFFF;
+            font-weight: 700;
+            text-shadow: var(--dark-text-shadow);
+        }
+        .footer-email-link {
+            color: var(--gold-light);
+            text-decoration: none;
+            font-weight: 800;
+            direction: ltr;
+            unicode-bidi: embed;
+            text-shadow: var(--gold-text-shadow);
+            transition: color 0.3s ease;
+        }
+        .footer-copy {
+            font-size: 11.5px;
+            color: var(--footer-copy);
+            font-weight: 600;
         }
 
         /* شريط الأخبار المتحرك (متداخل بأناقة أسفل الترويسة) */
         .news-ticker-bar {
-            background: #FFFDFD;
-            color: #3B0715;
-            border: 1px solid rgba(136, 19, 55, 0.22);
+            background: var(--surface);
+            color: var(--text-dark);
+            border: 1px solid var(--border-subtle);
             border-radius: 999px;
             padding: 5px 6px 5px 12px;
             margin: -22px auto 10px;
@@ -1562,9 +1993,10 @@
             overflow: hidden;
             font-size: 13px;
             font-weight: 700;
-            box-shadow: 0 8px 22px rgba(76, 5, 25, 0.11);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.10);
             position: relative;
             z-index: 30;
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
         }
 
         @media (min-width: 768px) {
@@ -1574,7 +2006,7 @@
         }
 
         .news-ticker-badge {
-            background: linear-gradient(135deg, #7F1D1D, #9F1239);
+            background: var(--btn-bg);
             color: #ffffff;
             padding: 4px 12px;
             border-radius: 999px;
@@ -1585,7 +2017,8 @@
             align-items: center;
             gap: 5px;
             flex-shrink: 0;
-            box-shadow: 0 2px 6px rgba(76, 5, 25, 0.24);
+            box-shadow: var(--btn-shadow);
+            transition: background 0.3s ease;
         }
 
         .news-ticker-track-wrap {
@@ -1610,7 +2043,7 @@
             right: 0;
             width: max-content;
             white-space: nowrap;
-            color: #3B0715;
+            color: var(--text-dark);
             will-change: transform;
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
@@ -1630,7 +2063,7 @@
             animation-play-state: paused !important;
         }
         .news-ticker-item-text {
-            color: #3B0715;
+            color: var(--text-dark);
             font-weight: 700;
         }
         .ticker-sep-word {
@@ -1641,13 +2074,14 @@
             vertical-align: middle;
         }
         .ticker-sep-pill {
-            background: #FBECEF;
-            color: #4C0519;
-            border: 1px solid #E5B8C2;
+            background: var(--banner-bg);
+            color: var(--primary-dark);
+            border: 1px solid var(--banner-border);
             padding: 1px 8px;
             border-radius: 999px;
             font-size: 11px;
             font-weight: 800;
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
         }
         .ticker-sep-diamond {
             color: var(--gold);
@@ -1980,10 +2414,10 @@
             transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
         }
         .connection-status-bar.is-online {
-            background: rgba(42, 4, 15, 0.34);
+            background: rgba(0, 0, 0, 0.22);
             color: #FFFFFF;
-            border: 1px solid rgba(255, 255, 255, 0.34);
-            box-shadow: 0 2px 10px rgba(42, 4, 15, 0.24);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
         }
         .connection-status-bar.is-offline {
             background: rgba(245, 158, 11, 0.24);
@@ -2007,7 +2441,7 @@
         }
 
         /* ============================================================== */
-        /* جناح «التطوير المهني والذكاء التربوي» — جوهرة المنصة (العنابي الخمري الفخم) */
+        /* جناح «التطوير المهني والذكاء التربوي» — جوهرة المنصة (متكيّف مع السمات الثلاث) */
         /* ============================================================== */
         .pd-portal-grid {
             display: flex;
@@ -2021,14 +2455,14 @@
             gap: 13px;
             width: 100%;
             text-align: right;
-            background: linear-gradient(135deg, #3B0615 0%, #6D0E2B 55%, #8F1537 100%);
+            background: var(--ai-card-bg);
             color: #ffffff;
-            border: 1px solid rgba(212, 175, 55, 0.50);
+            border: 1px solid var(--gold-border);
             border-radius: 17px;
             padding: 15px 15px;
             cursor: pointer;
-            box-shadow: 0 8px 22px rgba(59, 6, 21, 0.24);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.3s ease, background 0.3s ease;
             font-family: inherit;
             position: relative;
             overflow: hidden;
@@ -2037,29 +2471,29 @@
             content: "";
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at 0% 0%, rgba(255, 224, 102, 0.16) 0%, transparent 56%);
+            background: radial-gradient(circle at 0% 0%, var(--gold-glow) 0%, transparent 56%);
             pointer-events: none;
         }
         .pd-portal-card:hover {
             transform: translateY(-2px);
-            border-color: rgba(255, 224, 102, 0.82);
-            box-shadow: 0 12px 28px rgba(59, 6, 21, 0.32);
+            border-color: var(--gold-border-hover);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.30);
         }
         .pd-portal-card.pd-card-gold {
-            background: linear-gradient(135deg, #350513 0%, #640C27 55%, #841333 100%);
+            background: var(--ai-card-bg-2);
         }
         .pd-portal-card.pd-card-emerald {
-            background: linear-gradient(135deg, #420819 0%, #75102E 55%, #96173B 100%);
+            background: var(--ai-card-bg-3);
         }
         .pd-icon-box {
             width: 48px;
             height: 48px;
             border-radius: 14px;
-            background: rgba(42, 4, 15, 0.36);
+            background: var(--glass-dark);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 224, 102, 0.50);
-            color: #FFE066;
+            border: 1px solid var(--gold-border);
+            color: var(--gold-light);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -2067,6 +2501,7 @@
             flex-shrink: 0;
             position: relative;
             z-index: 1;
+            transition: color 0.3s ease, border-color 0.3s ease;
         }
         .pd-card-info {
             flex: 1;
@@ -2085,39 +2520,40 @@
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            background: rgba(42, 4, 15, 0.38);
-            border: 1px solid rgba(255, 224, 102, 0.50);
-            color: #FFE066;
+            background: var(--glass-dark);
+            border: 1px solid var(--gold-border);
+            color: var(--gold-light);
             font-size: 10px;
             font-weight: 800;
             padding: 1px 8px;
             border-radius: 999px;
             letter-spacing: 0.3px;
             white-space: nowrap;
-            text-shadow: 0 1px 2px rgba(42, 4, 15, 0.55);
+            text-shadow: var(--dark-text-shadow);
+            transition: color 0.3s ease, border-color 0.3s ease;
         }
         .pd-card-title {
             font-size: 14.5px;
             font-weight: 800;
             color: #FFFFFF;
             line-height: 1.35;
-            text-shadow: 0 1px 3px rgba(42, 4, 15, 0.55);
+            text-shadow: var(--dark-text-shadow);
         }
         .pd-card-desc {
             font-size: 11.5px;
-            color: #FFF5F7;
+            color: var(--header-sub);
             font-weight: 600;
             margin-top: 2px;
             line-height: 1.5;
-            text-shadow: 0 1px 2px rgba(42, 4, 15, 0.35);
+            text-shadow: var(--dark-sub-shadow);
         }
         .pd-card-arrow {
             width: 30px;
             height: 30px;
             border-radius: 50%;
-            background: rgba(42, 4, 15, 0.34);
+            background: var(--glass-dark);
             border: 1px solid rgba(255, 255, 255, 0.26);
-            color: #FFE066;
+            color: var(--gold-light);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -2125,6 +2561,7 @@
             flex-shrink: 0;
             position: relative;
             z-index: 1;
+            transition: color 0.3s ease;
         }
 
         /* نماذج المولّد البيداغوجي */
@@ -2168,7 +2605,7 @@
         .pg-doc-paper {
             background: #ffffff;
             border: 1.5px solid #cbd5e1;
-            border-top: 4px solid var(--primary);
+            border-top: 4px solid #116835;
             border-radius: 10px;
             padding: 24px 16px 16px;
             margin-top: 12px;
@@ -2602,7 +3039,7 @@
         }
 
         /* ============================================================== */
-        /* نافذة «أرشيف أنشطة النقابة» (بطاقة عنابية ملكية بلمسة ذهبية فاخرة) */
+        /* نافذة «أرشيف أنشطة النقابة» (بطاقة متكيّفة مع السمات الثلاث) */
         /* ============================================================== */
         .ua-entry-btn {
             display: flex;
@@ -2612,31 +3049,32 @@
             text-align: right;
             padding: 13px 14px;
             border-radius: 15px;
-            background: linear-gradient(135deg, #6B0F26 0%, #881337 55%, #9F1239 100%);
-            border: 1px solid rgba(212, 175, 55, 0.50);
+            background: var(--stat-banner-bg);
+            border: 1px solid var(--gold-border);
             color: #FFFFFF;
             cursor: pointer;
-            box-shadow: 0 7px 20px rgba(76, 5, 25, 0.22);
-            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.20);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.3s ease, background 0.3s ease;
             font-family: inherit;
         }
         .ua-entry-btn:hover {
             transform: translateY(-2px);
-            border-color: rgba(255, 224, 102, 0.82);
-            box-shadow: 0 11px 26px rgba(76, 5, 25, 0.30);
+            border-color: var(--gold-border-hover);
+            box-shadow: 0 11px 26px rgba(0, 0, 0, 0.26);
         }
         .ua-entry-icon {
             width: 42px;
             height: 42px;
             border-radius: 11px;
-            background: rgba(42, 4, 15, 0.34);
-            border: 1px solid rgba(255, 224, 102, 0.50);
-            color: #FFE066;
+            background: var(--glass-dark);
+            border: 1px solid var(--gold-border);
+            color: var(--gold-light);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 18px;
             flex-shrink: 0;
+            transition: color 0.3s ease, border-color 0.3s ease;
         }
         .ua-tabs-bar {
             display: flex;
@@ -2782,8 +3220,14 @@
 </head>
 <body>
 
-    <!-- الترويسة والشعار مع مؤشر حالة الاتصال الزجاجي -->
+    <!-- الترويسة والشعار مع مؤشر حالة الاتصال ومُبدّل الألوان الزجاجي -->
     <header>
+        <div id="nour-theme-switcher" class="theme-switcher-capsule" role="group" aria-label="تغيير مظهر المنصة">
+            <i class="fas fa-palette theme-switcher-icon" aria-hidden="true"></i>
+            <button type="button" class="theme-dot-btn swatch-green is-active" data-theme-choice="green" title="الأخضر الرسمي" aria-label="المظهر الأخضر الرسمي" aria-pressed="true"></button>
+            <button type="button" class="theme-dot-btn swatch-teal" data-theme-choice="teal" title="التركوازي البترولي" aria-label="المظهر التركوازي البترولي" aria-pressed="false"></button>
+            <button type="button" class="theme-dot-btn swatch-burgundy" data-theme-choice="burgundy" title="العنابي النضالي" aria-label="المظهر العنابي النضالي" aria-pressed="false"></button>
+        </div>
         <div id="connection-status-bar" class="connection-status-bar is-online" role="status" aria-live="polite">
             <span class="connection-status-dot" aria-hidden="true"></span>
             <i id="connection-status-icon" class="fas fa-wifi" aria-hidden="true"></i>
@@ -2851,7 +3295,7 @@
         <div class="card">
             <div class="card-title">
                 <i class="fas fa-chart-pie"></i> الإحصائيات العامة للمنتسبين
-                <span style="font-size: 11px; margin-right: auto; color: #7F1D1D; background: #FBECEF; border: 1px solid #E5B8C2; padding: 2px 8px; border-radius: 999px; font-weight: 700;">
+                <span class="stat-auto-badge">
                     <i class="fas fa-sync-alt fa-spin" id="stat-refresh-icon"></i> تحديث تلقائي
                 </span>
             </div>
@@ -2967,7 +3411,7 @@
                     <div class="grievance-card-title">تقديم شكوى أو تظلم رسمي للقيادة</div>
                     <div class="grievance-card-desc">قيد رسمي مؤرّخ ومتابعة فورية لحالة التظلم مع أمانة العرائض</div>
                 </div>
-                <i class="fas fa-chevron-left" style="color: #B45309; font-size: 13px; opacity: 0.85;"></i>
+                <i class="fas fa-chevron-left grievance-chevron"></i>
             </button>
         </div>
 
@@ -3047,14 +3491,14 @@
                     <i class="fas fa-photo-video"></i>
                 </div>
                 <div style="flex: 1; min-width: 0;">
-                    <div style="font-size: 13.5px; font-weight: 800; color: #FFFFFF; margin-bottom: 2px; text-shadow: 0 1px 3px rgba(42, 4, 15, 0.55);">
+                    <div class="dark-card-title" style="margin-bottom: 2px;">
                         أرشيف أنشطة النقابة الوطنية للمدرسين (نور)
                     </div>
-                    <div style="font-size: 11px; color: #FFF5F7; font-weight: 600; line-height: 1.45; text-shadow: 0 1px 2px rgba(42, 4, 15, 0.35);">
+                    <div class="dark-card-sub">
                         الفيديوهات، الصور، الأوديو، النثر والشعر، والنشيد الوطني ونشيد النقابة
                     </div>
                 </div>
-                <i class="fas fa-chevron-left" style="color: #FFE066; font-size: 13px;"></i>
+                <i class="fas fa-chevron-left dark-card-gold-accent" style="font-size: 13px;"></i>
             </button>
 
             <!-- المكتب الوطني والمجلس الوطني في صف موحّد متوازن -->
@@ -3067,7 +3511,7 @@
                         <div class="union-body-title">المكتب الوطني</div>
                         <div class="union-body-sub">تشكيلة القيادة</div>
                     </div>
-                    <i class="fas fa-lock union-lock-tag" style="color: #9A7420;"></i>
+                    <i class="fas fa-lock union-lock-tag is-office-lock"></i>
                 </button>
 
                 <button type="button" class="union-body-card union-card-council" onclick="openCouncilModal()">
@@ -3078,7 +3522,7 @@
                         <div class="union-body-title">المجلس الوطني</div>
                         <div class="union-body-sub">أعضاء المجلس</div>
                     </div>
-                    <i class="fas fa-lock union-lock-tag" style="color: #881337;"></i>
+                    <i class="fas fa-lock union-lock-tag is-council-lock"></i>
                 </button>
             </div>
 
@@ -3088,14 +3532,14 @@
                     <i class="fas fa-user-shield"></i>
                 </div>
                 <div style="flex: 1; min-width: 0;">
-                    <div style="font-size: 13.5px; font-weight: 800; color: #FFFFFF; line-height: 1.3; text-shadow: 0 1px 3px rgba(42, 4, 15, 0.55);">
+                    <div class="dark-card-title">
                         بوابة المنسق العام
                     </div>
-                    <div style="font-size: 11px; color: #FFF5F7; font-weight: 600; margin-top: 2px; text-shadow: 0 1px 2px rgba(42, 4, 15, 0.35);">
+                    <div class="dark-card-sub">
                         إدارة الأعضاء، الأخبار، المكتبة الرقمية، والشكاوى
                     </div>
                 </div>
-                <i class="fas fa-key" style="font-size: 12px; color: #FFE066; margin-right: auto;"></i>
+                <i class="fas fa-key dark-card-gold-accent" style="font-size: 12px; margin-right: auto;"></i>
             </button>
         </div>
 
@@ -3221,18 +3665,18 @@
     <!-- تذييل المنصة الرسمي -->
     <footer class="union-footer">
         <div class="footer-motto">النقابة الوطنية للمدرسين (نور) — وحدة • نضال • حوار</div>
-        <div style="margin-bottom: 10px; font-size: 12px; color: #FFF5F7; font-weight: 600; text-shadow: 0 1px 2px rgba(42, 4, 15, 0.35);">
+        <div class="footer-subtitle">
             بوابة الخدمات التربوية والنقابية الرقمية | الجمهورية الإسلامية الموريتانية
         </div>
-        <div style="display: flex; justify-content: center; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; font-size: 12.5px;">
-            <span style="color: #FFFFFF; font-weight: 700; text-shadow: 0 1px 2px rgba(42, 4, 15, 0.45);">
-                <i class="fas fa-envelope" style="color: #FFE066; margin-left: 4px;"></i> البريد الرسمي للنقابة:
+        <div class="footer-email-row">
+            <span class="footer-email-label">
+                <i class="fas fa-envelope dark-card-gold-accent" style="margin-left: 4px;"></i> البريد الرسمي للنقابة:
             </span>
-            <a href="mailto:nourdec2023@gmail.com" style="color: #FFE066; text-decoration: none; font-weight: 800; direction: ltr; unicode-bidi: embed; text-shadow: 0 1px 4px rgba(42, 4, 15, 0.65);">
+            <a href="mailto:nourdec2023@gmail.com" class="footer-email-link">
                 nourdec2023@gmail.com
             </a>
         </div>
-        <div style="font-size: 11.5px; color: #FDECEF; font-weight: 600;">
+        <div class="footer-copy">
             جميع الحقوق محفوظة &copy; 2026 النقابة الوطنية للمدرسين (نور)
         </div>
     </footer>
@@ -14934,6 +15378,63 @@ ${tailoredPoints.map((pt, i) => `${i + 1}) ${pt}`).join('\n')}
                 }
             });
         }
+    </script>
+    <script>
+        (function initNourThemeSwitcher() {
+            var STORAGE_KEY = 'nour_ui_theme';
+            var THEME_META_COLORS = {
+                green: '#0A5C36',
+                teal: '#0D4F54',
+                burgundy: '#7F1D1D'
+            };
+
+            function applyTheme(themeName, persist) {
+                var theme = THEME_META_COLORS[themeName] ? themeName : 'green';
+                document.documentElement.setAttribute('data-theme', theme);
+                var metaTheme = document.querySelector('meta[name="theme-color"]');
+                if (metaTheme) {
+                    metaTheme.setAttribute('content', THEME_META_COLORS[theme]);
+                }
+                var buttons = document.querySelectorAll('#nour-theme-switcher [data-theme-choice]');
+                buttons.forEach(function (btn) {
+                    var isActive = btn.getAttribute('data-theme-choice') === theme;
+                    btn.classList.toggle('is-active', isActive);
+                    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                });
+                if (persist) {
+                    try {
+                        if (window.localStorage) {
+                            window.localStorage.setItem(STORAGE_KEY, theme);
+                        }
+                    } catch (err) {}
+                }
+            }
+
+            function bindThemeSwitcher() {
+                var initialTheme = document.documentElement.getAttribute('data-theme') || 'green';
+                try {
+                    var stored = window.localStorage && window.localStorage.getItem(STORAGE_KEY);
+                    if (stored && THEME_META_COLORS[stored]) {
+                        initialTheme = stored;
+                    }
+                } catch (err) {}
+                applyTheme(initialTheme, false);
+
+                var buttons = document.querySelectorAll('#nour-theme-switcher [data-theme-choice]');
+                buttons.forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        var chosen = btn.getAttribute('data-theme-choice');
+                        applyTheme(chosen, true);
+                    });
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', bindThemeSwitcher);
+            } else {
+                bindThemeSwitcher();
+            }
+        })();
     </script>
 </body>
 </html>
