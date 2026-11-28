@@ -7,7 +7,7 @@
     
     <!-- إعدادات تطبيق الويب التقدمي (PWA) -->
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0E63A1">
+    <meta name="theme-color" content="#7F1D1D">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="نور">
@@ -23,18 +23,18 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <style>
         :root {
-            --primary: #0F6EB3;
-            --primary-dark: #0A4E85;
-            --primary-deep: #07355C;
+            --primary: #881337;
+            --primary-dark: #4C0519;
+            --primary-deep: #2A040F;
             --gold: #D4AF37;
             --gold-light: #FFE066;
-            --bg-light: #EDF6FC;
-            --surface: #F5FAFE;
-            --text-dark: #082F49;
-            --text-muted: #1E3A5F;
-            --border-subtle: rgba(14, 114, 185, 0.22);
-            --card-shadow: 0 4px 16px rgba(11, 79, 138, 0.08);
-            --card-shadow-hover: 0 8px 24px rgba(11, 79, 138, 0.14);
+            --bg-light: #FCF6F7;
+            --surface: #FFFDFD;
+            --text-dark: #3B0715;
+            --text-muted: #5C2434;
+            --border-subtle: rgba(136, 19, 55, 0.16);
+            --card-shadow: 0 4px 16px rgba(76, 5, 25, 0.08);
+            --card-shadow-hover: 0 8px 24px rgba(76, 5, 25, 0.14);
         }
 
         html {
@@ -51,7 +51,7 @@
         }
 
         body {
-            background: linear-gradient(180deg, #DDEFF9 0%, #EDF6FC 50%, #DAECF8 100%);
+            background: linear-gradient(180deg, #F8ECEE 0%, #FCF6F7 50%, #F5E6E9 100%);
             background-attachment: fixed;
             color: var(--text-dark);
             min-height: 100vh;
@@ -63,9 +63,9 @@
             -moz-osx-font-smoothing: grayscale;
         }
 
-        /* رأس الصفحة الوطني الرسمي بلون النقابة السماوي الملكي */
+        /* رأس الصفحة الوطني الرسمي بالعنابي الملكي النضالي والذهبي الفاخر */
         header {
-            background: linear-gradient(160deg, #0A4E85 0%, #1270B5 55%, #1D8CD6 100%);
+            background: linear-gradient(160deg, #4C0519 0%, #7F1D1D 50%, #9F1239 100%);
             color: #ffffff;
             text-align: center;
             padding: 40px 18px 46px;
@@ -74,7 +74,7 @@
             border-bottom-right-radius: 28px;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(10, 78, 133, 0.22);
+            box-shadow: 0 10px 30px rgba(76, 5, 25, 0.24);
         }
 
         header::before {
@@ -82,9 +82,9 @@
             position: absolute;
             inset: 0;
             background-image:
-                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16) 0%, transparent 58%),
-                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.045) 0, rgba(255, 255, 255, 0.045) 1px, transparent 1px, transparent 22px),
-                repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.045) 0, rgba(255, 255, 255, 0.045) 1px, transparent 1px, transparent 22px);
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.18) 0%, transparent 58%),
+                repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.05) 0, rgba(212, 175, 55, 0.05) 1px, transparent 1px, transparent 22px),
+                repeating-linear-gradient(-45deg, rgba(212, 175, 55, 0.05) 0, rgba(212, 175, 55, 0.05) 1px, transparent 1px, transparent 22px);
             pointer-events: none;
         }
 
@@ -103,7 +103,7 @@
             object-fit: cover;
             background: #ffffff;
             margin-bottom: 10px;
-            box-shadow: 0 6px 20px rgba(7, 53, 92, 0.28), 0 0 0 5px rgba(255, 255, 255, 0.12);
+            box-shadow: 0 6px 20px rgba(42, 4, 15, 0.34), 0 0 0 5px rgba(212, 175, 55, 0.16);
         }
 
         header h1 {
@@ -113,14 +113,14 @@
             margin-bottom: 4px;
             letter-spacing: -0.01em;
             text-wrap: balance;
-            text-shadow: 0 1px 3px rgba(8, 47, 73, 0.55);
+            text-shadow: 0 1px 3px rgba(42, 4, 15, 0.55);
         }
 
         header p {
             font-size: 13px;
-            color: #F0F9FF;
+            color: #FFF5F7;
             font-weight: 600;
-            text-shadow: 0 1px 2px rgba(8, 47, 73, 0.35);
+            text-shadow: 0 1px 2px rgba(42, 4, 15, 0.35);
         }
 
         .container {
@@ -149,12 +149,12 @@
         .card-title {
             font-size: 15.5px;
             font-weight: 800;
-            color: #082F49;
+            color: #3B0715;
             margin-bottom: 14px;
             display: flex;
             align-items: center;
             gap: 8px;
-            border-bottom: 1px solid rgba(14, 114, 185, 0.12);
+            border-bottom: 1px solid rgba(136, 19, 55, 0.12);
             padding-bottom: 10px;
         }
 
@@ -164,8 +164,8 @@
 
         /* شريط تحميل التطبيق الرسمي المضغوط (Compact Banner) */
         .app-download-card {
-            background: #E1F2FC;
-            border: 1px solid #93C8EB;
+            background: #FDF2F4;
+            border: 1px solid #E5B8C2;
             border-radius: 15px;
             padding: 10px 13px;
             margin-bottom: 14px;
@@ -191,8 +191,8 @@
             height: 38px;
             border-radius: 11px;
             background: #FFFFFF;
-            border: 1px solid rgba(14, 114, 185, 0.25);
-            color: #0E63A1;
+            border: 1px solid rgba(136, 19, 55, 0.24);
+            color: #881337;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -207,13 +207,13 @@
         .app-banner-title {
             font-size: 13px;
             font-weight: 800;
-            color: #082F49;
+            color: #3B0715;
             line-height: 1.3;
         }
 
         .app-banner-sub {
             font-size: 11px;
-            color: #1E3A5F;
+            color: #5C2434;
             font-weight: 600;
             margin-top: 1px;
             white-space: nowrap;
@@ -222,7 +222,7 @@
         }
 
         .btn-download-app {
-            background: #0B5A94;
+            background: linear-gradient(135deg, #7F1D1D, #9F1239);
             color: #ffffff;
             border: 1px solid rgba(212, 175, 55, 0.55);
             padding: 9px 14px;
@@ -237,27 +237,27 @@
             white-space: nowrap;
             flex-shrink: 0;
             min-height: 38px;
-            box-shadow: 0 3px 10px rgba(11, 90, 148, 0.22);
-            transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+            box-shadow: 0 3px 10px rgba(76, 5, 25, 0.22);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
         }
 
         .btn-download-app:hover {
-            background: #084573;
+            background: linear-gradient(135deg, #5B0A20, #881337);
             transform: translateY(-1px);
-            box-shadow: 0 6px 14px rgba(11, 90, 148, 0.30);
+            box-shadow: 0 6px 14px rgba(76, 5, 25, 0.30);
             color: #ffffff;
         }
 
         /* تنسيقات لوحة الإحصائيات التلقائية */
         .stat-total-banner {
-            background: linear-gradient(135deg, #0A4E85, #1882CC);
-            border: 1px solid rgba(212, 175, 55, 0.45);
+            background: linear-gradient(135deg, #5B0A20 0%, #881337 55%, #A3163B 100%);
+            border: 1px solid rgba(212, 175, 55, 0.50);
             border-radius: 14px;
             padding: 14px 12px;
             text-align: center;
             color: #ffffff;
             margin-bottom: 12px;
-            box-shadow: 0 6px 18px rgba(10, 78, 133, 0.18);
+            box-shadow: 0 6px 18px rgba(76, 5, 25, 0.20);
             position: relative;
             overflow: hidden;
         }
@@ -266,16 +266,16 @@
             content: "";
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at 20% 0%, rgba(243, 210, 122, 0.18), transparent 60%);
+            background: radial-gradient(circle at 20% 0%, rgba(255, 224, 102, 0.18), transparent 60%);
             pointer-events: none;
         }
 
         .stat-total-title {
             font-size: 12.5px;
-            color: #F0F9FF;
+            color: #FFF5F7;
             margin-bottom: 4px;
             font-weight: 600;
-            text-shadow: 0 1px 2px rgba(8, 47, 73, 0.40);
+            text-shadow: 0 1px 2px rgba(42, 4, 15, 0.40);
             position: relative;
             z-index: 1;
         }
@@ -286,7 +286,7 @@
             color: #FFE066;
             letter-spacing: 0.5px;
             font-variant-numeric: tabular-nums;
-            text-shadow: 0 1px 4px rgba(8, 47, 73, 0.70);
+            text-shadow: 0 1px 4px rgba(42, 4, 15, 0.65);
             position: relative;
             z-index: 1;
             line-height: 1.2;
@@ -299,8 +299,8 @@
         }
 
         .stat-pill {
-            background: #E8F4FC;
-            border: 1px solid rgba(14, 114, 185, 0.20);
+            background: #FAF0F2;
+            border: 1px solid rgba(136, 19, 55, 0.16);
             border-radius: 12px;
             padding: 10px 6px;
             text-align: center;
@@ -309,12 +309,12 @@
 
         .stat-pill:hover {
             border-color: rgba(212, 175, 55, 0.65);
-            background: #DCEEFB;
+            background: #F4E2E6;
         }
 
         .stat-pill-label {
             font-size: 11px;
-            color: #1E3A5F;
+            color: #5C2434;
             font-weight: 600;
             margin-bottom: 4px;
         }
@@ -322,7 +322,7 @@
         .stat-pill-num {
             font-size: 18.5px;
             font-weight: 800;
-            color: #075985;
+            color: #7F1D1D;
             font-variant-numeric: tabular-nums;
         }
 
@@ -336,13 +336,13 @@
         input[type="text"], input[type="password"], input[type="tel"] {
             flex: 1;
             padding: 11px 13px;
-            border: 1.5px solid #B5D7EF;
+            border: 1.5px solid #E5B8C2;
             border-radius: 11px;
             font-size: 14px;
             text-align: center;
             font-weight: 700;
-            color: #082F49;
-            background: #FAFDFF;
+            color: #3B0715;
+            background: #FFFDFD;
             outline: none;
             transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
         }
@@ -350,27 +350,27 @@
         input[type="text"]::placeholder,
         input[type="password"]::placeholder,
         input[type="tel"]::placeholder {
-            color: #475569;
+            color: #6B3B48;
             opacity: 1;
             font-weight: 600;
         }
 
         input[type="text"]:focus, input[type="password"]:focus, input[type="tel"]:focus {
-            border-color: #0F6EB3;
+            border-color: #881337;
             background: #ffffff;
-            box-shadow: 0 0 0 3px rgba(15, 110, 179, 0.14);
+            box-shadow: 0 0 0 3px rgba(136, 19, 55, 0.14);
         }
 
         .btn {
-            background: #0F6EB3;
+            background: linear-gradient(135deg, #7F1D1D, #9F1239);
             color: #ffffff;
             border: 1px solid transparent;
             padding: 11px 18px;
             border-radius: 11px;
-            font-weight: 700;
+            font-weight: 800;
             font-size: 14px;
             cursor: pointer;
-            transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -379,8 +379,8 @@
         }
 
         .btn:hover {
-            background: #0A4E85;
-            box-shadow: 0 4px 12px rgba(10, 78, 133, 0.22);
+            background: linear-gradient(135deg, #5B0A20, #881337);
+            box-shadow: 0 4px 12px rgba(76, 5, 25, 0.24);
         }
 
         .btn-block {
@@ -401,11 +401,11 @@
         .btn-outline {
             background: #ffffff;
             color: var(--primary-dark);
-            border: 1px solid rgba(14, 114, 185, 0.24);
+            border: 1px solid rgba(136, 19, 55, 0.24);
         }
 
         .btn-outline:hover {
-            background: #EBF5FC;
+            background: #FDF2F4;
             border-color: var(--primary);
         }
 
@@ -417,8 +417,8 @@
         }
 
         .btn-info:hover {
-            background: #EBF5FC;
-            border-color: rgba(14, 114, 185, 0.35);
+            background: #FDF2F4;
+            border-color: rgba(136, 19, 55, 0.34);
         }
 
         .btn-whatsapp {
@@ -484,9 +484,9 @@
         }
 
         .region-btn {
-            background: linear-gradient(135deg, #0D5D9B, #1A84CD);
+            background: linear-gradient(135deg, #6E0D28 0%, #8E1638 60%, #A61C43 100%);
             color: #FFFFFF;
-            border: 1px solid rgba(212, 175, 55, 0.35);
+            border: 1px solid rgba(212, 175, 55, 0.40);
             border-radius: 13px;
             padding: 11px 11px;
             font-size: 13px;
@@ -500,15 +500,15 @@
             min-height: 76px;
             text-align: right;
             transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
-            box-shadow: 0 4px 12px rgba(13, 93, 155, 0.20);
+            box-shadow: 0 4px 12px rgba(76, 5, 25, 0.20);
             width: 100%;
             font-family: inherit;
         }
 
         .region-btn:hover {
-            background: linear-gradient(135deg, #0A4B7E, #1472B5);
-            border-color: rgba(243, 210, 122, 0.78);
-            box-shadow: 0 7px 18px rgba(13, 93, 155, 0.28);
+            background: linear-gradient(135deg, #54091E 0%, #76112E 60%, #8E1638 100%);
+            border-color: rgba(255, 224, 102, 0.80);
+            box-shadow: 0 7px 18px rgba(76, 5, 25, 0.28);
             transform: translateY(-2px);
         }
 
@@ -520,14 +520,14 @@
             color: #FFFFFF;
             font-weight: 800;
             font-size: 13px;
-            text-shadow: 0 1px 3px rgba(8, 47, 73, 0.55);
+            text-shadow: 0 1px 3px rgba(42, 4, 15, 0.55);
         }
 
         .region-btn > span:first-child i {
             color: #FFE066 !important;
             margin-top: 2px;
             flex-shrink: 0;
-            text-shadow: 0 1px 3px rgba(8, 47, 73, 0.55);
+            text-shadow: 0 1px 3px rgba(42, 4, 15, 0.55);
         }
 
         .region-meta-badge {
@@ -535,8 +535,8 @@
             align-items: center;
             justify-content: space-between;
             gap: 6px;
-            background: rgba(8, 47, 73, 0.32);
-            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(42, 4, 15, 0.36);
+            border: 1px solid rgba(255, 255, 255, 0.26);
             backdrop-filter: blur(4px);
             -webkit-backdrop-filter: blur(4px);
             border-radius: 999px;
@@ -553,11 +553,11 @@
             font-size: 12px;
             font-weight: 800;
             font-variant-numeric: tabular-nums;
-            text-shadow: 0 1px 2px rgba(8, 47, 73, 0.50);
+            text-shadow: 0 1px 2px rgba(42, 4, 15, 0.50);
         }
 
         .region-code-badge {
-            background: rgba(8, 47, 73, 0.32);
+            background: rgba(42, 4, 15, 0.34);
             color: #FDE68A;
             border: 1px solid rgba(253, 230, 138, 0.42);
             padding: 1px 7px;
@@ -1035,12 +1035,12 @@
             margin: 0;
         }
 
-        /* تحسينات الهوية البصرية النقابية والتربوية (السماوي الرسمي والذهبي الهادئ) */
+        /* تحسينات الهوية البصرية النقابية والتربوية (العنابي الملكي النضالي والذهبي الفاخر) */
         .header-motto-badge {
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            background: rgba(8, 47, 73, 0.32);
+            background: rgba(42, 4, 15, 0.36);
             border: 1px solid rgba(255, 224, 102, 0.50);
             color: #FFE066;
             padding: 3px 13px;
@@ -1049,21 +1049,21 @@
             font-weight: 800;
             margin-top: 9px;
             letter-spacing: 0.3px;
-            text-shadow: 0 1px 4px rgba(8, 47, 73, 0.70);
+            text-shadow: 0 1px 3px rgba(42, 4, 15, 0.65);
         }
 
-        /* شريط التنقل السريع المثبت (Sticky Quick Navigation Tabs) بلون النقابة السماوي */
+        /* شريط التنقل السريع المثبت (Sticky Quick Navigation Tabs) بالعنابي الملكي */
         .quick-nav-sticky {
             position: sticky;
             top: 0;
             z-index: 50;
-            background: rgba(214, 236, 250, 0.96);
+            background: rgba(248, 234, 237, 0.96);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1.5px solid rgba(14, 114, 185, 0.28);
+            border-bottom: 1.5px solid #E5B8C2;
             padding: 7px 12px;
             margin-bottom: 10px;
-            box-shadow: 0 3px 10px rgba(10, 78, 133, 0.08);
+            box-shadow: 0 3px 10px rgba(76, 5, 25, 0.08);
         }
 
         .quick-nav-inner {
@@ -1072,10 +1072,10 @@
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 5px;
-            background: rgba(14, 114, 185, 0.10);
+            background: rgba(136, 19, 55, 0.08);
             padding: 4px;
             border-radius: 12px;
-            border: 1px solid rgba(14, 114, 185, 0.18);
+            border: 1px solid rgba(136, 19, 55, 0.16);
         }
 
         @media (min-width: 768px) {
@@ -1087,7 +1087,7 @@
         .quick-nav-tab {
             border: 1px solid transparent;
             background: transparent;
-            color: #0C4A6E;
+            color: #4C0519;
             font-family: inherit;
             font-size: 12px;
             font-weight: 700;
@@ -1104,15 +1104,15 @@
         }
 
         .quick-nav-tab:hover {
-            color: #082F49;
+            color: #3B0715;
             background: rgba(255, 255, 255, 0.56);
         }
 
         .quick-nav-tab.is-active {
-            background: #0F6EB3;
+            background: #881337;
             color: #FFFFFF;
             border-color: rgba(212, 175, 55, 0.55);
-            box-shadow: 0 3px 10px rgba(15, 110, 179, 0.28);
+            box-shadow: 0 3px 10px rgba(136, 19, 55, 0.28);
             font-weight: 800;
         }
 
@@ -1123,7 +1123,7 @@
         .section-group-label {
             font-size: 14.5px;
             font-weight: 800;
-            color: #082F49;
+            color: #3B0715;
             margin: 22px 2px 12px;
             display: flex;
             align-items: center;
@@ -1138,13 +1138,13 @@
             content: "";
             flex: 1;
             height: 1.5px;
-            background: linear-gradient(to left, rgba(212, 175, 55, 0.70), transparent);
+            background: linear-gradient(to left, rgba(212, 175, 55, 0.72), transparent);
         }
 
-        /* بطاقات البوابة الحكومية الرسمية (موظف و NNS) بالأزرق السماوي الرسمي المتدرّج */
+        /* بطاقات البوابة الحكومية الرسمية (موظف و NNS) بالعنابي الملكي الفاخر */
         .moudhaf-portal-card {
-            background: linear-gradient(135deg, #0B5590, #167DC4);
-            border: 1px solid rgba(212, 175, 55, 0.45);
+            background: linear-gradient(135deg, #6B0F26 0%, #881337 55%, #9F1239 100%);
+            border: 1px solid rgba(212, 175, 55, 0.50);
             border-radius: 15px;
             padding: 13px 14px;
             color: #FFFFFF;
@@ -1153,7 +1153,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            box-shadow: 0 7px 20px rgba(11, 85, 144, 0.22);
+            box-shadow: 0 7px 20px rgba(76, 5, 25, 0.22);
             transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
             position: relative;
             overflow: hidden;
@@ -1169,16 +1169,16 @@
 
         .moudhaf-portal-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 11px 26px rgba(11, 85, 144, 0.30);
-            border-color: rgba(243, 210, 122, 0.80);
+            box-shadow: 0 11px 26px rgba(76, 5, 25, 0.30);
+            border-color: rgba(255, 224, 102, 0.80);
         }
 
         .moudhaf-icon-box {
             width: 44px;
             height: 44px;
             border-radius: 12px;
-            background: rgba(8, 47, 73, 0.28);
-            border: 1px solid rgba(255, 224, 102, 0.48);
+            background: rgba(42, 4, 15, 0.34);
+            border: 1px solid rgba(255, 224, 102, 0.50);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1201,15 +1201,15 @@
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            background: rgba(8, 47, 73, 0.32);
+            background: rgba(42, 4, 15, 0.36);
             color: #FDE68A;
-            border: 1px solid rgba(255, 255, 255, 0.28);
+            border: 1px solid rgba(255, 224, 102, 0.45);
             font-size: 10.5px;
             font-weight: 800;
             padding: 2px 9px;
             border-radius: 999px;
             margin-bottom: 4px;
-            text-shadow: 0 1px 2px rgba(8, 47, 73, 0.55);
+            text-shadow: 0 1px 2px rgba(42, 4, 15, 0.55);
         }
 
         .moudhaf-title {
@@ -1217,22 +1217,22 @@
             font-weight: 800;
             color: #FFFFFF;
             line-height: 1.35;
-            text-shadow: 0 1px 3px rgba(8, 47, 73, 0.55);
+            text-shadow: 0 1px 3px rgba(42, 4, 15, 0.55);
         }
 
         .moudhaf-desc {
             font-size: 11.5px;
-            color: #F0F9FF;
+            color: #FFF5F7;
             font-weight: 600;
             margin-top: 2px;
             line-height: 1.45;
-            text-shadow: 0 1px 2px rgba(8, 47, 73, 0.35);
+            text-shadow: 0 1px 2px rgba(42, 4, 15, 0.35);
         }
 
         .moudhaf-arrow {
-            background: rgba(8, 47, 73, 0.30);
+            background: rgba(42, 4, 15, 0.34);
             color: #FFE066;
-            border: 1px solid rgba(255, 255, 255, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.26);
             width: 32px;
             height: 32px;
             border-radius: 50%;
@@ -1248,10 +1248,10 @@
 
         .moudhaf-portal-card:hover .moudhaf-arrow {
             background: var(--gold);
-            color: #082F49;
+            color: #3B0715;
         }
 
-        /* شبكة الخدمات التربوية (عمودان ببطاقات سماوية فاتحة ناعمة وشريط علوي سماوي وأيقونات متناغمة) */
+        /* شبكة الخدمات التربوية (عمودان ببطاقات بيضاء دافئة وشريط علوي عنابي وأيقونات عنابية وذهبية) */
         .services-card-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -1259,9 +1259,9 @@
         }
 
         .service-tile-card {
-            background: #F2F9FE;
-            border: 1px solid rgba(14, 114, 185, 0.20);
-            border-top: 3px solid #167DC4;
+            background: #FFFDFD;
+            border: 1px solid rgba(136, 19, 55, 0.16);
+            border-top: 3px solid #881337;
             border-radius: 16px;
             padding: 15px 13px;
             text-align: right;
@@ -1279,10 +1279,10 @@
 
         .service-tile-card:hover {
             transform: translateY(-2px);
-            background: #E6F3FC;
+            background: #FDF5F7;
             box-shadow: var(--card-shadow-hover);
-            border-color: rgba(14, 114, 185, 0.38);
-            border-top-color: #0A4E85;
+            border-color: rgba(136, 19, 55, 0.34);
+            border-top-color: #4C0519;
         }
 
         .service-tile-icon {
@@ -1296,50 +1296,50 @@
             flex-shrink: 0;
         }
 
-        /* توحيد ألوان الأيقونات بتدرجات السماوي والأزرق الملكي والذهبي المنسجمة مع هوية النقابة */
+        /* توحيد ألوان الأيقونات بخلفيات دافئة متناسقة (#FBECEF و #FEF7E6) وأيقونات عنابية وذهبية داكنة */
         .service-tile-icon.pastel-sky {
-            background: #DFEFFB;
-            color: #0F6EB3;
-            border: 1px solid rgba(15, 110, 179, 0.24);
+            background: #FBECEF;
+            color: #881337;
+            border: 1px solid rgba(136, 19, 55, 0.22);
         }
 
         .service-tile-icon.pastel-teal {
-            background: #DDECF9;
-            color: #0B5590;
-            border: 1px solid rgba(11, 85, 144, 0.24);
+            background: #FEF7E6;
+            color: #B45309;
+            border: 1px solid rgba(180, 83, 9, 0.26);
         }
 
         .service-tile-icon.pastel-indigo {
-            background: #FBF4E2;
-            color: #9A7420;
-            border: 1px solid rgba(212, 175, 55, 0.45);
+            background: #FEF7E6;
+            color: #B45309;
+            border: 1px solid rgba(180, 83, 9, 0.26);
         }
 
         .service-tile-icon.pastel-emerald {
-            background: #E3F0FA;
-            color: #0A4E85;
-            border: 1px solid rgba(10, 78, 133, 0.24);
+            background: #FBECEF;
+            color: #881337;
+            border: 1px solid rgba(136, 19, 55, 0.22);
         }
 
         .service-tile-title {
             font-size: 13.5px;
             font-weight: 800;
-            color: #082F49;
+            color: #3B0715;
             line-height: 1.3;
         }
 
         .service-tile-desc {
             font-size: 11px;
-            color: #1E3A5F;
+            color: #5C2434;
             line-height: 1.45;
             font-weight: 600;
         }
 
-        /* بطاقة تقديم شكوى أو تظلم رسمي للقيادة بخلفية وردية هادئة وحد جانبي أحمر رسمي */
+        /* بطاقة تقديم شكوى أو تظلم رسمي للقيادة بخلفية كهرمانية ذهبية دافئة للتميّز الوظيفي عن العنابي */
         .grievance-full-card {
-            background: #FDF2F2;
-            border: 1px solid #F8CACA;
-            border-right: 4px solid #991B1B;
+            background: #FFFBEB;
+            border: 1px solid #FDE68A;
+            border-right: 4px solid #B45309;
             border-radius: 16px;
             padding: 13px 15px;
             width: 100%;
@@ -1348,17 +1348,17 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            box-shadow: 0 5px 16px rgba(153, 27, 27, 0.08);
+            box-shadow: 0 5px 16px rgba(180, 83, 9, 0.10);
             transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
             font-family: inherit;
         }
 
         .grievance-full-card:hover {
             transform: translateY(-2px);
-            background: #FCE8E8;
-            border-color: #F3A8A8;
-            border-right-color: #7F1D1D;
-            box-shadow: 0 8px 20px rgba(153, 27, 27, 0.13);
+            background: #FEF3C7;
+            border-color: #FCD34D;
+            border-right-color: #92400E;
+            box-shadow: 0 8px 20px rgba(180, 83, 9, 0.16);
         }
 
         .grievance-icon-box {
@@ -1366,8 +1366,8 @@
             height: 42px;
             border-radius: 12px;
             background: #FFFFFF;
-            border: 1px solid #FECACA;
-            color: #991B1B;
+            border: 1px solid #FCD34D;
+            color: #B45309;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1378,13 +1378,13 @@
         .grievance-card-title {
             font-size: 13.5px;
             font-weight: 800;
-            color: #881337;
+            color: #78350F;
             line-height: 1.35;
         }
 
         .grievance-card-desc {
             font-size: 11px;
-            color: #4C1D24;
+            color: #6B3F15;
             margin-top: 2px;
             font-weight: 600;
         }
@@ -1404,7 +1404,7 @@
         }
 
         .union-body-card {
-            background: #F5FAFE;
+            background: #FFFDFD;
             border: 1px solid var(--border-subtle);
             border-radius: 14px;
             padding: 12px 13px;
@@ -1432,20 +1432,20 @@
         }
 
         .union-body-card.union-card-council {
-            background: #E5F3FC;
-            border: 1px solid #1474B8;
-            box-shadow: 0 5px 16px rgba(20, 116, 184, 0.12);
+            background: #FBECEF;
+            border: 1px solid #881337;
+            box-shadow: 0 5px 16px rgba(136, 19, 55, 0.12);
         }
 
         .union-body-card.union-card-council:hover {
-            background: #D8ECFA;
-            border-color: #0A4E85;
+            background: #F5DDE3;
+            border-color: #4C0519;
         }
 
         .union-body-card:hover {
             transform: translateY(-1px);
-            border-color: rgba(14, 114, 185, 0.36);
-            background: #EBF5FC;
+            border-color: rgba(136, 19, 55, 0.34);
+            background: #FDF5F7;
             box-shadow: var(--card-shadow-hover);
         }
 
@@ -1453,9 +1453,9 @@
             width: 36px;
             height: 36px;
             border-radius: 10px;
-            background: #E5F3FC;
-            border: 1px solid rgba(14, 114, 185, 0.16);
-            color: var(--primary);
+            background: #FBECEF;
+            border: 1px solid rgba(136, 19, 55, 0.18);
+            color: #881337;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1464,21 +1464,21 @@
         }
 
         .union-body-icon.is-gold {
-            background: rgba(212, 175, 55, 0.14);
-            border-color: rgba(212, 175, 55, 0.34);
+            background: rgba(212, 175, 55, 0.15);
+            border-color: rgba(212, 175, 55, 0.38);
             color: #94701F;
         }
 
         .union-body-title {
             font-size: 13px;
             font-weight: 800;
-            color: #082F49;
+            color: #3B0715;
             line-height: 1.3;
         }
 
         .union-body-sub {
             font-size: 11px;
-            color: #1E3A5F;
+            color: #5C2434;
             font-weight: 600;
             margin-top: 2px;
             line-height: 1.35;
@@ -1486,14 +1486,14 @@
 
         .union-lock-tag {
             margin-right: auto;
-            color: #475569;
+            color: #5C2434;
             font-size: 11.5px;
             flex-shrink: 0;
         }
 
         .coord-portal-card {
-            background: linear-gradient(135deg, #072F54, #0E4D82);
-            border: 1px solid rgba(212, 175, 55, 0.48);
+            background: linear-gradient(135deg, #2A040F, #590D22);
+            border: 1px solid rgba(212, 175, 55, 0.52);
             border-radius: 15px;
             padding: 13px 15px;
             width: 100%;
@@ -1503,23 +1503,23 @@
             align-items: center;
             gap: 11px;
             color: #ffffff;
-            box-shadow: 0 6px 18px rgba(7, 47, 84, 0.22);
+            box-shadow: 0 6px 18px rgba(42, 4, 15, 0.26);
             transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
             font-family: inherit;
         }
 
         .coord-portal-card:hover {
             transform: translateY(-2px);
-            border-color: var(--gold);
-            box-shadow: 0 9px 22px rgba(7, 47, 84, 0.30);
+            border-color: #FFE066;
+            box-shadow: 0 9px 22px rgba(42, 4, 15, 0.34);
         }
 
         .coord-portal-icon {
             width: 38px;
             height: 38px;
             border-radius: 10px;
-            background: rgba(8, 47, 73, 0.36);
-            border: 1px solid rgba(255, 224, 102, 0.48);
+            background: rgba(42, 4, 15, 0.45);
+            border: 1px solid rgba(255, 224, 102, 0.52);
             color: #FFE066;
             display: flex;
             align-items: center;
@@ -1528,10 +1528,10 @@
             flex-shrink: 0;
         }
 
-        /* تذييل المنصة الرسمي بالأزرق السماوي الداكن */
+        /* تذييل المنصة الرسمي بالعنابي العميق والخط الذهبي */
         .union-footer {
-            background: linear-gradient(155deg, #07355C 0%, #0A4A7D 100%);
-            color: #F0F9FF;
+            background: linear-gradient(135deg, #3B0615 0%, #590D22 100%);
+            color: #FFF5F7;
             text-align: center;
             padding: 24px 15px;
             border-top: 2px solid #D4AF37;
@@ -1543,14 +1543,14 @@
             font-weight: 800;
             font-size: 14.5px;
             margin-bottom: 6px;
-            text-shadow: 0 1px 4px rgba(8, 47, 73, 0.70);
+            text-shadow: 0 1px 4px rgba(42, 4, 15, 0.65);
         }
 
         /* شريط الأخبار المتحرك (متداخل بأناقة أسفل الترويسة) */
         .news-ticker-bar {
-            background: #F5FAFE;
-            color: var(--primary-dark);
-            border: 1px solid rgba(14, 114, 185, 0.28);
+            background: #FFFDFD;
+            color: #3B0715;
+            border: 1px solid rgba(136, 19, 55, 0.22);
             border-radius: 999px;
             padding: 5px 6px 5px 12px;
             margin: -22px auto 10px;
@@ -1562,7 +1562,7 @@
             overflow: hidden;
             font-size: 13px;
             font-weight: 700;
-            box-shadow: 0 8px 22px rgba(10, 78, 133, 0.12);
+            box-shadow: 0 8px 22px rgba(76, 5, 25, 0.11);
             position: relative;
             z-index: 30;
         }
@@ -1574,7 +1574,7 @@
         }
 
         .news-ticker-badge {
-            background: #0E63A1;
+            background: linear-gradient(135deg, #7F1D1D, #9F1239);
             color: #ffffff;
             padding: 4px 12px;
             border-radius: 999px;
@@ -1585,7 +1585,7 @@
             align-items: center;
             gap: 5px;
             flex-shrink: 0;
-            box-shadow: 0 2px 6px rgba(14, 99, 161, 0.24);
+            box-shadow: 0 2px 6px rgba(76, 5, 25, 0.24);
         }
 
         .news-ticker-track-wrap {
@@ -1610,7 +1610,7 @@
             right: 0;
             width: max-content;
             white-space: nowrap;
-            color: var(--primary-dark);
+            color: #3B0715;
             will-change: transform;
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
@@ -1630,7 +1630,7 @@
             animation-play-state: paused !important;
         }
         .news-ticker-item-text {
-            color: var(--primary-dark);
+            color: #3B0715;
             font-weight: 700;
         }
         .ticker-sep-word {
@@ -1641,9 +1641,9 @@
             vertical-align: middle;
         }
         .ticker-sep-pill {
-            background: #E5F3FC;
-            color: #0A4E85;
-            border: 1px solid #B6DBF5;
+            background: #FBECEF;
+            color: #4C0519;
+            border: 1px solid #E5B8C2;
             padding: 1px 8px;
             border-radius: 999px;
             font-size: 11px;
@@ -1980,10 +1980,10 @@
             transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
         }
         .connection-status-bar.is-online {
-            background: rgba(8, 47, 73, 0.32);
+            background: rgba(42, 4, 15, 0.34);
             color: #FFFFFF;
             border: 1px solid rgba(255, 255, 255, 0.34);
-            box-shadow: 0 2px 10px rgba(7, 53, 92, 0.22);
+            box-shadow: 0 2px 10px rgba(42, 4, 15, 0.24);
         }
         .connection-status-bar.is-offline {
             background: rgba(245, 158, 11, 0.24);
@@ -2007,7 +2007,7 @@
         }
 
         /* ============================================================== */
-        /* جناح «التطوير المهني والذكاء التربوي» — جوهرة المنصة (السماوي العميق الفخم) */
+        /* جناح «التطوير المهني والذكاء التربوي» — جوهرة المنصة (العنابي الخمري الفخم) */
         /* ============================================================== */
         .pd-portal-grid {
             display: flex;
@@ -2021,13 +2021,13 @@
             gap: 13px;
             width: 100%;
             text-align: right;
-            background: linear-gradient(135deg, #083D6B 0%, #0E63A1 60%, #1B86CE 100%);
+            background: linear-gradient(135deg, #3B0615 0%, #6D0E2B 55%, #8F1537 100%);
             color: #ffffff;
-            border: 1px solid rgba(212, 175, 55, 0.48);
+            border: 1px solid rgba(212, 175, 55, 0.50);
             border-radius: 17px;
             padding: 15px 15px;
             cursor: pointer;
-            box-shadow: 0 8px 22px rgba(8, 61, 107, 0.22);
+            box-shadow: 0 8px 22px rgba(59, 6, 21, 0.24);
             transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
             font-family: inherit;
             position: relative;
@@ -2037,25 +2037,25 @@
             content: "";
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at 0% 0%, rgba(243, 210, 122, 0.18) 0%, transparent 56%);
+            background: radial-gradient(circle at 0% 0%, rgba(255, 224, 102, 0.16) 0%, transparent 56%);
             pointer-events: none;
         }
         .pd-portal-card:hover {
             transform: translateY(-2px);
-            border-color: rgba(243, 210, 122, 0.82);
-            box-shadow: 0 12px 28px rgba(8, 61, 107, 0.30);
+            border-color: rgba(255, 224, 102, 0.82);
+            box-shadow: 0 12px 28px rgba(59, 6, 21, 0.32);
         }
         .pd-portal-card.pd-card-gold {
-            background: linear-gradient(135deg, #07365F 0%, #0D5B94 58%, #187EC3 100%);
+            background: linear-gradient(135deg, #350513 0%, #640C27 55%, #841333 100%);
         }
         .pd-portal-card.pd-card-emerald {
-            background: linear-gradient(135deg, #094375 0%, #1068A8 58%, #1D8AD3 100%);
+            background: linear-gradient(135deg, #420819 0%, #75102E 55%, #96173B 100%);
         }
         .pd-icon-box {
             width: 48px;
             height: 48px;
             border-radius: 14px;
-            background: rgba(8, 47, 73, 0.30);
+            background: rgba(42, 4, 15, 0.36);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             border: 1px solid rgba(255, 224, 102, 0.50);
@@ -2085,37 +2085,37 @@
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            background: rgba(8, 47, 73, 0.32);
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            color: #FDE68A;
+            background: rgba(42, 4, 15, 0.38);
+            border: 1px solid rgba(255, 224, 102, 0.50);
+            color: #FFE066;
             font-size: 10px;
             font-weight: 800;
             padding: 1px 8px;
             border-radius: 999px;
             letter-spacing: 0.3px;
             white-space: nowrap;
-            text-shadow: 0 1px 2px rgba(8, 47, 73, 0.55);
+            text-shadow: 0 1px 2px rgba(42, 4, 15, 0.55);
         }
         .pd-card-title {
             font-size: 14.5px;
             font-weight: 800;
             color: #FFFFFF;
             line-height: 1.35;
-            text-shadow: 0 1px 3px rgba(8, 47, 73, 0.55);
+            text-shadow: 0 1px 3px rgba(42, 4, 15, 0.55);
         }
         .pd-card-desc {
             font-size: 11.5px;
-            color: #F0F9FF;
+            color: #FFF5F7;
             font-weight: 600;
             margin-top: 2px;
             line-height: 1.5;
-            text-shadow: 0 1px 2px rgba(8, 47, 73, 0.35);
+            text-shadow: 0 1px 2px rgba(42, 4, 15, 0.35);
         }
         .pd-card-arrow {
             width: 30px;
             height: 30px;
             border-radius: 50%;
-            background: rgba(8, 47, 73, 0.30);
+            background: rgba(42, 4, 15, 0.34);
             border: 1px solid rgba(255, 255, 255, 0.26);
             color: #FFE066;
             display: flex;
@@ -2602,7 +2602,7 @@
         }
 
         /* ============================================================== */
-        /* نافذة «أرشيف أنشطة النقابة» (بطاقة سماوية ملكية بإطار ذهبي رفيع) */
+        /* نافذة «أرشيف أنشطة النقابة» (بطاقة عنابية ملكية بلمسة ذهبية فاخرة) */
         /* ============================================================== */
         .ua-entry-btn {
             display: flex;
@@ -2612,25 +2612,25 @@
             text-align: right;
             padding: 13px 14px;
             border-radius: 15px;
-            background: linear-gradient(135deg, #0A4E85 0%, #167DC4 100%);
-            border: 1px solid rgba(212, 175, 55, 0.45);
+            background: linear-gradient(135deg, #6B0F26 0%, #881337 55%, #9F1239 100%);
+            border: 1px solid rgba(212, 175, 55, 0.50);
             color: #FFFFFF;
             cursor: pointer;
-            box-shadow: 0 7px 20px rgba(10, 78, 133, 0.22);
+            box-shadow: 0 7px 20px rgba(76, 5, 25, 0.22);
             transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
             font-family: inherit;
         }
         .ua-entry-btn:hover {
             transform: translateY(-2px);
-            border-color: rgba(243, 210, 122, 0.80);
-            box-shadow: 0 11px 26px rgba(10, 78, 133, 0.30);
+            border-color: rgba(255, 224, 102, 0.82);
+            box-shadow: 0 11px 26px rgba(76, 5, 25, 0.30);
         }
         .ua-entry-icon {
             width: 42px;
             height: 42px;
             border-radius: 11px;
-            background: rgba(8, 47, 73, 0.30);
-            border: 1px solid rgba(255, 224, 102, 0.48);
+            background: rgba(42, 4, 15, 0.34);
+            border: 1px solid rgba(255, 224, 102, 0.50);
             color: #FFE066;
             display: flex;
             align-items: center;
@@ -2851,7 +2851,7 @@
         <div class="card">
             <div class="card-title">
                 <i class="fas fa-chart-pie"></i> الإحصائيات العامة للمنتسبين
-                <span style="font-size: 11px; margin-right: auto; color: #0E63A1; background: #E5F3FC; border: 1px solid #B4D9F2; padding: 2px 8px; border-radius: 999px; font-weight: 700;">
+                <span style="font-size: 11px; margin-right: auto; color: #7F1D1D; background: #FBECEF; border: 1px solid #E5B8C2; padding: 2px 8px; border-radius: 999px; font-weight: 700;">
                     <i class="fas fa-sync-alt fa-spin" id="stat-refresh-icon"></i> تحديث تلقائي
                 </span>
             </div>
@@ -2967,7 +2967,7 @@
                     <div class="grievance-card-title">تقديم شكوى أو تظلم رسمي للقيادة</div>
                     <div class="grievance-card-desc">قيد رسمي مؤرّخ ومتابعة فورية لحالة التظلم مع أمانة العرائض</div>
                 </div>
-                <i class="fas fa-chevron-left" style="color: #BE123C; font-size: 13px; opacity: 0.75;"></i>
+                <i class="fas fa-chevron-left" style="color: #B45309; font-size: 13px; opacity: 0.85;"></i>
             </button>
         </div>
 
@@ -3047,10 +3047,10 @@
                     <i class="fas fa-photo-video"></i>
                 </div>
                 <div style="flex: 1; min-width: 0;">
-                    <div style="font-size: 13.5px; font-weight: 800; color: #FFFFFF; margin-bottom: 2px; text-shadow: 0 1px 3px rgba(8, 47, 73, 0.55);">
+                    <div style="font-size: 13.5px; font-weight: 800; color: #FFFFFF; margin-bottom: 2px; text-shadow: 0 1px 3px rgba(42, 4, 15, 0.55);">
                         أرشيف أنشطة النقابة الوطنية للمدرسين (نور)
                     </div>
-                    <div style="font-size: 11px; color: #F0F9FF; font-weight: 600; line-height: 1.45; text-shadow: 0 1px 2px rgba(8, 47, 73, 0.35);">
+                    <div style="font-size: 11px; color: #FFF5F7; font-weight: 600; line-height: 1.45; text-shadow: 0 1px 2px rgba(42, 4, 15, 0.35);">
                         الفيديوهات، الصور، الأوديو، النثر والشعر، والنشيد الوطني ونشيد النقابة
                     </div>
                 </div>
@@ -3078,7 +3078,7 @@
                         <div class="union-body-title">المجلس الوطني</div>
                         <div class="union-body-sub">أعضاء المجلس</div>
                     </div>
-                    <i class="fas fa-lock union-lock-tag" style="color: #1474B8;"></i>
+                    <i class="fas fa-lock union-lock-tag" style="color: #881337;"></i>
                 </button>
             </div>
 
@@ -3088,10 +3088,10 @@
                     <i class="fas fa-user-shield"></i>
                 </div>
                 <div style="flex: 1; min-width: 0;">
-                    <div style="font-size: 13.5px; font-weight: 800; color: #FFFFFF; line-height: 1.3; text-shadow: 0 1px 3px rgba(8, 47, 73, 0.55);">
+                    <div style="font-size: 13.5px; font-weight: 800; color: #FFFFFF; line-height: 1.3; text-shadow: 0 1px 3px rgba(42, 4, 15, 0.55);">
                         بوابة المنسق العام
                     </div>
-                    <div style="font-size: 11px; color: #F0F9FF; font-weight: 600; margin-top: 2px; text-shadow: 0 1px 2px rgba(8, 47, 73, 0.35);">
+                    <div style="font-size: 11px; color: #FFF5F7; font-weight: 600; margin-top: 2px; text-shadow: 0 1px 2px rgba(42, 4, 15, 0.35);">
                         إدارة الأعضاء، الأخبار، المكتبة الرقمية، والشكاوى
                     </div>
                 </div>
@@ -3221,18 +3221,18 @@
     <!-- تذييل المنصة الرسمي -->
     <footer class="union-footer">
         <div class="footer-motto">النقابة الوطنية للمدرسين (نور) — وحدة • نضال • حوار</div>
-        <div style="margin-bottom: 10px; font-size: 12px; color: #F0F9FF; font-weight: 600; text-shadow: 0 1px 2px rgba(8, 47, 73, 0.35);">
+        <div style="margin-bottom: 10px; font-size: 12px; color: #FFF5F7; font-weight: 600; text-shadow: 0 1px 2px rgba(42, 4, 15, 0.35);">
             بوابة الخدمات التربوية والنقابية الرقمية | الجمهورية الإسلامية الموريتانية
         </div>
         <div style="display: flex; justify-content: center; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; font-size: 12.5px;">
-            <span style="color: #FFFFFF; font-weight: 700; text-shadow: 0 1px 2px rgba(8, 47, 73, 0.45);">
+            <span style="color: #FFFFFF; font-weight: 700; text-shadow: 0 1px 2px rgba(42, 4, 15, 0.45);">
                 <i class="fas fa-envelope" style="color: #FFE066; margin-left: 4px;"></i> البريد الرسمي للنقابة:
             </span>
-            <a href="mailto:nourdec2023@gmail.com" style="color: #FFE066; text-decoration: none; font-weight: 800; direction: ltr; unicode-bidi: embed; text-shadow: 0 1px 4px rgba(8, 47, 73, 0.70);">
+            <a href="mailto:nourdec2023@gmail.com" style="color: #FFE066; text-decoration: none; font-weight: 800; direction: ltr; unicode-bidi: embed; text-shadow: 0 1px 4px rgba(42, 4, 15, 0.65);">
                 nourdec2023@gmail.com
             </a>
         </div>
-        <div style="font-size: 11.5px; color: #E0F2FE; font-weight: 600;">
+        <div style="font-size: 11.5px; color: #FDECEF; font-weight: 600;">
             جميع الحقوق محفوظة &copy; 2026 النقابة الوطنية للمدرسين (نور)
         </div>
     </footer>
