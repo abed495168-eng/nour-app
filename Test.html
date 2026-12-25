@@ -8720,8 +8720,9 @@
                             </select>
                             <div id="bulletin-threshold-wrap" class="bulletin-threshold-wrap" style="display: none;">
                                 <label for="bulletin-pass-threshold-input" class="bulletin-rule-label">العتبة:</label>
-                                <input id="bulletin-pass-threshold-input" type="text" inputmode="decimal" min="0" max="20" step="0.25" value="9" class="bulletin-threshold-input" aria-label="عتبة النجاح من 20">
+                                <input id="bulletin-pass-threshold-input" type="text" inputmode="decimal" min="0" max="20" step="0.25" value="8" placeholder="8" class="bulletin-threshold-input" aria-label="عتبة النجاح من 20">
                                 <div class="bulletin-threshold-presets" role="group" aria-label="عتبات سريعة">
+                                    <button type="button" class="bulletin-preset-btn" data-threshold="8">8</button>
                                     <button type="button" class="bulletin-preset-btn" data-threshold="9">9</button>
                                     <button type="button" class="bulletin-preset-btn" data-threshold="9.5">9.5</button>
                                     <button type="button" class="bulletin-preset-btn" data-threshold="10">10</button>
@@ -8850,7 +8851,7 @@
 
                         function loadPassRulePrefs() {
                             let rule = 'manual';
-                            let threshold = 9;
+                            let threshold = 8;
                             try {
                                 const savedRule = localStorage.getItem(PASS_RULE_STORAGE_KEY);
                                 if (savedRule && ALLOWED_PASS_RULES.indexOf(savedRule) !== -1) {
