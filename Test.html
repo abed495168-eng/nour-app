@@ -6639,6 +6639,86 @@
                             font-weight: 700;
                             line-height: 1.6;
                         }
+                        .bulletin-rule-toolbar {
+                            width: 100%;
+                            display: flex;
+                            flex-wrap: wrap;
+                            align-items: center;
+                            gap: 8px;
+                            padding: 7px 10px;
+                            border-radius: 6px;
+                            background: rgba(255, 255, 255, 0.12);
+                            border: 1px solid rgba(255, 255, 255, 0.25);
+                            font-size: 12.5px;
+                            color: #fff;
+                        }
+                        .bulletin-rule-label {
+                            font-weight: 700;
+                            white-space: nowrap;
+                        }
+                        .bulletin-rule-select {
+                            font-family: 'Tajawal', sans-serif;
+                            font-size: 12.5px;
+                            font-weight: 700;
+                            padding: 4px 8px;
+                            border-radius: 5px;
+                            border: 1px solid rgba(255, 255, 255, 0.35);
+                            background: #fff;
+                            color: #0b4824;
+                            cursor: pointer;
+                            outline: none;
+                        }
+                        .bulletin-threshold-wrap {
+                            display: inline-flex;
+                            flex-wrap: wrap;
+                            align-items: center;
+                            gap: 6px;
+                        }
+                        .bulletin-threshold-input {
+                            width: 58px;
+                            padding: 4px 6px;
+                            border-radius: 5px;
+                            border: 1px solid rgba(255, 255, 255, 0.45);
+                            background: #fff;
+                            color: #111;
+                            font-family: 'Tajawal', sans-serif;
+                            font-size: 12.5px;
+                            font-weight: 800;
+                            text-align: center;
+                            outline: none;
+                            direction: ltr;
+                        }
+                        .bulletin-threshold-input.is-threshold-invalid {
+                            border: 2px solid #ef4444;
+                            background: #fef2f2;
+                            color: #b91c1c;
+                        }
+                        .bulletin-threshold-presets {
+                            display: inline-flex;
+                            align-items: center;
+                            gap: 4px;
+                        }
+                        .bulletin-preset-btn {
+                            border: 1px solid rgba(255, 255, 255, 0.4);
+                            background: rgba(255, 255, 255, 0.14);
+                            color: #fff;
+                            font-family: 'Tajawal', sans-serif;
+                            font-size: 12px;
+                            font-weight: 700;
+                            padding: 3px 8px;
+                            border-radius: 5px;
+                            cursor: pointer;
+                            direction: ltr;
+                            transition: 0.15s;
+                        }
+                        .bulletin-preset-btn:hover {
+                            background: rgba(255, 255, 255, 0.25);
+                        }
+                        .bulletin-preset-btn.is-active {
+                            background: #d4af37;
+                            color: #111;
+                            border-color: #d4af37;
+                        }
                         table { page-break-inside: auto; }
                         tr { page-break-inside: avoid; page-break-after: auto; }
                         thead { display: table-header-group; }
@@ -6650,7 +6730,7 @@
                             * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
                             body { background: #fff; margin: 0; padding: 0; }
                             .paper-container { box-shadow: none; padding: 0; margin: 0; max-width: 100%; width: 100%; border-radius: 0; }
-                            .no-print-bar, .no-print, .bulletin-calc-warning { display: none !important; }
+                            .no-print-bar, .no-print, .bulletin-calc-warning, .bulletin-rule-toolbar { display: none !important; }
                             .bulletin-score-cell.is-score-warning,
                             .bulletin-score-input.is-score-warning {
                                 background: transparent !important;
@@ -6677,6 +6757,25 @@
                             <button class="action-btn btn-print" onclick="window.print()">🖨️ طباعة ملونة A4 / PDF</button>
                             <button class="action-btn btn-clear" onclick="clearData()">🗑️ تفريغ</button>
                         </div>
+                        ${docId === 'p_bulletin' ? `
+                        <div class="bulletin-rule-toolbar no-print" data-html2pdf-ignore="true" role="group" aria-label="إعداد قاعدة النتيجة">
+                            <label for="bulletin-pass-rule-select" class="bulletin-rule-label">قاعدة النتيجة:</label>
+                            <select id="bulletin-pass-rule-select" class="bulletin-rule-select">
+                                <option value="manual">يدوي (يحدّده المعلم)</option>
+                                <option value="auto_pass">الكل ناجح (سنة أولى / قسمين)</option>
+                                <option value="threshold">حسب عتبة النجاح</option>
+                            </select>
+                            <div id="bulletin-threshold-wrap" class="bulletin-threshold-wrap" style="display: none;">
+                                <label for="bulletin-pass-threshold-input" class="bulletin-rule-label">العتبة:</label>
+                                <input id="bulletin-pass-threshold-input" type="text" inputmode="decimal" min="0" max="20" step="0.25" value="9" class="bulletin-threshold-input" aria-label="عتبة النجاح من 20">
+                                <div class="bulletin-threshold-presets" role="group" aria-label="عتبات سريعة">
+                                    <button type="button" class="bulletin-preset-btn" data-threshold="9">9</button>
+                                    <button type="button" class="bulletin-preset-btn" data-threshold="9.5">9.5</button>
+                                    <button type="button" class="bulletin-preset-btn" data-threshold="10">10</button>
+                                </div>
+                            </div>
+                        </div>
+                        ` : ''}
                     </div>
 
                     <div class="paper-container" id="printable-content">
@@ -6783,7 +6882,106 @@
                             return { state: 'valid', value: val };
                         }
 
-                        function recalcBulletin() {
+                        const PASS_RULE_STORAGE_KEY = 'nour_exam_pass_rule';
+                        const PASS_THRESHOLD_STORAGE_KEY = 'nour_exam_pass_threshold';
+                        const ALLOWED_PASS_RULES = ['manual', 'auto_pass', 'threshold'];
+                        let bulletinResultManuallyEdited = false;
+
+                        function parsePassThreshold(raw) {
+                            const normalized = normalizeBulletinNumberInput(raw);
+                            if (!normalized || !/^\\d+(?:\\.\\d+)?$/.test(normalized)) return null;
+                            const val = parseFloat(normalized);
+                            if (!isFinite(val) || val < 0 || val > 20) return null;
+                            return Math.round((val + Number.EPSILON) * 100) / 100;
+                        }
+
+                        function loadPassRulePrefs() {
+                            let rule = 'manual';
+                            let threshold = 9;
+                            try {
+                                const savedRule = localStorage.getItem(PASS_RULE_STORAGE_KEY);
+                                if (savedRule && ALLOWED_PASS_RULES.indexOf(savedRule) !== -1) {
+                                    rule = savedRule;
+                                }
+                                const savedTh = localStorage.getItem(PASS_THRESHOLD_STORAGE_KEY);
+                                const parsedTh = parsePassThreshold(savedTh);
+                                if (parsedTh !== null) {
+                                    threshold = parsedTh;
+                                }
+                            } catch (e) {}
+                            return { rule, threshold };
+                        }
+
+                        function savePassRulePref(rule) {
+                            if (ALLOWED_PASS_RULES.indexOf(rule) === -1) return;
+                            try {
+                                localStorage.setItem(PASS_RULE_STORAGE_KEY, rule);
+                            } catch (e) {}
+                        }
+
+                        function savePassThresholdPref(threshold) {
+                            if (typeof threshold !== 'number' || !isFinite(threshold) || threshold < 0 || threshold > 20) return;
+                            try {
+                                localStorage.setItem(PASS_THRESHOLD_STORAGE_KEY, formatCleanScore(threshold));
+                            } catch (e) {}
+                        }
+
+                        function getActivePassRuleState() {
+                            const ruleSelect = document.getElementById('bulletin-pass-rule-select');
+                            const thresholdInput = document.getElementById('bulletin-pass-threshold-input');
+                            const prefs = loadPassRulePrefs();
+
+                            const rule = (ruleSelect && ALLOWED_PASS_RULES.indexOf(ruleSelect.value) !== -1)
+                                ? ruleSelect.value
+                                : prefs.rule;
+
+                            let threshold = prefs.threshold;
+                            let thresholdInvalid = false;
+                            if (thresholdInput) {
+                                const parsed = parsePassThreshold(thresholdInput.value);
+                                if (parsed !== null) {
+                                    threshold = parsed;
+                                } else {
+                                    thresholdInvalid = true;
+                                }
+                            }
+                            return { rule, threshold, thresholdInvalid };
+                        }
+
+                        function updatePassRuleToolbarUI() {
+                            const ruleSelect = document.getElementById('bulletin-pass-rule-select');
+                            const thresholdWrap = document.getElementById('bulletin-threshold-wrap');
+                            const thresholdInput = document.getElementById('bulletin-pass-threshold-input');
+                            if (!ruleSelect) return;
+
+                            const state = getActivePassRuleState();
+                            if (thresholdWrap) {
+                                thresholdWrap.style.display = (state.rule === 'threshold') ? 'inline-flex' : 'none';
+                            }
+                            if (thresholdInput) {
+                                thresholdInput.classList.toggle('is-threshold-invalid', state.rule === 'threshold' && state.thresholdInvalid);
+                            }
+                            document.querySelectorAll('.bulletin-preset-btn').forEach(btn => {
+                                const presetVal = parseFloat(btn.getAttribute('data-threshold'));
+                                const isActive = !state.thresholdInvalid && Math.abs(presetVal - state.threshold) < 0.001;
+                                btn.classList.toggle('is-active', isActive);
+                            });
+                        }
+
+                        function applyResultColorByText(resultEl) {
+                            if (!resultEl) return;
+                            const txt = (resultEl.innerText || '').trim();
+                            if (txt === 'ناجح') {
+                                resultEl.style.color = '#0b4824';
+                            } else if (txt === 'راسب') {
+                                resultEl.style.color = '#b91c1c';
+                            } else {
+                                resultEl.style.color = '#111';
+                            }
+                        }
+
+                        function recalcBulletin(forceResultUpdate) {
+                            const shouldForceResult = (forceResultUpdate === true);
                             const table = document.querySelector('.bulletin-auto-calc-table');
                             if (!table) return;
                             const scoreInputs = table.querySelectorAll('.bulletin-score-input');
@@ -6839,13 +7037,19 @@
                             const avgEl = table.querySelector('.bulletin-avg-output');
                             const resultEl = table.querySelector('.bulletin-result-output');
                             const warningBox = document.querySelector('.bulletin-calc-warning');
+                            const ruleState = getActivePassRuleState();
 
                             if (validCount === 0) {
                                 if (totalEl) totalEl.innerText = '';
                                 if (avgEl) avgEl.innerText = '';
                                 if (resultEl) {
-                                    resultEl.innerText = '';
-                                    resultEl.style.color = '#111';
+                                    if (shouldForceResult || (ruleState.rule !== 'manual' && !bulletinResultManuallyEdited)) {
+                                        resultEl.innerText = '';
+                                        resultEl.style.color = '#111';
+                                        bulletinResultManuallyEdited = false;
+                                    } else {
+                                        applyResultColorByText(resultEl);
+                                    }
                                 }
                             } else {
                                 const cleanTotal = formatCleanScore(total);
@@ -6855,13 +7059,35 @@
 
                                 if (totalEl) totalEl.innerText = cleanTotal;
                                 if (avgEl) avgEl.innerText = cleanAvg;
+
                                 if (resultEl) {
-                                    if (roundedAvg >= 10) {
-                                        resultEl.innerText = 'ناجح';
-                                        resultEl.style.color = '#0b4824';
+                                    if (shouldForceResult || !bulletinResultManuallyEdited) {
+                                        if (ruleState.rule === 'auto_pass') {
+                                            resultEl.innerText = 'ناجح';
+                                            resultEl.style.color = '#0b4824';
+                                            bulletinResultManuallyEdited = false;
+                                        } else if (ruleState.rule === 'threshold') {
+                                            if (!ruleState.thresholdInvalid) {
+                                                if (roundedAvg >= ruleState.threshold) {
+                                                    resultEl.innerText = 'ناجح';
+                                                    resultEl.style.color = '#0b4824';
+                                                } else {
+                                                    resultEl.innerText = 'راسب';
+                                                    resultEl.style.color = '#b91c1c';
+                                                }
+                                                bulletinResultManuallyEdited = false;
+                                            }
+                                        } else {
+                                            if (shouldForceResult) {
+                                                resultEl.innerText = '';
+                                                resultEl.style.color = '#111';
+                                                bulletinResultManuallyEdited = false;
+                                            } else {
+                                                applyResultColorByText(resultEl);
+                                            }
+                                        }
                                     } else {
-                                        resultEl.innerText = 'راسب';
-                                        resultEl.style.color = '#b91c1c';
+                                        applyResultColorByText(resultEl);
                                     }
                                 }
                             }
@@ -6875,6 +7101,7 @@
                                     warningBox.style.display = 'none';
                                 }
                             }
+                            updatePassRuleToolbarUI();
                         }
 
                         function bindBulletinAutoCalc() {
@@ -6884,8 +7111,13 @@
                             scoreInputs.forEach((el, idx) => {
                                 if (el.getAttribute('data-calc-bound') === '1') return;
                                 el.setAttribute('data-calc-bound', '1');
-                                el.addEventListener('input', recalcBulletin);
-                                el.addEventListener('blur', recalcBulletin);
+                                el.addEventListener('input', () => {
+                                    const ruleState = getActivePassRuleState();
+                                    recalcBulletin(ruleState.rule !== 'manual');
+                                });
+                                el.addEventListener('blur', () => {
+                                    recalcBulletin(false);
+                                });
                                 el.addEventListener('keydown', (ev) => {
                                     if (ev.key === 'Enter') {
                                         ev.preventDefault();
@@ -6894,6 +7126,81 @@
                                     }
                                 });
                             });
+
+                            const resultEl = document.querySelector('.bulletin-result-output');
+                            if (resultEl && resultEl.getAttribute('data-manual-bound') !== '1') {
+                                resultEl.setAttribute('data-manual-bound', '1');
+                                resultEl.addEventListener('input', () => {
+                                    bulletinResultManuallyEdited = true;
+                                    applyResultColorByText(resultEl);
+                                });
+                            }
+
+                            const ruleSelect = document.getElementById('bulletin-pass-rule-select');
+                            const thresholdInput = document.getElementById('bulletin-pass-threshold-input');
+                            const prefs = loadPassRulePrefs();
+
+                            if (ruleSelect && ruleSelect.getAttribute('data-rule-bound') !== '1') {
+                                ruleSelect.setAttribute('data-rule-bound', '1');
+                                ruleSelect.value = prefs.rule;
+                                ruleSelect.addEventListener('change', () => {
+                                    const nextRule = ALLOWED_PASS_RULES.indexOf(ruleSelect.value) !== -1
+                                        ? ruleSelect.value
+                                        : 'manual';
+                                    savePassRulePref(nextRule);
+                                    bulletinResultManuallyEdited = false;
+                                    updatePassRuleToolbarUI();
+                                    recalcBulletin(nextRule !== 'manual');
+                                    scheduleAutoSaveToDevice();
+                                });
+                            }
+
+                            if (thresholdInput && thresholdInput.getAttribute('data-threshold-bound') !== '1') {
+                                thresholdInput.setAttribute('data-threshold-bound', '1');
+                                thresholdInput.value = formatCleanScore(prefs.threshold);
+                                thresholdInput.addEventListener('input', () => {
+                                    const parsed = parsePassThreshold(thresholdInput.value);
+                                    if (parsed !== null) {
+                                        savePassThresholdPref(parsed);
+                                        bulletinResultManuallyEdited = false;
+                                        recalcBulletin(true);
+                                        scheduleAutoSaveToDevice();
+                                    } else {
+                                        updatePassRuleToolbarUI();
+                                    }
+                                });
+                                thresholdInput.addEventListener('blur', () => {
+                                    const parsed = parsePassThreshold(thresholdInput.value);
+                                    if (parsed !== null) {
+                                        thresholdInput.value = formatCleanScore(parsed);
+                                        savePassThresholdPref(parsed);
+                                    }
+                                    updatePassRuleToolbarUI();
+                                });
+                            }
+
+                            document.querySelectorAll('.bulletin-preset-btn').forEach(btn => {
+                                if (btn.getAttribute('data-preset-bound') === '1') return;
+                                btn.setAttribute('data-preset-bound', '1');
+                                btn.addEventListener('click', () => {
+                                    const parsed = parsePassThreshold(btn.getAttribute('data-threshold'));
+                                    if (parsed === null) return;
+                                    if (thresholdInput) {
+                                        thresholdInput.value = formatCleanScore(parsed);
+                                    }
+                                    savePassThresholdPref(parsed);
+                                    if (ruleSelect && ruleSelect.value !== 'threshold') {
+                                        ruleSelect.value = 'threshold';
+                                        savePassRulePref('threshold');
+                                    }
+                                    bulletinResultManuallyEdited = false;
+                                    updatePassRuleToolbarUI();
+                                    recalcBulletin(true);
+                                    scheduleAutoSaveToDevice();
+                                });
+                            });
+
+                            updatePassRuleToolbarUI();
                         }
 
                         function saveToDevice(silent = false) {
@@ -6952,7 +7259,11 @@
                                 }
                             }
                             bindBulletinAutoCalc();
-                            recalcBulletin();
+                            const savedResultEl = document.querySelector('.bulletin-result-output');
+                            if (savedResultEl && (savedResultEl.innerText || '').trim() !== '') {
+                                bulletinResultManuallyEdited = true;
+                            }
+                            recalcBulletin(false);
                             bindAutoSaveListeners();
                         }
 
