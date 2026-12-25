@@ -5933,6 +5933,29 @@
             outline: none;
         }
         .sg-ctrl-input { width: 58px; text-align: center; direction: ltr; }
+        .sg-row-count-combo {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: nowrap;
+            white-space: nowrap;
+        }
+        .sg-mobile-tools-toggle {
+            display: none;
+        }
+        .sg-scroll-hint {
+            display: none;
+            max-width: 297mm;
+            margin: 0 auto 7px;
+            padding: 5px 10px;
+            border-radius: 6px;
+            background: #FEF9C3;
+            border: 1px solid #EAB308;
+            color: #713F12;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-align: center;
+        }
         .sg-paste-drawer {
             display: none;
             background: rgba(255, 255, 255, 0.10);
@@ -6096,9 +6119,12 @@
             font-weight: 800;
         }
         .sg-year-pill .sg-inline-field {
-            min-width: 78px;
+            min-width: 82px;
             border-bottom-color: #CA8A04;
             color: #422006;
+            direction: ltr;
+            unicode-bidi: isolate;
+            text-align: center;
         }
         .sg-meta-line {
             display: inline-flex;
@@ -6146,7 +6172,9 @@
             font-weight: 700;
             color: #0f172a;
             background: transparent;
-            min-width: 78px;
+            width: 72px;
+            min-width: 68px;
+            max-width: 82px;
             text-align: center;
         }
         .sg-small-box .sg-inline-field {
@@ -6184,6 +6212,7 @@
         .sg-subject-item.is-date .sg-inline-field {
             text-align: center;
             direction: ltr;
+            unicode-bidi: isolate;
         }
 
         /* 2. جدول الدرجات (10 أعمدة - 5 مجموعات لونية) */
@@ -6375,7 +6404,8 @@
         }
 
         /* وضع التصدير عبر html2pdf لتنظيف الظلال والـ placeholders */
-        body.is-exporting-pdf .sg-paper {
+        body.is-exporting-pdf .sg-paper,
+        .sg-paper.is-exporting-pdf {
             box-shadow: none !important;
             border-radius: 0 !important;
             margin: 0 !important;
@@ -6387,16 +6417,73 @@
             overflow: visible !important;
             padding: 0 !important;
         }
-        body.is-exporting-pdf .sg-editable:empty::before {
-            content: "" !important;
+        body.is-exporting-pdf .sg-scroll-hint {
+            display: none !important;
         }
-        body.is-exporting-pdf .sg-score-cell.is-invalid {
+        body.is-exporting-pdf .sg-editable:empty::before,
+        .sg-paper.is-exporting-pdf .sg-editable:empty::before {
+            content: "" !important;
+            color: transparent !important;
+        }
+        body.is-exporting-pdf ::placeholder,
+        .sg-paper.is-exporting-pdf ::placeholder {
+            color: transparent !important;
+        }
+        body.is-exporting-pdf .sg-score-cell.is-invalid,
+        .sg-paper.is-exporting-pdf .sg-score-cell.is-invalid {
             background: transparent !important;
             box-shadow: none !important;
             color: #0f172a !important;
         }
         body.is-exporting-pdf .sg-page-num::after {
             content: "" !important;
+        }
+
+        @media (max-width: 1140px) {
+            .sg-scroll-hint {
+                display: block;
+            }
+        }
+        @media (max-width: 640px) {
+            .sg-page-shell {
+                padding: 8px;
+            }
+            .sg-toolbar {
+                padding: 7px 9px;
+                gap: 6px;
+                margin-bottom: 8px;
+            }
+            .sg-toolbar-title {
+                font-size: 12.5px;
+            }
+            .sg-save-badge {
+                font-size: 10.5px;
+                padding: 2px 7px;
+            }
+            .sg-btn {
+                padding: 5px 8px;
+                font-size: 11px;
+                gap: 3px;
+            }
+            .sg-ctrl-label,
+            .sg-ctrl-input,
+            .sg-ctrl-select {
+                font-size: 11.5px;
+            }
+            .sg-ctrl-select {
+                max-width: 100%;
+            }
+            .sg-mobile-tools-toggle {
+                display: inline-flex;
+            }
+            .sg-toolbar-controls-panel {
+                display: none;
+                border-top: 1px solid rgba(255, 255, 255, 0.22);
+                padding-top: 7px;
+            }
+            .sg-toolbar-controls-panel.is-open {
+                display: flex;
+            }
         }
 
         @page {
@@ -6412,6 +6499,7 @@
             }
             .sg-page-shell { padding: 0 !important; }
             .sg-toolbar,
+            .sg-scroll-hint,
             .sg-warning-banner,
             .no-print {
                 display: none !important;
@@ -6430,6 +6518,14 @@
             }
             .sg-editable:empty::before {
                 content: "" !important;
+                color: transparent !important;
+            }
+            ::placeholder {
+                color: transparent !important;
+            }
+            input::placeholder,
+            textarea::placeholder {
+                color: transparent !important;
             }
             .sg-score-cell.is-invalid {
                 background: transparent !important;
@@ -6452,6 +6548,7 @@
                 <span id="sg-save-status" class="sg-save-badge">الحفظ التلقائي مفعل</span>
             </div>
             <div class="sg-toolbar-group">
+                <button type="button" id="sg-btn-toggle-tools" class="sg-btn sg-btn-ghost sg-mobile-tools-toggle" aria-expanded="false" aria-controls="sg-toolbar-controls-panel">أدوات الجدول والحساب</button>
                 <button type="button" id="sg-btn-save" class="sg-btn sg-btn-save">حفظ مؤقت</button>
                 <button type="button" id="sg-btn-clear" class="sg-btn sg-btn-danger">تفريغ الحقول</button>
                 <button type="button" id="sg-btn-print" class="sg-btn sg-btn-ghost">طباعة المتصفح</button>
@@ -6459,17 +6556,19 @@
             </div>
         </div>
 
-        <div class="sg-toolbar-row">
+        <div id="sg-toolbar-controls-panel" class="sg-toolbar-row sg-toolbar-controls-panel">
             <div class="sg-toolbar-group">
                 <button type="button" id="sg-btn-add-row" class="sg-btn sg-btn-light">+ إضافة صف</button>
                 <button type="button" id="sg-btn-del-row" class="sg-btn sg-btn-teal">- حذف آخر صف</button>
-                <label for="sg-row-count-input" class="sg-ctrl-label">عدد الصفوف:</label>
-                <input id="sg-row-count-input" type="number" min="1" max="100" value="20" class="sg-ctrl-input">
-                <button type="button" id="sg-btn-apply-count" class="sg-btn sg-btn-amber">تطبيق</button>
-                <button type="button" id="sg-btn-toggle-paste" class="sg-btn sg-btn-ghost">لصق قائمة أسماء دفعة واحدة</button>
+                <div class="sg-row-count-combo">
+                    <label for="sg-row-count-input" class="sg-ctrl-label">عدد الصفوف:</label>
+                    <input id="sg-row-count-input" type="number" min="1" max="100" value="20" class="sg-ctrl-input">
+                    <button type="button" id="sg-btn-apply-count" class="sg-btn sg-btn-amber">تطبيق</button>
+                </div>
             </div>
 
             <div class="sg-toolbar-group">
+                <button type="button" id="sg-btn-toggle-paste" class="sg-btn sg-btn-ghost">لصق قائمة أسماء دفعة واحدة</button>
                 <label for="sg-annual-mode-select" class="sg-ctrl-label">حساب المعدل السنوي:</label>
                 <select id="sg-annual-mode-select" class="sg-ctrl-select">
                     <option value="simple_avg">متوسط بسيط (معدل الاختبارات + الامتحانات المُدخلة) ÷ عددها</option>
@@ -6489,6 +6588,8 @@
     </div>
 
     <div id="sg-warning-banner" class="sg-warning-banner no-print" data-html2pdf-ignore="true" role="alert" aria-live="polite"></div>
+
+    <div class="sg-scroll-hint no-print" data-html2pdf-ignore="true">اسحب أفقياً لعرض كامل الكشف (A4 بالعرض) ←→</div>
 
     <!-- حاوية تمرير أفقي للهاتف دون التأثير على الصفحة -->
     <div class="sg-paper-scroll">
@@ -6515,7 +6616,7 @@
                     <div class="sg-header-left">
                         <div class="sg-year-pill">
                             <span>السنة الدراسية:</span>
-                            <span id="sg-year-input" class="sg-editable sg-inline-field" contenteditable="true" data-placeholder="2026 / 2027"></span>
+                            <span id="sg-year-input" dir="ltr" class="sg-editable sg-inline-field" contenteditable="true" data-placeholder="2026 / 2027"></span>
                         </div>
                         <div class="sg-meta-line">
                             <span>القسم:</span>
@@ -6561,7 +6662,7 @@
                     </div>
                     <div class="sg-subject-item is-date">
                         <span>التاريخ:</span>
-                        <span id="sg-date-input" class="sg-editable sg-inline-field" contenteditable="true" data-placeholder=".... / .... / ...."></span>
+                        <span id="sg-date-input" dir="ltr" class="sg-editable sg-inline-field" contenteditable="true" data-placeholder=".... / .... / ...."></span>
                     </div>
                 </div>
 
@@ -6731,20 +6832,35 @@
         const cls = getTextVal('sg-class-input');
         const year = getTextVal('sg-year-input');
 
+        const footerEl = document.getElementById('sg-footer-dynamic-text');
+        if (!footerEl) return;
+
+        footerEl.textContent = '';
         const parts = [];
         if (wilaya) parts.push(wilaya);
         if (school) parts.push(school);
 
-        let desc = 'كشف درجات القسم';
-        if (cls) desc += ' ' + cls;
-        if (year) desc += ' السنة الدراسية (' + year + ')';
-        if (wilaya || school || cls || year) {
-            parts.push(desc);
+        if (parts.length === 0 && !cls && !year) {
+            footerEl.textContent = 'كشف درجات الاختبارات والامتحانات الفصلية';
+            return;
         }
 
-        const footerEl = document.getElementById('sg-footer-dynamic-text');
-        if (footerEl) {
-            footerEl.textContent = parts.length > 0 ? parts.join(' - ') : 'كشف درجات الاختبارات والامتحانات الفصلية';
+        if (parts.length > 0) {
+            footerEl.appendChild(document.createTextNode(parts.join(' - ') + ' - '));
+        }
+
+        let desc = 'كشف درجات القسم';
+        if (cls) desc += ' ' + cls;
+        footerEl.appendChild(document.createTextNode(desc));
+
+        if (year) {
+            footerEl.appendChild(document.createTextNode(' السنة الدراسية ('));
+            const yearSpan = document.createElement('span');
+            yearSpan.setAttribute('dir', 'ltr');
+            yearSpan.style.unicodeBidi = 'isolate';
+            yearSpan.textContent = year;
+            footerEl.appendChild(yearSpan);
+            footerEl.appendChild(document.createTextNode(')'));
         }
     }
 
@@ -7200,6 +7316,7 @@
         }
 
         document.body.classList.add('is-exporting-pdf');
+        paper.classList.add('is-exporting-pdf');
         const cls = getTextVal('sg-class-input');
         const fileName = ('كشف_درجات_' + (cls ? cls.replace(/\\s+/g, '_') : 'الإعدادي_والثانوي') + '.pdf');
 
@@ -7226,6 +7343,15 @@
             }
         };
 
+        const cleanupExportState = function () {
+            document.body.classList.remove('is-exporting-pdf');
+            paper.classList.remove('is-exporting-pdf');
+            if (pdfBtn) {
+                pdfBtn.disabled = false;
+                pdfBtn.textContent = oldText;
+            }
+        };
+
         html2pdf().set(opt).from(paper).toPdf().get('pdf').then(function (pdf) {
             const totalPages = pdf.internal.getNumberOfPages();
             for (let i = 1; i <= totalPages; i++) {
@@ -7234,18 +7360,8 @@
                 pdf.setTextColor(71, 85, 105);
                 pdf.text('Page ' + i + ' of ' + totalPages, 12, pdf.internal.pageSize.getHeight() - 3.5);
             }
-        }).save().then(function () {
-            document.body.classList.remove('is-exporting-pdf');
-            if (pdfBtn) {
-                pdfBtn.disabled = false;
-                pdfBtn.textContent = oldText;
-            }
-        }).catch(function () {
-            document.body.classList.remove('is-exporting-pdf');
-            if (pdfBtn) {
-                pdfBtn.disabled = false;
-                pdfBtn.textContent = oldText;
-            }
+        }).save().then(cleanupExportState).catch(function () {
+            cleanupExportState();
             window.print();
         });
     }
@@ -7307,6 +7423,15 @@
             const countInput = document.getElementById('sg-row-count-input');
             if (countInput) setRowCount(countInput.value);
         });
+
+        const btnToggleTools = document.getElementById('sg-btn-toggle-tools');
+        const toolsPanel = document.getElementById('sg-toolbar-controls-panel');
+        if (btnToggleTools && toolsPanel) {
+            btnToggleTools.addEventListener('click', function () {
+                const isOpen = toolsPanel.classList.toggle('is-open');
+                btnToggleTools.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+        }
 
         const btnTogglePaste = document.getElementById('sg-btn-toggle-paste');
         const pasteDrawer = document.getElementById('sg-paste-drawer');
