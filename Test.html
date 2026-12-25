@@ -4787,6 +4787,7 @@
                 { id: 'p_visits', title: 'لائحة الزيارات والملاحظات التربوية', desc: 'سجل تدوين زيارات المدير والمستشار التربوي والمفتش وتوقيعاتهم', icon: 'fas fa-clipboard-check' }
             ],
             secondary: [
+                { id: 's_grades_landscape', title: 'كشف درجات الإعدادي والثانوي', desc: 'كشف درجات الاختبارات والامتحانات الفصلية (أفقي A4 بالعرض) مع حساب تلقائي وملخص إحصائي', icon: 'fas fa-table' },
                 { id: 's_bulletin_prep', title: 'كشف درجات التعليم الإعدادي (1AS - 4AS)', desc: 'النموذج الرسمي الشامل للسنوات الأربع الإعدادية (حقول فارغة قابلة للتعبئة)', icon: 'fas fa-file-signature' },
                 { id: 's_bulletin_5d', title: 'كشف درجات الخامس علمي (5D)', desc: 'النموذج الرسمي المعتمد لشعبة العلوم (حقول فارغة قابلة للتعبئة)', icon: 'fas fa-microscope' },
                 { id: 's_bulletin_7d', title: 'كشف درجات البكالوريا / السابع علمي (7D)', desc: 'النموذج الرسمي المعتمد للسابعة علمية (حقول فارغة قابلة للتعبئة)', icon: 'fas fa-graduation-cap' },
@@ -5811,8 +5812,1565 @@
             `;
         }
 
+        // توليد كشف درجات الاختبارات والامتحانات — التعليم الإعدادي والثانوي (أفقي A4 Landscape)
+        function openSecondaryGradesSheet(docTitle) {
+            const editWindow = window.open('', '_blank');
+            if (!editWindow) {
+                alert('يرجى السماح بفتح النوافذ المنبثقة.');
+                return;
+            }
+            const safeTitle = String(docTitle || 'كشف درجات الاختبارات والامتحانات').replace(/[<>&"']/g, '');
+            const baseHref = getPrintBaseHref();
+
+            editWindow.document.write(`<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    ${baseHref ? `<base href="${baseHref}">` : ''}
+    <title>${safeTitle} - A4 Landscape</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"><\/script>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            direction: rtl;
+            background: #e2e8f0;
+            color: #0f172a;
+            overflow-x: clip;
+        }
+        .sg-page-shell {
+            padding: 12px;
+            max-width: 100%;
+        }
+
+        /* شريط الأدوات الذكي خارج ورقة A4 */
+        .sg-toolbar {
+            max-width: 297mm;
+            margin: 0 auto 12px;
+            background: #064E3B;
+            color: #ffffff;
+            border: 1px solid #D97706;
+            border-radius: 10px;
+            padding: 10px 12px;
+            box-shadow: 0 6px 18px rgba(6, 78, 59, 0.22);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .sg-toolbar-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .sg-toolbar-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+        .sg-toolbar-title {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #FDE68A;
+        }
+        .sg-save-badge {
+            font-size: 11.5px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            padding: 3px 9px;
+            border-radius: 6px;
+            color: #ECFDF5;
+        }
+        .sg-btn {
+            border: none;
+            border-radius: 6px;
+            padding: 6px 10px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: opacity 0.15s ease, transform 0.1s ease;
+            white-space: nowrap;
+        }
+        .sg-btn:hover { opacity: 0.92; }
+        .sg-btn:active { transform: scale(0.98); }
+        .sg-btn-light { background: #ECFDF5; color: #064E3B; }
+        .sg-btn-teal { background: #0F766E; color: #ffffff; border: 1px solid rgba(255,255,255,0.28); }
+        .sg-btn-amber { background: #D97706; color: #ffffff; }
+        .sg-btn-gold { background: #FDE68A; color: #064E3B; }
+        .sg-btn-save { background: #10B981; color: #ffffff; }
+        .sg-btn-danger { background: #BE123C; color: #ffffff; }
+        .sg-btn-ghost { background: rgba(255,255,255,0.14); color: #ffffff; border: 1px solid rgba(255,255,255,0.3); }
+        .sg-ctrl-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #ECFDF5;
+        }
+        .sg-ctrl-input,
+        .sg-ctrl-select {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 7px;
+            border-radius: 5px;
+            border: 1px solid rgba(255,255,255,0.35);
+            background: #ffffff;
+            color: #064E3B;
+            outline: none;
+        }
+        .sg-ctrl-input { width: 58px; text-align: center; direction: ltr; }
+        .sg-paste-drawer {
+            display: none;
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px dashed #FDE68A;
+            border-radius: 8px;
+            padding: 9px;
+        }
+        .sg-paste-drawer.is-open { display: block; }
+        .sg-paste-textarea {
+            width: 100%;
+            min-height: 92px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            padding: 7px 9px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 12.5px;
+            direction: rtl;
+            resize: vertical;
+            outline: none;
+        }
+        .sg-warning-banner {
+            display: none;
+            max-width: 297mm;
+            margin: 0 auto 10px;
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: #B91C1C;
+            border-radius: 7px;
+            padding: 7px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        /* حاوية التمرير الأفقي للهاتف لحماية تخطيط الصفحة */
+        .sg-paper-scroll {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 16px;
+        }
+
+        /* ورقة A4 بالعرض */
+        .sg-paper {
+            width: 297mm;
+            min-height: 204mm;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 7mm 8mm 7mm;
+            box-shadow: 0 8px 28px rgba(15, 23, 42, 0.16);
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            direction: rtl;
+        }
+
+        /* حقول قابلة للتحرير دون تشويه قص الخط العربي في html2canvas */
+        .sg-editable {
+            outline: none;
+            min-height: 16px;
+            cursor: text;
+            word-break: break-word;
+        }
+        .sg-editable:hover {
+            background-color: rgba(16, 185, 129, 0.08);
+        }
+        .sg-editable:focus {
+            background-color: rgba(16, 185, 129, 0.14);
+            box-shadow: inset 0 0 0 1px #0F766E;
+        }
+        .sg-editable:empty::before {
+            content: attr(data-placeholder);
+            color: #94a3b8;
+            font-weight: 500;
+            pointer-events: none;
+        }
+        .sg-badge-input:empty::before {
+            color: rgba(255, 255, 255, 0.68);
+        }
+        .sg-inline-field {
+            display: inline-block;
+            min-width: 72px;
+            border-bottom: 1px dotted #64748b;
+            padding: 0 4px;
+            text-align: center;
+            vertical-align: bottom;
+            line-height: 1.35;
+        }
+
+        /* 1. الترويسة العلوية ثلاثية الأعمدة */
+        .sg-top-header {
+            background: #FFFCF3;
+            border: 1px solid #FDE68A;
+            border-bottom: 2px solid #D97706;
+            border-radius: 6px 6px 0 0;
+            padding: 8px 12px;
+            display: grid;
+            grid-template-columns: 1.15fr 1.25fr 1.1fr;
+            align-items: center;
+            gap: 10px;
+            direction: rtl;
+        }
+        .sg-header-right {
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.65;
+            color: #0f172a;
+            text-align: right;
+        }
+        .sg-header-right .sg-ministry {
+            color: #064E3B;
+            font-weight: 800;
+        }
+        .sg-header-center-badge {
+            background: #064E3B;
+            border: 1.5px solid #D97706;
+            border-radius: 8px;
+            padding: 8px 12px;
+            text-align: center;
+        }
+        .sg-badge-input {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 800;
+            min-height: 24px;
+            line-height: 1.35;
+            border-bottom: 1px dashed rgba(253, 230, 138, 0.55);
+            padding: 1px 6px;
+            margin-bottom: 3px;
+        }
+        .sg-badge-input:hover,
+        .sg-badge-input:focus {
+            background-color: rgba(255, 255, 255, 0.10);
+            box-shadow: none;
+        }
+        .sg-badge-sub {
+            color: #FDE68A;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+        .sg-header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #0f172a;
+            align-items: flex-start;
+        }
+        .sg-year-pill {
+            background: #FEF9C3;
+            border: 1px solid #EAB308;
+            border-radius: 6px;
+            padding: 2px 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: #713F12;
+            font-weight: 800;
+        }
+        .sg-year-pill .sg-inline-field {
+            min-width: 78px;
+            border-bottom-color: #CA8A04;
+            color: #422006;
+        }
+        .sg-meta-line {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding-right: 2px;
+        }
+
+        /* شريط عنوان الكشف */
+        .sg-title-strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 6px 6px 5px;
+        }
+        .sg-main-title {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 800;
+            color: #064E3B;
+        }
+        .sg-title-boxes {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .sg-small-box {
+            border: 1px solid #94A3B8;
+            border-radius: 5px;
+            background: #ffffff;
+            padding: 3px 8px;
+            font-size: 11px;
+            font-weight: 800;
+            color: #064E3B;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .sg-small-box .sg-term-select {
+            border: none;
+            outline: none;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            color: #0f172a;
+            background: transparent;
+            min-width: 78px;
+            text-align: center;
+        }
+        .sg-small-box .sg-inline-field {
+            min-width: 34px;
+            border-bottom: 1px dotted #94A3B8;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        /* شريط المادة والأستاذ والتاريخ */
+        .sg-subject-strip {
+            background: #F8FAFC;
+            border: 1px solid #CBD5E1;
+            border-radius: 5px;
+            padding: 5px 10px;
+            margin-bottom: 6px;
+            display: grid;
+            grid-template-columns: 1.15fr 1.25fr 0.8fr;
+            gap: 10px;
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #1e293b;
+        }
+        .sg-subject-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .sg-subject-item .sg-inline-field {
+            flex: 1;
+            min-width: 60px;
+            text-align: right;
+            padding: 0 5px;
+        }
+        .sg-subject-item.is-date .sg-inline-field {
+            text-align: center;
+            direction: ltr;
+        }
+
+        /* 2. جدول الدرجات (10 أعمدة - 5 مجموعات لونية) */
+        .sg-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            font-size: 10.5px;
+            page-break-inside: auto;
+        }
+        .sg-table thead { display: table-header-group; }
+        .sg-table tr {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        .sg-table th,
+        .sg-table td {
+            border: 1px solid #94A3B8;
+            padding: 0;
+            vertical-align: middle;
+            text-align: center;
+        }
+        .sg-grp-row th {
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 3px;
+            border-color: #64748b;
+        }
+        .sg-grp-student { background: #064E3B; }
+        .sg-grp-tests { background: #0F766E; }
+        .sg-grp-tests-avg { background: #B45309; }
+        .sg-grp-exams { background: #1E3A8A; }
+        .sg-grp-result { background: #881337; }
+
+        .sg-sub-row th {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 4px 2px;
+            line-height: 1.25;
+        }
+        .sg-sub-student { background: #ECFDF5; color: #064E3B; }
+        .sg-sub-tests { background: #F0FDFA; color: #0F766E; }
+        .sg-sub-tests-avg { background: #FFFBEB; color: #92400E; }
+        .sg-sub-exams { background: #EFF6FF; color: #1E40AF; }
+        .sg-sub-result { background: #FFF1F2; color: #881337; }
+
+        .sg-table tbody tr {
+            height: 22.5px;
+            background: #FFFFFF;
+        }
+        .sg-table tbody tr:nth-child(even) {
+            background: #F8FAFC;
+        }
+        .sg-col-num {
+            background: #F0FDF4 !important;
+            color: #064E3B;
+            font-weight: 800;
+            font-size: 10.5px;
+        }
+        .sg-col-test-avg {
+            background: #FEFAEA !important;
+            color: #92400E;
+            font-weight: 800;
+        }
+        .sg-col-annual-avg {
+            background: #FEF4F6 !important;
+            color: #881337;
+            font-weight: 800;
+        }
+        .sg-cell-input {
+            width: 100%;
+            min-height: 22px;
+            padding: 2px 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .sg-name-input {
+            justify-content: flex-start;
+            text-align: right;
+            padding: 2px 6px;
+            font-weight: 700;
+        }
+        .sg-score-cell.is-invalid {
+            background: #FEE2E2 !important;
+            color: #B91C1C !important;
+            box-shadow: inset 0 0 0 1.5px #EF4444;
+        }
+
+        /* 3. المربع السفلي المزدوج */
+        .sg-bottom-box {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            border: 1px solid #94A3B8;
+            border-top: 2px solid #064E3B;
+            margin-top: 7px;
+            page-break-inside: avoid;
+            break-inside: avoid;
+            min-height: 62px;
+        }
+        .sg-stats-box {
+            background: #F0FDF4;
+            border-left: 3px solid #D97706;
+            padding: 6px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #064E3B;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+        }
+        .sg-stats-title {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #064E3B;
+            border-bottom: 1px dashed #86EFAC;
+            padding-bottom: 2px;
+            margin-bottom: 1px;
+        }
+        .sg-stats-line {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+        .sg-stat-val {
+            display: inline-block;
+            min-width: 34px;
+            border-bottom: 1px dotted #15803d;
+            text-align: center;
+            font-weight: 800;
+            color: #0f172a;
+            padding: 0 3px;
+            direction: ltr;
+        }
+        .sg-stats-sep {
+            color: #64748b;
+            margin: 0 2px;
+        }
+        .sg-sign-box {
+            background: #FFFBEB;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 6px 10px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 800;
+            color: #78350F;
+        }
+        .sg-sign-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 54px;
+            padding: 0 6px;
+        }
+        .sg-sign-col:first-child {
+            border-left: 1px dashed #F59E0B;
+        }
+        .sg-sign-space {
+            height: 28px;
+        }
+
+        /* تذييل الصفحة */
+        .sg-footer {
+            border-top: 1px solid #CBD5E1;
+            margin-top: 6px;
+            padding-top: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 9.5px;
+            font-weight: 700;
+            color: #475569;
+        }
+        .sg-page-num {
+            direction: ltr;
+            white-space: nowrap;
+            color: #334155;
+        }
+        .sg-page-num::after {
+            content: "Page " counter(page) " of " counter(pages);
+        }
+
+        /* وضع التصدير عبر html2pdf لتنظيف الظلال والـ placeholders */
+        body.is-exporting-pdf .sg-paper {
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            margin: 0 !important;
+            width: 285mm !important;
+            min-height: auto !important;
+            padding: 3mm 4mm 2mm !important;
+        }
+        body.is-exporting-pdf .sg-paper-scroll {
+            overflow: visible !important;
+            padding: 0 !important;
+        }
+        body.is-exporting-pdf .sg-editable:empty::before {
+            content: "" !important;
+        }
+        body.is-exporting-pdf .sg-score-cell.is-invalid {
+            background: transparent !important;
+            box-shadow: none !important;
+            color: #0f172a !important;
+        }
+        body.is-exporting-pdf .sg-page-num::after {
+            content: "" !important;
+        }
+
+        @page {
+            size: A4 landscape;
+            margin: 6mm;
+        }
+        @media print {
+            html, body {
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: visible !important;
+            }
+            .sg-page-shell { padding: 0 !important; }
+            .sg-toolbar,
+            .sg-warning-banner,
+            .no-print {
+                display: none !important;
+            }
+            .sg-paper-scroll {
+                overflow: visible !important;
+                padding: 0 !important;
+            }
+            .sg-paper {
+                width: 100% !important;
+                min-height: auto !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                margin: 0 !important;
+                padding: 2mm 3mm !important;
+            }
+            .sg-editable:empty::before {
+                content: "" !important;
+            }
+            .sg-score-cell.is-invalid {
+                background: transparent !important;
+                box-shadow: none !important;
+                color: #0f172a !important;
+            }
+            .sg-table tbody tr {
+                height: 21.5px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="sg-page-shell">
+    <!-- شريط الأدوات الذكي (مخفي تماماً في الطباعة وPDF) -->
+    <div class="sg-toolbar no-print" data-html2pdf-ignore="true" role="region" aria-label="أدوات كشف الدرجات">
+        <div class="sg-toolbar-row">
+            <div class="sg-toolbar-group">
+                <span class="sg-toolbar-title">كشف درجات الاختبارات والامتحانات (A4 بالعرض)</span>
+                <span id="sg-save-status" class="sg-save-badge">الحفظ التلقائي مفعل</span>
+            </div>
+            <div class="sg-toolbar-group">
+                <button type="button" id="sg-btn-save" class="sg-btn sg-btn-save">حفظ مؤقت</button>
+                <button type="button" id="sg-btn-clear" class="sg-btn sg-btn-danger">تفريغ الحقول</button>
+                <button type="button" id="sg-btn-print" class="sg-btn sg-btn-ghost">طباعة المتصفح</button>
+                <button type="button" id="sg-btn-pdf" class="sg-btn sg-btn-gold">طباعة ملونة / PDF A4 بالعرض</button>
+            </div>
+        </div>
+
+        <div class="sg-toolbar-row">
+            <div class="sg-toolbar-group">
+                <button type="button" id="sg-btn-add-row" class="sg-btn sg-btn-light">+ إضافة صف</button>
+                <button type="button" id="sg-btn-del-row" class="sg-btn sg-btn-teal">- حذف آخر صف</button>
+                <label for="sg-row-count-input" class="sg-ctrl-label">عدد الصفوف:</label>
+                <input id="sg-row-count-input" type="number" min="1" max="100" value="20" class="sg-ctrl-input">
+                <button type="button" id="sg-btn-apply-count" class="sg-btn sg-btn-amber">تطبيق</button>
+                <button type="button" id="sg-btn-toggle-paste" class="sg-btn sg-btn-ghost">لصق قائمة أسماء دفعة واحدة</button>
+            </div>
+
+            <div class="sg-toolbar-group">
+                <label for="sg-annual-mode-select" class="sg-ctrl-label">حساب المعدل السنوي:</label>
+                <select id="sg-annual-mode-select" class="sg-ctrl-select">
+                    <option value="simple_avg">متوسط بسيط (معدل الاختبارات + الامتحانات المُدخلة) ÷ عددها</option>
+                    <option value="manual">يدوي بالكامل</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="sg-paste-drawer" class="sg-paste-drawer">
+            <label for="sg-bulk-paste-textarea" class="sg-ctrl-label" style="display:block; margin-bottom:5px;">الصق أسماء التلاميذ (اسم في كل سطر):</label>
+            <textarea id="sg-bulk-paste-textarea" class="sg-paste-textarea" placeholder="مثال:&#10;الاسم الأول&#10;الاسم الثاني&#10;الاسم الثالث"></textarea>
+            <div class="sg-toolbar-group" style="margin-top:6px;">
+                <button type="button" id="sg-btn-paste-apply" class="sg-btn sg-btn-gold">إدراج الأسماء في الجدول</button>
+                <button type="button" id="sg-btn-paste-close" class="sg-btn sg-btn-ghost">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="sg-warning-banner" class="sg-warning-banner no-print" data-html2pdf-ignore="true" role="alert" aria-live="polite"></div>
+
+    <!-- حاوية تمرير أفقي للهاتف دون التأثير على الصفحة -->
+    <div class="sg-paper-scroll">
+        <div id="sg-paper-root" class="sg-paper">
+            <div>
+                <!-- 1. الترويسة العلوية ثلاثية الأعمدة -->
+                <header class="sg-top-header">
+                    <div class="sg-header-right">
+                        <div class="sg-ministry">الجمهورية الإسلامية الموريتانية</div>
+                        <div>وزارة التربية وإصلاح النظام التعليمي</div>
+                        <div>
+                            ولاية
+                            <span id="sg-wilaya-input" class="sg-editable sg-inline-field" contenteditable="true" data-placeholder="الولاية"></span>
+                            —
+                            <span id="sg-school-right-input" class="sg-editable sg-inline-field" style="min-width:110px;" contenteditable="true" data-placeholder="اسم الإعدادية / الثانوية"></span>
+                        </div>
+                    </div>
+
+                    <div class="sg-header-center-badge">
+                        <div id="sg-school-center-input" class="sg-editable sg-badge-input" contenteditable="true" data-placeholder="اسم الإعدادية أو الثانوية"></div>
+                        <div class="sg-badge-sub">سجل الاختبارات والامتحانات الفصلية</div>
+                    </div>
+
+                    <div class="sg-header-left">
+                        <div class="sg-year-pill">
+                            <span>السنة الدراسية:</span>
+                            <span id="sg-year-input" class="sg-editable sg-inline-field" contenteditable="true" data-placeholder="2026 / 2027"></span>
+                        </div>
+                        <div class="sg-meta-line">
+                            <span>القسم:</span>
+                            <span id="sg-class-input" class="sg-editable sg-inline-field" contenteditable="true" data-placeholder=""></span>
+                        </div>
+                        <div class="sg-meta-line">
+                            <span>عدد التلاميذ:</span>
+                            <span id="sg-student-count-input" class="sg-editable sg-inline-field" style="min-width:34px;" contenteditable="true" data-placeholder=""></span>
+                            <span>تلميذ(ة)</span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- شريط عنوان الكشف -->
+                <div class="sg-title-strip">
+                    <h1 class="sg-main-title">كشف درجات الاختبارات والامتحانات</h1>
+                    <div class="sg-title-boxes">
+                        <div class="sg-small-box">
+                            <span>الفصل:</span>
+                            <input id="sg-term-input" class="sg-term-select" type="text" list="sg-term-options" placeholder="" aria-label="الفصل">
+                            <datalist id="sg-term-options">
+                                <option value="الفصل الأول"></option>
+                                <option value="الفصل الثاني"></option>
+                                <option value="الفصل الثالث"></option>
+                            </datalist>
+                        </div>
+                        <div class="sg-small-box">
+                            <span>الضارب:</span>
+                            <span id="sg-coef-input" class="sg-editable sg-inline-field" contenteditable="true" data-placeholder=""></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- شريط بيانات المادة والأستاذ -->
+                <div class="sg-subject-strip">
+                    <div class="sg-subject-item">
+                        <span>المادة:</span>
+                        <span id="sg-subject-input" class="sg-editable sg-inline-field" contenteditable="true" data-placeholder=""></span>
+                    </div>
+                    <div class="sg-subject-item">
+                        <span>أستاذ(ة) المادة:</span>
+                        <span id="sg-teacher-input" class="sg-editable sg-inline-field" contenteditable="true" data-placeholder=""></span>
+                    </div>
+                    <div class="sg-subject-item is-date">
+                        <span>التاريخ:</span>
+                        <span id="sg-date-input" class="sg-editable sg-inline-field" contenteditable="true" data-placeholder=".... / .... / ...."></span>
+                    </div>
+                </div>
+
+                <!-- 2. جدول الدرجات (10 أعمدة - 5 مجموعات لونية) -->
+                <table id="sg-grades-table" class="sg-table">
+                    <colgroup>
+                        <col style="width: 5%;">
+                        <col style="width: 23%;">
+                        <col style="width: 9%;">
+                        <col style="width: 9%;">
+                        <col style="width: 9%;">
+                        <col style="width: 9%;">
+                        <col style="width: 9%;">
+                        <col style="width: 9%;">
+                        <col style="width: 9%;">
+                        <col style="width: 9%;">
+                    </colgroup>
+                    <thead>
+                        <tr class="sg-grp-row">
+                            <th colspan="2" class="sg-grp-student">بيانات التلميذ(ة)</th>
+                            <th colspan="3" class="sg-grp-tests">نقاط الاختبارات</th>
+                            <th colspan="1" class="sg-grp-tests-avg">المعدل</th>
+                            <th colspan="3" class="sg-grp-exams">الامتحانات الفصلية</th>
+                            <th colspan="1" class="sg-grp-result">النتيجة</th>
+                        </tr>
+                        <tr class="sg-sub-row">
+                            <th class="sg-sub-student">الرقم</th>
+                            <th class="sg-sub-student">الاسم الكامل</th>
+                            <th class="sg-sub-tests">اختبار 1</th>
+                            <th class="sg-sub-tests">اختبار 2</th>
+                            <th class="sg-sub-tests">اختبار 3</th>
+                            <th class="sg-sub-tests-avg">معدل الاختبارات</th>
+                            <th class="sg-sub-exams">الامتحان الأول</th>
+                            <th class="sg-sub-exams">الامتحان الثاني</th>
+                            <th class="sg-sub-exams">الامتحان الثالث</th>
+                            <th class="sg-sub-result">المعدل السنوي</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sg-table-body"></tbody>
+                </table>
+            </div>
+
+            <div>
+                <!-- 3. المربع السفلي المزدوج -->
+                <div class="sg-bottom-box">
+                    <div class="sg-stats-box">
+                        <div class="sg-stats-title">ملخص إحصائي للقسم (يُملأ من طرف الأستاذ)</div>
+                        <div class="sg-stats-line">
+                            <span>أعلى معدل في القسم:</span>
+                            <span id="sg-stat-max" class="sg-editable sg-stat-val" contenteditable="true" data-placeholder="...."></span>
+                            <span>/ 20</span>
+                            <span class="sg-stats-sep">|</span>
+                            <span>أدنى معدل:</span>
+                            <span id="sg-stat-min" class="sg-editable sg-stat-val" contenteditable="true" data-placeholder="...."></span>
+                            <span>/ 20</span>
+                        </div>
+                        <div class="sg-stats-line">
+                            <span>عدد الحاصلين على المعدل (≥ 10):</span>
+                            <span id="sg-stat-pass-count" class="sg-editable sg-stat-val" contenteditable="true" data-placeholder="...."></span>
+                            <span class="sg-stats-sep">|</span>
+                            <span>نسبة النجاح:</span>
+                            <span id="sg-stat-pass-rate" class="sg-editable sg-stat-val" contenteditable="true" data-placeholder="...."></span>
+                            <span>%</span>
+                        </div>
+                    </div>
+
+                    <div class="sg-sign-box">
+                        <div class="sg-sign-col">
+                            <div>توقيع أستاذ(ة) المادة</div>
+                            <div class="sg-sign-space"></div>
+                        </div>
+                        <div class="sg-sign-col">
+                            <div>تأشيرة الإدارة</div>
+                            <div class="sg-sign-space"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تذييل الصفحة الديناميكي -->
+                <footer class="sg-footer">
+                    <div id="sg-footer-dynamic-text"></div>
+                    <div id="sg-footer-page-num" class="sg-page-num"></div>
+                </footer>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    const STORAGE_KEY = 'nour_sec_grades_draft';
+    const DEFAULT_ROW_COUNT = 20;
+    const MIN_ROWS = 1;
+    const MAX_ROWS = 100;
+
+    let autoSaveTimer = null;
+    let studentCountManuallyEdited = false;
+    let statsManuallyEdited = { max: false, min: false, passCount: false, passRate: false };
+
+    const headerIds = [
+        'sg-wilaya-input',
+        'sg-school-right-input',
+        'sg-school-center-input',
+        'sg-year-input',
+        'sg-class-input',
+        'sg-student-count-input',
+        'sg-coef-input',
+        'sg-subject-input',
+        'sg-teacher-input',
+        'sg-date-input'
+    ];
+
+    function setSaveStatus(text) {
+        const badge = document.getElementById('sg-save-status');
+        if (badge) badge.textContent = text;
+    }
+
+    function normalizeDigits(raw) {
+        let s = String(raw == null ? '' : raw);
+        const ar = '٠١٢٣٤٥٦٧٨٩';
+        const fa = '۰۱۲۳۴۵۶۷۸۹';
+        s = s.replace(/[٠-٩]/g, function (d) { return String(ar.indexOf(d)); });
+        s = s.replace(/[۰-۹]/g, function (d) { return String(fa.indexOf(d)); });
+        s = s.replace(/[٫,،]/g, '.');
+        s = s.replace(/[\\u200e\\u200f\\u061c\\u202a-\\u202e\\u00a0]/g, '');
+        s = s.replace(/\\s+/g, '').trim();
+        return s;
+    }
+
+    function formatClean(num) {
+        if (typeof num !== 'number' || !isFinite(num)) return '';
+        const rounded = Math.round((num + Number.EPSILON) * 100) / 100;
+        return String(rounded);
+    }
+
+    function parseGrade(raw) {
+        const norm = normalizeDigits(raw);
+        if (!norm || /^\\.+$/.test(norm)) {
+            return { state: 'empty', value: null };
+        }
+        if (/^-/.test(norm)) {
+            return { state: 'out_of_range', value: null };
+        }
+        if (!/^\\d+(?:\\.\\d+)?$/.test(norm)) {
+            return { state: 'invalid', value: null };
+        }
+        const val = parseFloat(norm);
+        if (!isFinite(val)) {
+            return { state: 'invalid', value: null };
+        }
+        if (val < 0 || val > 20) {
+            return { state: 'out_of_range', value: val };
+        }
+        return { state: 'valid', value: val };
+    }
+
+    function getTextVal(id) {
+        const el = document.getElementById(id);
+        if (!el) return '';
+        if (typeof el.value === 'string' && el.tagName === 'INPUT') return el.value.trim();
+        return (el.innerText || '').trim();
+    }
+
+    function updateDynamicFooter() {
+        const wilaya = getTextVal('sg-wilaya-input');
+        const school = getTextVal('sg-school-center-input') || getTextVal('sg-school-right-input');
+        const cls = getTextVal('sg-class-input');
+        const year = getTextVal('sg-year-input');
+
+        const parts = [];
+        if (wilaya) parts.push(wilaya);
+        if (school) parts.push(school);
+
+        let desc = 'كشف درجات القسم';
+        if (cls) desc += ' ' + cls;
+        if (year) desc += ' السنة الدراسية (' + year + ')';
+        if (wilaya || school || cls || year) {
+            parts.push(desc);
+        }
+
+        const footerEl = document.getElementById('sg-footer-dynamic-text');
+        if (footerEl) {
+            footerEl.textContent = parts.length > 0 ? parts.join(' - ') : 'كشف درجات الاختبارات والامتحانات الفصلية';
+        }
+    }
+
+    function buildRowHtml(rowData) {
+        const d = rowData || {};
+        return (
+            '<td class="sg-col-num"></td>' +
+            '<td><div class="sg-editable sg-cell-input sg-name-input" contenteditable="true" data-col="name"></div></td>' +
+            '<td class="sg-score-cell"><div class="sg-editable sg-cell-input" contenteditable="true" data-col="t1" inputmode="decimal"></div></td>' +
+            '<td class="sg-score-cell"><div class="sg-editable sg-cell-input" contenteditable="true" data-col="t2" inputmode="decimal"></div></td>' +
+            '<td class="sg-score-cell"><div class="sg-editable sg-cell-input" contenteditable="true" data-col="t3" inputmode="decimal"></div></td>' +
+            '<td class="sg-col-test-avg sg-score-cell"><div class="sg-editable sg-cell-input" contenteditable="true" data-col="tavg" inputmode="decimal"></div></td>' +
+            '<td class="sg-score-cell"><div class="sg-editable sg-cell-input" contenteditable="true" data-col="e1" inputmode="decimal"></div></td>' +
+            '<td class="sg-score-cell"><div class="sg-editable sg-cell-input" contenteditable="true" data-col="e2" inputmode="decimal"></div></td>' +
+            '<td class="sg-score-cell"><div class="sg-editable sg-cell-input" contenteditable="true" data-col="e3" inputmode="decimal"></div></td>' +
+            '<td class="sg-col-annual-avg sg-score-cell"><div class="sg-editable sg-cell-input" contenteditable="true" data-col="annual" inputmode="decimal"></div></td>'
+        );
+    }
+
+    function applyRowData(tr, data) {
+        if (!tr || !data) return;
+        ['name', 't1', 't2', 't3', 'tavg', 'e1', 'e2', 'e3', 'annual'].forEach(function (col) {
+            const cellEl = tr.querySelector('[data-col="' + col + '"]');
+            if (cellEl && typeof data[col] === 'string') {
+                cellEl.innerText = data[col];
+            }
+        });
+        if (data.manualTavg) tr.setAttribute('data-manual-tavg', '1');
+        if (data.manualAnnual) tr.setAttribute('data-manual-annual', '1');
+    }
+
+    function bindRowEvents(tr) {
+        if (!tr || tr.getAttribute('data-row-bound') === '1') return;
+        tr.setAttribute('data-row-bound', '1');
+
+        const cells = tr.querySelectorAll('[data-col]');
+        cells.forEach(function (cellEl) {
+            const col = cellEl.getAttribute('data-col');
+            cellEl.addEventListener('input', function () {
+                if (col === 'tavg') {
+                    tr.setAttribute('data-manual-tavg', '1');
+                    recalcAll(false);
+                } else if (col === 'annual') {
+                    tr.setAttribute('data-manual-annual', '1');
+                    recalcAll(false);
+                } else if (col === 't1' || col === 't2' || col === 't3') {
+                    tr.removeAttribute('data-manual-tavg');
+                    if (getAnnualMode() === 'simple_avg') tr.removeAttribute('data-manual-annual');
+                    recalcAll(false);
+                } else if (col === 'e1' || col === 'e2' || col === 'e3') {
+                    if (getAnnualMode() === 'simple_avg') tr.removeAttribute('data-manual-annual');
+                    recalcAll(false);
+                } else {
+                    updateNamedStudentCount();
+                }
+                scheduleAutoSave();
+            });
+            cellEl.addEventListener('keydown', function (ev) {
+                if (ev.key === 'Enter') {
+                    ev.preventDefault();
+                    const allRows = Array.from(document.querySelectorAll('#sg-table-body tr'));
+                    const rowIdx = allRows.indexOf(tr);
+                    const nextTr = allRows[rowIdx + 1];
+                    if (nextTr) {
+                        const target = nextTr.querySelector('[data-col="' + col + '"]');
+                        if (target) target.focus();
+                    }
+                }
+            });
+        });
+    }
+
+    function addRow(data) {
+        const tbody = document.getElementById('sg-table-body');
+        if (!tbody) return null;
+        if (tbody.children.length >= MAX_ROWS) return null;
+        const tr = document.createElement('tr');
+        tr.innerHTML = buildRowHtml(data);
+        tbody.appendChild(tr);
+        applyRowData(tr, data);
+        bindRowEvents(tr);
+        renumberRows();
+        return tr;
+    }
+
+    function renumberRows() {
+        const rows = document.querySelectorAll('#sg-table-body tr');
+        rows.forEach(function (tr, idx) {
+            const numTd = tr.querySelector('.sg-col-num');
+            if (numTd) numTd.textContent = String(idx + 1);
+        });
+        const countInput = document.getElementById('sg-row-count-input');
+        if (countInput) countInput.value = String(rows.length);
+    }
+
+    function setRowCount(targetCount) {
+        const tbody = document.getElementById('sg-table-body');
+        if (!tbody) return;
+        const count = Math.max(MIN_ROWS, Math.min(MAX_ROWS, parseInt(targetCount, 10) || DEFAULT_ROW_COUNT));
+        while (tbody.children.length < count) {
+            addRow(null);
+        }
+        while (tbody.children.length > count) {
+            tbody.removeChild(tbody.lastElementChild);
+        }
+        renumberRows();
+        recalcAll(false);
+        scheduleAutoSave();
+    }
+
+    function getAnnualMode() {
+        const sel = document.getElementById('sg-annual-mode-select');
+        return (sel && sel.value === 'manual') ? 'manual' : 'simple_avg';
+    }
+
+    function updateNamedStudentCount() {
+        if (studentCountManuallyEdited) return;
+        const countEl = document.getElementById('sg-student-count-input');
+        if (!countEl) return;
+        let named = 0;
+        document.querySelectorAll('#sg-table-body tr').forEach(function (tr) {
+            const nameEl = tr.querySelector('[data-col="name"]');
+            if (nameEl && (nameEl.innerText || '').trim() !== '') named += 1;
+        });
+        countEl.innerText = named > 0 ? String(named) : '';
+    }
+
+    function recalcAll(forceAnnualUpdate) {
+        const rows = Array.from(document.querySelectorAll('#sg-table-body tr'));
+        const annualMode = getAnnualMode();
+        const warningSet = [];
+
+        const annualPool = [];
+        const testAvgPool = [];
+
+        rows.forEach(function (tr, rowIndex) {
+            const rowLabel = 'صف ' + (rowIndex + 1);
+            let testSum = 0;
+            let testCount = 0;
+            const examVals = [];
+
+            ['t1', 't2', 't3', 'e1', 'e2', 'e3'].forEach(function (col) {
+                const el = tr.querySelector('[data-col="' + col + '"]');
+                if (!el) return;
+                const td = el.closest('td');
+                if (td) td.classList.remove('is-invalid');
+                el.removeAttribute('title');
+
+                const parsed = parseGrade(el.innerText);
+                if (parsed.state === 'valid') {
+                    if (col.charAt(0) === 't') {
+                        testSum += parsed.value;
+                        testCount += 1;
+                    } else {
+                        examVals.push(parsed.value);
+                    }
+                } else if (parsed.state === 'out_of_range') {
+                    if (td) td.classList.add('is-invalid');
+                    el.setAttribute('title', 'تنبيه: الدرجة يجب أن تكون بين 0 و 20');
+                    warningSet.push(rowLabel + ' (' + col.toUpperCase() + '): الدرجة خارج المجال 0–20.');
+                } else if (parsed.state === 'invalid') {
+                    if (td) td.classList.add('is-invalid');
+                    el.setAttribute('title', 'تنبيه: قيمة غير رقمية');
+                    warningSet.push(rowLabel + ' (' + col.toUpperCase() + '): قيمة غير رقمية.');
+                }
+            });
+
+            // حساب معدل الاختبارات تلقائياً
+            const tavgEl = tr.querySelector('[data-col="tavg"]');
+            const tavgTd = tavgEl ? tavgEl.closest('td') : null;
+            if (tavgTd) tavgTd.classList.remove('is-invalid');
+            let computedTavg = null;
+            if (tavgEl && tr.getAttribute('data-manual-tavg') !== '1') {
+                if (testCount > 0) {
+                    computedTavg = testSum / testCount;
+                    tavgEl.innerText = formatClean(computedTavg);
+                } else {
+                    tavgEl.innerText = '';
+                }
+            } else if (tavgEl) {
+                const manualT = parseGrade(tavgEl.innerText);
+                if (manualT.state === 'valid') computedTavg = manualT.value;
+                else if (manualT.state !== 'empty' && tavgTd) {
+                    tavgTd.classList.add('is-invalid');
+                    warningSet.push(rowLabel + ' (معدل الاختبارات): قيمة خارج المجال 0–20.');
+                }
+            }
+            if (computedTavg !== null) testAvgPool.push(computedTavg);
+
+            // حساب المعدل السنوي حسب الوضع المختار
+            const annualEl = tr.querySelector('[data-col="annual"]');
+            const annualTd = annualEl ? annualEl.closest('td') : null;
+            if (annualTd) annualTd.classList.remove('is-invalid');
+            let finalAnnual = null;
+
+            if (annualEl && annualMode === 'simple_avg' && (forceAnnualUpdate || tr.getAttribute('data-manual-annual') !== '1')) {
+                const components = [];
+                if (computedTavg !== null) components.push(computedTavg);
+                examVals.forEach(function (v) { components.push(v); });
+                if (components.length > 0) {
+                    const sum = components.reduce(function (a, b) { return a + b; }, 0);
+                    finalAnnual = sum / components.length;
+                    annualEl.innerText = formatClean(finalAnnual);
+                    tr.removeAttribute('data-manual-annual');
+                } else {
+                    annualEl.innerText = '';
+                }
+            } else if (annualEl) {
+                const parsedA = parseGrade(annualEl.innerText);
+                if (parsedA.state === 'valid') {
+                    finalAnnual = parsedA.value;
+                } else if (parsedA.state !== 'empty' && annualTd) {
+                    annualTd.classList.add('is-invalid');
+                    warningSet.push(rowLabel + ' (المعدل السنوي): قيمة خارج المجال 0–20.');
+                }
+            }
+            if (finalAnnual !== null) annualPool.push(finalAnnual);
+        });
+
+        // تحديث الملخص الإحصائي تلقائياً (من المعدل السنوي إن وُجد، وإلا من معدل الاختبارات)
+        const activePool = annualPool.length > 0 ? annualPool : testAvgPool;
+        const statMaxEl = document.getElementById('sg-stat-max');
+        const statMinEl = document.getElementById('sg-stat-min');
+        const statPassCountEl = document.getElementById('sg-stat-pass-count');
+        const statPassRateEl = document.getElementById('sg-stat-pass-rate');
+
+        if (activePool.length === 0) {
+            if (statMaxEl && !statsManuallyEdited.max) statMaxEl.innerText = '';
+            if (statMinEl && !statsManuallyEdited.min) statMinEl.innerText = '';
+            if (statPassCountEl && !statsManuallyEdited.passCount) statPassCountEl.innerText = '';
+            if (statPassRateEl && !statsManuallyEdited.passRate) statPassRateEl.innerText = '';
+        } else {
+            const maxVal = Math.max.apply(null, activePool);
+            const minVal = Math.min.apply(null, activePool);
+            const passCount = activePool.filter(function (v) { return Math.round((v + Number.EPSILON) * 100) / 100 >= 10; }).length;
+            const passRate = (passCount / activePool.length) * 100;
+
+            if (statMaxEl && !statsManuallyEdited.max) statMaxEl.innerText = formatClean(maxVal);
+            if (statMinEl && !statsManuallyEdited.min) statMinEl.innerText = formatClean(minVal);
+            if (statPassCountEl && !statsManuallyEdited.passCount) statPassCountEl.innerText = String(passCount);
+            if (statPassRateEl && !statsManuallyEdited.passRate) statPassRateEl.innerText = formatClean(passRate);
+        }
+
+        const warnBanner = document.getElementById('sg-warning-banner');
+        if (warnBanner) {
+            if (warningSet.length > 0) {
+                warnBanner.textContent = 'تنبيه لطيف (0–20): ' + warningSet.slice(0, 5).join(' | ') + (warningSet.length > 5 ? ' ...' : '');
+                warnBanner.style.display = 'block';
+            } else {
+                warnBanner.textContent = '';
+                warnBanner.style.display = 'none';
+            }
+        }
+
+        updateNamedStudentCount();
+        updateDynamicFooter();
+    }
+
+    function collectState() {
+        const header = {};
+        headerIds.forEach(function (id) {
+            header[id] = getTextVal(id);
+        });
+        const termEl = document.getElementById('sg-term-input');
+        const rows = Array.from(document.querySelectorAll('#sg-table-body tr')).map(function (tr) {
+            const rowObj = {
+                manualTavg: tr.getAttribute('data-manual-tavg') === '1',
+                manualAnnual: tr.getAttribute('data-manual-annual') === '1'
+            };
+            ['name', 't1', 't2', 't3', 'tavg', 'e1', 'e2', 'e3', 'annual'].forEach(function (col) {
+                const el = tr.querySelector('[data-col="' + col + '"]');
+                rowObj[col] = el ? (el.innerText || '') : '';
+            });
+            return rowObj;
+        });
+
+        return {
+            header: header,
+            term: termEl ? (termEl.value || '') : '',
+            annualMode: getAnnualMode(),
+            studentCountManuallyEdited: studentCountManuallyEdited,
+            stats: {
+                max: getTextVal('sg-stat-max'),
+                min: getTextVal('sg-stat-min'),
+                passCount: getTextVal('sg-stat-pass-count'),
+                passRate: getTextVal('sg-stat-pass-rate')
+            },
+            statsManuallyEdited: statsManuallyEdited,
+            rows: rows
+        };
+    }
+
+    function saveDraft(silent) {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(collectState()));
+            setSaveStatus(silent ? 'تم الحفظ تلقائياً' : 'تم حفظ المسودة مؤقتاً');
+        } catch (e) {
+            setSaveStatus('تعذر الحفظ المحلي');
+        }
+    }
+
+    function scheduleAutoSave() {
+        clearTimeout(autoSaveTimer);
+        setSaveStatus('جاري الحفظ...');
+        autoSaveTimer = setTimeout(function () {
+            saveDraft(true);
+        }, 400);
+    }
+
+    function loadDraft() {
+        let parsed = null;
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) parsed = JSON.parse(raw);
+        } catch (e) {
+            parsed = null;
+        }
+
+        const tbody = document.getElementById('sg-table-body');
+        if (tbody) tbody.innerHTML = '';
+
+        if (parsed && typeof parsed === 'object') {
+            if (parsed.header) {
+                headerIds.forEach(function (id) {
+                    const el = document.getElementById(id);
+                    if (el && typeof parsed.header[id] === 'string') {
+                        el.innerText = parsed.header[id];
+                    }
+                });
+            }
+            const termEl = document.getElementById('sg-term-input');
+            if (termEl && typeof parsed.term === 'string') termEl.value = parsed.term;
+
+            const modeSel = document.getElementById('sg-annual-mode-select');
+            if (modeSel && (parsed.annualMode === 'manual' || parsed.annualMode === 'simple_avg')) {
+                modeSel.value = parsed.annualMode;
+            }
+
+            studentCountManuallyEdited = !!parsed.studentCountManuallyEdited;
+            if (parsed.statsManuallyEdited && typeof parsed.statsManuallyEdited === 'object') {
+                statsManuallyEdited = {
+                    max: !!parsed.statsManuallyEdited.max,
+                    min: !!parsed.statsManuallyEdited.min,
+                    passCount: !!parsed.statsManuallyEdited.passCount,
+                    passRate: !!parsed.statsManuallyEdited.passRate
+                };
+            }
+            if (parsed.stats) {
+                const map = {
+                    'sg-stat-max': parsed.stats.max,
+                    'sg-stat-min': parsed.stats.min,
+                    'sg-stat-pass-count': parsed.stats.passCount,
+                    'sg-stat-pass-rate': parsed.stats.passRate
+                };
+                Object.keys(map).forEach(function (id) {
+                    const el = document.getElementById(id);
+                    if (el && typeof map[id] === 'string') el.innerText = map[id];
+                });
+            }
+
+            const savedRows = Array.isArray(parsed.rows) && parsed.rows.length > 0 ? parsed.rows : null;
+            if (savedRows) {
+                savedRows.forEach(function (r) { addRow(r); });
+            } else {
+                for (let i = 0; i < DEFAULT_ROW_COUNT; i++) addRow(null);
+            }
+        } else {
+            for (let i = 0; i < DEFAULT_ROW_COUNT; i++) addRow(null);
+        }
+
+        recalcAll(false);
+    }
+
+    function clearAllFields() {
+        if (!confirm('هل أنت متأكد من تفريغ جميع حقول الكشف؟ سيتم مسح المسودة الحالية فقط.')) return;
+        try {
+            localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        studentCountManuallyEdited = false;
+        statsManuallyEdited = { max: false, min: false, passCount: false, passRate: false };
+
+        headerIds.forEach(function (id) {
+            const el = document.getElementById(id);
+            if (el) el.innerText = '';
+        });
+        const termEl = document.getElementById('sg-term-input');
+        if (termEl) termEl.value = '';
+        ['sg-stat-max', 'sg-stat-min', 'sg-stat-pass-count', 'sg-stat-pass-rate'].forEach(function (id) {
+            const el = document.getElementById(id);
+            if (el) el.innerText = '';
+        });
+        const tbody = document.getElementById('sg-table-body');
+        if (tbody) tbody.innerHTML = '';
+        for (let i = 0; i < DEFAULT_ROW_COUNT; i++) addRow(null);
+        recalcAll(true);
+        setSaveStatus('تم تفريغ الحقول');
+    }
+
+    function applyBulkPasteNames() {
+        const ta = document.getElementById('sg-bulk-paste-textarea');
+        if (!ta) return;
+        const lines = (ta.value || '')
+            .split(/\\r?\\n/)
+            .map(function (line) { return line.trim(); })
+            .filter(Boolean);
+        if (lines.length === 0) return;
+
+        const tbody = document.getElementById('sg-table-body');
+        if (!tbody) return;
+        const existingRows = Array.from(tbody.querySelectorAll('tr'));
+        let targetIdx = existingRows.findIndex(function (tr) {
+            const n = tr.querySelector('[data-col="name"]');
+            return !n || (n.innerText || '').trim() === '';
+        });
+        if (targetIdx === -1) targetIdx = existingRows.length;
+
+        lines.forEach(function (name) {
+            let tr = tbody.children[targetIdx];
+            if (!tr) {
+                if (tbody.children.length >= MAX_ROWS) return;
+                tr = addRow(null);
+            }
+            if (tr) {
+                const nameEl = tr.querySelector('[data-col="name"]');
+                if (nameEl) nameEl.innerText = name;
+            }
+            targetIdx += 1;
+        });
+
+        ta.value = '';
+        const drawer = document.getElementById('sg-paste-drawer');
+        if (drawer) drawer.classList.remove('is-open');
+        studentCountManuallyEdited = false;
+        recalcAll(false);
+        scheduleAutoSave();
+    }
+
+    function exportLandscapePdf() {
+        const paper = document.getElementById('sg-paper-root');
+        if (!paper) return;
+
+        if (typeof html2pdf !== 'function') {
+            alert('تعذر تحميل محرك PDF حالياً (وضع عدم الاتصال). سيتم فتح طباعة المتصفح A4 بالعرض.');
+            window.print();
+            return;
+        }
+
+        const pdfBtn = document.getElementById('sg-btn-pdf');
+        const oldText = pdfBtn ? pdfBtn.textContent : '';
+        if (pdfBtn) {
+            pdfBtn.disabled = true;
+            pdfBtn.textContent = 'جاري تجهيز PDF...';
+        }
+
+        document.body.classList.add('is-exporting-pdf');
+        const cls = getTextVal('sg-class-input');
+        const fileName = ('كشف_درجات_' + (cls ? cls.replace(/\\s+/g, '_') : 'الإعدادي_والثانوي') + '.pdf');
+
+        const opt = {
+            margin: [5, 5, 8, 5],
+            filename: fileName,
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: {
+                scale: 2,
+                useCORS: true,
+                letterRendering: false,
+                scrollX: 0,
+                scrollY: 0,
+                backgroundColor: '#ffffff'
+            },
+            jsPDF: {
+                unit: 'mm',
+                format: 'a4',
+                orientation: 'landscape'
+            },
+            pagebreak: {
+                mode: ['css', 'legacy'],
+                avoid: ['tr', '.sg-bottom-box']
+            }
+        };
+
+        html2pdf().set(opt).from(paper).toPdf().get('pdf').then(function (pdf) {
+            const totalPages = pdf.internal.getNumberOfPages();
+            for (let i = 1; i <= totalPages; i++) {
+                pdf.setPage(i);
+                pdf.setFontSize(8.5);
+                pdf.setTextColor(71, 85, 105);
+                pdf.text('Page ' + i + ' of ' + totalPages, 12, pdf.internal.pageSize.getHeight() - 3.5);
+            }
+        }).save().then(function () {
+            document.body.classList.remove('is-exporting-pdf');
+            if (pdfBtn) {
+                pdfBtn.disabled = false;
+                pdfBtn.textContent = oldText;
+            }
+        }).catch(function () {
+            document.body.classList.remove('is-exporting-pdf');
+            if (pdfBtn) {
+                pdfBtn.disabled = false;
+                pdfBtn.textContent = oldText;
+            }
+            window.print();
+        });
+    }
+
+    function bindStaticEvents() {
+        headerIds.forEach(function (id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('input', function () {
+                if (id === 'sg-student-count-input') {
+                    studentCountManuallyEdited = (el.innerText || '').trim() !== '';
+                }
+                updateDynamicFooter();
+                scheduleAutoSave();
+            });
+        });
+
+        const termEl = document.getElementById('sg-term-input');
+        if (termEl) {
+            termEl.addEventListener('input', scheduleAutoSave);
+            termEl.addEventListener('change', scheduleAutoSave);
+        }
+
+        const statMap = {
+            'sg-stat-max': 'max',
+            'sg-stat-min': 'min',
+            'sg-stat-pass-count': 'passCount',
+            'sg-stat-pass-rate': 'passRate'
+        };
+        Object.keys(statMap).forEach(function (id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('input', function () {
+                statsManuallyEdited[statMap[id]] = (el.innerText || '').trim() !== '';
+                scheduleAutoSave();
+            });
+        });
+
+        const btnAdd = document.getElementById('sg-btn-add-row');
+        if (btnAdd) btnAdd.addEventListener('click', function () {
+            addRow(null);
+            recalcAll(false);
+            scheduleAutoSave();
+        });
+
+        const btnDel = document.getElementById('sg-btn-del-row');
+        if (btnDel) btnDel.addEventListener('click', function () {
+            const tbody = document.getElementById('sg-table-body');
+            if (tbody && tbody.children.length > MIN_ROWS) {
+                tbody.removeChild(tbody.lastElementChild);
+                renumberRows();
+                recalcAll(false);
+                scheduleAutoSave();
+            }
+        });
+
+        const btnApplyCount = document.getElementById('sg-btn-apply-count');
+        if (btnApplyCount) btnApplyCount.addEventListener('click', function () {
+            const countInput = document.getElementById('sg-row-count-input');
+            if (countInput) setRowCount(countInput.value);
+        });
+
+        const btnTogglePaste = document.getElementById('sg-btn-toggle-paste');
+        const pasteDrawer = document.getElementById('sg-paste-drawer');
+        if (btnTogglePaste && pasteDrawer) {
+            btnTogglePaste.addEventListener('click', function () {
+                pasteDrawer.classList.toggle('is-open');
+            });
+        }
+        const btnPasteClose = document.getElementById('sg-btn-paste-close');
+        if (btnPasteClose && pasteDrawer) {
+            btnPasteClose.addEventListener('click', function () {
+                pasteDrawer.classList.remove('is-open');
+            });
+        }
+        const btnPasteApply = document.getElementById('sg-btn-paste-apply');
+        if (btnPasteApply) {
+            btnPasteApply.addEventListener('click', applyBulkPasteNames);
+        }
+
+        const modeSel = document.getElementById('sg-annual-mode-select');
+        if (modeSel) {
+            modeSel.addEventListener('change', function () {
+                const isSimple = getAnnualMode() === 'simple_avg';
+                if (isSimple) {
+                    document.querySelectorAll('#sg-table-body tr').forEach(function (tr) {
+                        tr.removeAttribute('data-manual-annual');
+                    });
+                    statsManuallyEdited = { max: false, min: false, passCount: false, passRate: false };
+                }
+                recalcAll(isSimple);
+                scheduleAutoSave();
+            });
+        }
+
+        const btnSave = document.getElementById('sg-btn-save');
+        if (btnSave) btnSave.addEventListener('click', function () { saveDraft(false); });
+
+        const btnClear = document.getElementById('sg-btn-clear');
+        if (btnClear) btnClear.addEventListener('click', clearAllFields);
+
+        const btnPrint = document.getElementById('sg-btn-print');
+        if (btnPrint) btnPrint.addEventListener('click', function () { window.print(); });
+
+        const btnPdf = document.getElementById('sg-btn-pdf');
+        if (btnPdf) btnPdf.addEventListener('click', exportLandscapePdf);
+
+        window.addEventListener('beforeunload', function () { saveDraft(true); });
+    }
+
+    bindStaticEvents();
+    loadDraft();
+})();
+<\/script>
+</body>
+</html>`);
+            editWindow.document.close();
+        }
+
         // توليد استمارات حقيبة المدرس
         function generateAndPrintDoc(docId, docTitle) {
+            if (docId === 's_grades_landscape') {
+                openSecondaryGradesSheet(docTitle);
+                return;
+            }
             const editWindow = window.open('', '_blank');
             if (!editWindow) {
                 alert('يرجى السماح بفتح النوافذ المنبثقة.');
