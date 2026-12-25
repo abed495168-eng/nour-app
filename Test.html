@@ -6013,6 +6013,31 @@
             direction: rtl;
         }
 
+        /* تثبيت اتصال الحروف العربية ومنع أي تباعد يؤثر على التشابك */
+        #sg-paper-root,
+        #sg-paper-root * {
+            letter-spacing: normal !important;
+            letter-spacing: 0px !important;
+            word-spacing: normal !important;
+            font-variant-ligatures: normal !important;
+            font-feature-settings: "liga" 1, "kern" 1 !important;
+        }
+        .sec-lbl {
+            display: inline-flex;
+            direction: rtl;
+            align-items: baseline;
+            gap: 2px;
+            white-space: nowrap;
+        }
+        .sg-th-num {
+            display: inline-flex;
+            direction: rtl;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+
         /* حقول قابلة للتحرير دون تشويه قص الخط العربي في html2canvas */
         .sg-editable {
             outline: none;
@@ -6096,7 +6121,6 @@
             color: #FDE68A;
             font-size: 11px;
             font-weight: 700;
-            letter-spacing: 0.2px;
         }
         .sg-header-left {
             display: flex;
@@ -6403,15 +6427,124 @@
             content: "Page " counter(page) " of " counter(pages);
         }
 
-        /* وضع التصدير عبر html2pdf لتنظيف الظلال والـ placeholders */
+        /* وضع التصدير عبر html2pdf لتنظيف الظلال والـ placeholders وضبط صفحة A4 واحدة بالعرض */
         body.is-exporting-pdf .sg-paper,
         .sg-paper.is-exporting-pdf {
             box-shadow: none !important;
             border-radius: 0 !important;
             margin: 0 !important;
-            width: 285mm !important;
+            width: 289mm !important;
             min-height: auto !important;
-            padding: 3mm 4mm 2mm !important;
+            padding: 2mm 3mm !important;
+            direction: rtl !important;
+        }
+        body.is-exporting-pdf .sg-paper *,
+        .sg-paper.is-exporting-pdf * {
+            letter-spacing: normal !important;
+            letter-spacing: 0px !important;
+            word-spacing: normal !important;
+            font-variant-ligatures: normal !important;
+            font-feature-settings: "liga" 1, "kern" 1 !important;
+        }
+        body.is-exporting-pdf .sg-top-header,
+        .sg-paper.is-exporting-pdf .sg-top-header {
+            padding: 4px 10px !important;
+        }
+        body.is-exporting-pdf .sg-header-right,
+        .sg-paper.is-exporting-pdf .sg-header-right {
+            line-height: 1.45 !important;
+            font-size: 10.5px !important;
+        }
+        body.is-exporting-pdf .sg-header-center-badge,
+        .sg-paper.is-exporting-pdf .sg-header-center-badge {
+            padding: 5px 10px !important;
+        }
+        body.is-exporting-pdf .sg-badge-input,
+        .sg-paper.is-exporting-pdf .sg-badge-input {
+            min-height: 20px !important;
+            font-size: 15px !important;
+            margin-bottom: 2px !important;
+        }
+        body.is-exporting-pdf .sg-header-left,
+        .sg-paper.is-exporting-pdf .sg-header-left {
+            gap: 2px !important;
+            font-size: 10.5px !important;
+        }
+        body.is-exporting-pdf .sg-title-strip,
+        .sg-paper.is-exporting-pdf .sg-title-strip {
+            padding: 3px 6px 2px !important;
+        }
+        body.is-exporting-pdf .sg-main-title,
+        .sg-paper.is-exporting-pdf .sg-main-title {
+            font-size: 15.5px !important;
+        }
+        body.is-exporting-pdf .sg-subject-strip,
+        .sg-paper.is-exporting-pdf .sg-subject-strip {
+            padding: 3px 10px !important;
+            margin-bottom: 3px !important;
+            font-size: 11px !important;
+        }
+        body.is-exporting-pdf .sg-grp-row th,
+        .sg-paper.is-exporting-pdf .sg-grp-row th {
+            padding: 3px 2px !important;
+            font-size: 10.5px !important;
+        }
+        body.is-exporting-pdf .sg-sub-row th,
+        .sg-paper.is-exporting-pdf .sg-sub-row th {
+            padding: 3px 2px !important;
+            font-size: 9.5px !important;
+            line-height: 1.2 !important;
+        }
+        body.is-exporting-pdf .sg-table tbody tr,
+        .sg-paper.is-exporting-pdf .sg-table tbody tr {
+            height: 19.5px !important;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+        }
+        body.is-exporting-pdf .sg-cell-input,
+        .sg-paper.is-exporting-pdf .sg-cell-input {
+            min-height: 18px !important;
+            padding: 1px 3px !important;
+            font-size: 10.5px !important;
+            line-height: 1.2 !important;
+        }
+        body.is-exporting-pdf .sg-name-input,
+        .sg-paper.is-exporting-pdf .sg-name-input {
+            padding: 1px 6px !important;
+        }
+        body.is-exporting-pdf .sg-bottom-box,
+        .sg-paper.is-exporting-pdf .sg-bottom-box {
+            margin-top: 4px !important;
+            min-height: 48px !important;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+        }
+        body.is-exporting-pdf .sg-stats-box,
+        .sg-paper.is-exporting-pdf .sg-stats-box {
+            padding: 4px 10px !important;
+            gap: 2px !important;
+            font-size: 10.5px !important;
+        }
+        body.is-exporting-pdf .sg-sign-box,
+        .sg-paper.is-exporting-pdf .sg-sign-box {
+            padding: 4px 10px !important;
+            font-size: 10.5px !important;
+        }
+        body.is-exporting-pdf .sg-sign-col,
+        .sg-paper.is-exporting-pdf .sg-sign-col {
+            min-height: 40px !important;
+        }
+        body.is-exporting-pdf .sg-sign-space,
+        .sg-paper.is-exporting-pdf .sg-sign-space {
+            height: 20px !important;
+        }
+        body.is-exporting-pdf .sg-footer,
+        .sg-paper.is-exporting-pdf .sg-footer {
+            margin-top: 3px !important;
+            padding-top: 2px !important;
+            font-size: 9px !important;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
         }
         body.is-exporting-pdf .sg-paper-scroll {
             overflow: visible !important;
@@ -6488,7 +6621,7 @@
 
         @page {
             size: A4 landscape;
-            margin: 6mm;
+            margin: 4mm;
         }
         @media print {
             html, body {
@@ -6496,6 +6629,8 @@
                 margin: 0 !important;
                 padding: 0 !important;
                 overflow: visible !important;
+                print-color-adjust: exact !important;
+                -webkit-print-color-adjust: exact !important;
             }
             .sg-page-shell { padding: 0 !important; }
             .sg-toolbar,
@@ -6515,6 +6650,98 @@
                 border-radius: 0 !important;
                 margin: 0 !important;
                 padding: 2mm 3mm !important;
+                direction: rtl !important;
+            }
+            #sg-paper-root,
+            #sg-paper-root * {
+                letter-spacing: normal !important;
+                letter-spacing: 0px !important;
+                word-spacing: normal !important;
+                font-variant-ligatures: normal !important;
+                font-feature-settings: "liga" 1, "kern" 1 !important;
+                print-color-adjust: exact !important;
+                -webkit-print-color-adjust: exact !important;
+            }
+            .sg-top-header {
+                padding: 4px 10px !important;
+            }
+            .sg-header-right {
+                line-height: 1.45 !important;
+                font-size: 10.5px !important;
+            }
+            .sg-header-center-badge {
+                padding: 5px 10px !important;
+            }
+            .sg-badge-input {
+                min-height: 20px !important;
+                font-size: 15px !important;
+                margin-bottom: 2px !important;
+            }
+            .sg-header-left {
+                gap: 2px !important;
+                font-size: 10.5px !important;
+            }
+            .sg-title-strip {
+                padding: 3px 6px 2px !important;
+            }
+            .sg-main-title {
+                font-size: 15.5px !important;
+            }
+            .sg-subject-strip {
+                padding: 3px 10px !important;
+                margin-bottom: 3px !important;
+                font-size: 11px !important;
+            }
+            .sg-grp-row th {
+                padding: 3px 2px !important;
+                font-size: 10.5px !important;
+            }
+            .sg-sub-row th {
+                padding: 3px 2px !important;
+                font-size: 9.5px !important;
+                line-height: 1.2 !important;
+            }
+            .sg-table tbody tr {
+                height: 19.5px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            .sg-cell-input {
+                min-height: 18px !important;
+                padding: 1px 3px !important;
+                font-size: 10.5px !important;
+                line-height: 1.2 !important;
+            }
+            .sg-name-input {
+                padding: 1px 6px !important;
+            }
+            .sg-bottom-box {
+                margin-top: 4px !important;
+                min-height: 48px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            .sg-stats-box {
+                padding: 4px 10px !important;
+                gap: 2px !important;
+                font-size: 10.5px !important;
+            }
+            .sg-sign-box {
+                padding: 4px 10px !important;
+                font-size: 10.5px !important;
+            }
+            .sg-sign-col {
+                min-height: 40px !important;
+            }
+            .sg-sign-space {
+                height: 20px !important;
+            }
+            .sg-footer {
+                margin-top: 3px !important;
+                padding-top: 2px !important;
+                font-size: 9px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
             }
             .sg-editable:empty::before {
                 content: "" !important;
@@ -6531,9 +6758,6 @@
                 background: transparent !important;
                 box-shadow: none !important;
                 color: #0f172a !important;
-            }
-            .sg-table tbody tr {
-                height: 21.5px;
             }
         }
     </style>
@@ -6593,7 +6817,7 @@
 
     <!-- حاوية تمرير أفقي للهاتف دون التأثير على الصفحة -->
     <div class="sg-paper-scroll">
-        <div id="sg-paper-root" class="sg-paper">
+        <div id="sg-paper-root" class="sg-paper" dir="rtl">
             <div>
                 <!-- 1. الترويسة العلوية ثلاثية الأعمدة -->
                 <header class="sg-top-header">
@@ -6615,15 +6839,15 @@
 
                     <div class="sg-header-left">
                         <div class="sg-year-pill">
-                            <span>السنة الدراسية:</span>
+                            <span class="sec-lbl" dir="rtl"><span>السنة الدراسية</span><span>:</span></span>
                             <span id="sg-year-input" dir="ltr" class="sg-editable sg-inline-field" contenteditable="true" data-placeholder="2026 / 2027"></span>
                         </div>
                         <div class="sg-meta-line">
-                            <span>القسم:</span>
+                            <span class="sec-lbl" dir="rtl"><span>القسم</span><span>:</span></span>
                             <span id="sg-class-input" class="sg-editable sg-inline-field" contenteditable="true" data-placeholder=""></span>
                         </div>
                         <div class="sg-meta-line">
-                            <span>عدد التلاميذ:</span>
+                            <span class="sec-lbl" dir="rtl"><span>عدد التلاميذ</span><span>:</span></span>
                             <span id="sg-student-count-input" class="sg-editable sg-inline-field" style="min-width:34px;" contenteditable="true" data-placeholder=""></span>
                             <span>تلميذ(ة)</span>
                         </div>
@@ -6635,7 +6859,7 @@
                     <h1 class="sg-main-title">كشف درجات الاختبارات والامتحانات</h1>
                     <div class="sg-title-boxes">
                         <div class="sg-small-box">
-                            <span>الفصل:</span>
+                            <span class="sec-lbl" dir="rtl"><span>الفصل</span><span>:</span></span>
                             <input id="sg-term-input" class="sg-term-select" type="text" list="sg-term-options" placeholder="" aria-label="الفصل">
                             <datalist id="sg-term-options">
                                 <option value="الفصل الأول"></option>
@@ -6644,7 +6868,7 @@
                             </datalist>
                         </div>
                         <div class="sg-small-box">
-                            <span>الضارب:</span>
+                            <span class="sec-lbl" dir="rtl"><span>الضارب</span><span>:</span></span>
                             <span id="sg-coef-input" class="sg-editable sg-inline-field" contenteditable="true" data-placeholder=""></span>
                         </div>
                     </div>
@@ -6653,15 +6877,15 @@
                 <!-- شريط بيانات المادة والأستاذ -->
                 <div class="sg-subject-strip">
                     <div class="sg-subject-item">
-                        <span>المادة:</span>
+                        <span class="sec-lbl" dir="rtl"><span>المادة</span><span>:</span></span>
                         <span id="sg-subject-input" class="sg-editable sg-inline-field" contenteditable="true" data-placeholder=""></span>
                     </div>
                     <div class="sg-subject-item">
-                        <span>أستاذ(ة) المادة:</span>
+                        <span class="sec-lbl" dir="rtl"><span>أستاذ(ة)&nbsp;المادة</span><span>:</span></span>
                         <span id="sg-teacher-input" class="sg-editable sg-inline-field" contenteditable="true" data-placeholder=""></span>
                     </div>
                     <div class="sg-subject-item is-date">
-                        <span>التاريخ:</span>
+                        <span class="sec-lbl" dir="rtl"><span>التاريخ</span><span>:</span></span>
                         <span id="sg-date-input" dir="ltr" class="sg-editable sg-inline-field" contenteditable="true" data-placeholder=".... / .... / ...."></span>
                     </div>
                 </div>
@@ -6691,9 +6915,9 @@
                         <tr class="sg-sub-row">
                             <th class="sg-sub-student">الرقم</th>
                             <th class="sg-sub-student">الاسم الكامل</th>
-                            <th class="sg-sub-tests">اختبار 1</th>
-                            <th class="sg-sub-tests">اختبار 2</th>
-                            <th class="sg-sub-tests">اختبار 3</th>
+                            <th class="sg-sub-tests"><span class="sg-th-num" dir="rtl"><span>اختبار</span><span>1</span></span></th>
+                            <th class="sg-sub-tests"><span class="sg-th-num" dir="rtl"><span>اختبار</span><span>2</span></span></th>
+                            <th class="sg-sub-tests"><span class="sg-th-num" dir="rtl"><span>اختبار</span><span>3</span></span></th>
                             <th class="sg-sub-tests-avg">معدل الاختبارات</th>
                             <th class="sg-sub-exams">الامتحان الأول</th>
                             <th class="sg-sub-exams">الامتحان الثاني</th>
@@ -6731,7 +6955,7 @@
 
                     <div class="sg-sign-box">
                         <div class="sg-sign-col">
-                            <div>توقيع أستاذ(ة) المادة</div>
+                            <div>توقيع أستاذ(ة)&nbsp;المادة</div>
                             <div class="sg-sign-space"></div>
                         </div>
                         <div class="sg-sign-col">
@@ -7298,7 +7522,7 @@
         scheduleAutoSave();
     }
 
-    function exportLandscapePdf() {
+    async function exportLandscapePdf() {
         const paper = document.getElementById('sg-paper-root');
         if (!paper) return;
 
@@ -7315,13 +7539,22 @@
             pdfBtn.textContent = 'جاري تجهيز PDF...';
         }
 
+        try {
+            if (document.fonts && document.fonts.ready) {
+                await Promise.race([
+                    document.fonts.ready,
+                    new Promise(function (resolve) { setTimeout(resolve, 1500); })
+                ]);
+            }
+        } catch (err) {}
+
         document.body.classList.add('is-exporting-pdf');
         paper.classList.add('is-exporting-pdf');
         const cls = getTextVal('sg-class-input');
         const fileName = ('كشف_درجات_' + (cls ? cls.replace(/\\s+/g, '_') : 'الإعدادي_والثانوي') + '.pdf');
 
         const opt = {
-            margin: [5, 5, 8, 5],
+            margin: [4, 4, 4, 4],
             filename: fileName,
             image: { type: 'jpeg', quality: 0.98 },
             html2canvas: {
@@ -7330,7 +7563,44 @@
                 letterRendering: false,
                 scrollX: 0,
                 scrollY: 0,
-                backgroundColor: '#ffffff'
+                backgroundColor: '#ffffff',
+                onclone: function (clonedDoc) {
+                    if (clonedDoc.documentElement) {
+                        clonedDoc.documentElement.setAttribute('dir', 'rtl');
+                        clonedDoc.documentElement.style.direction = 'rtl';
+                    }
+                    if (clonedDoc.body) {
+                        clonedDoc.body.style.direction = 'rtl';
+                    }
+                    const clonedPaper = clonedDoc.getElementById('sg-paper-root');
+                    if (clonedPaper) {
+                        clonedPaper.setAttribute('dir', 'rtl');
+                        clonedPaper.style.setProperty('direction', 'rtl', 'important');
+                        clonedPaper.style.setProperty('letter-spacing', '0px', 'important');
+                        clonedPaper.style.setProperty('word-spacing', 'normal', 'important');
+                        clonedPaper.style.setProperty('font-variant-ligatures', 'normal', 'important');
+                        clonedPaper.style.setProperty('font-feature-settings', '"liga" 1, "kern" 1', 'important');
+                        const allNodes = clonedPaper.querySelectorAll('*');
+                        allNodes.forEach(function (node) {
+                            if (!node || !node.style) return;
+                            node.style.setProperty('letter-spacing', '0px', 'important');
+                            node.style.setProperty('word-spacing', 'normal', 'important');
+                            node.style.setProperty('font-variant-ligatures', 'normal', 'important');
+                            node.style.setProperty('font-feature-settings', '"liga" 1, "kern" 1', 'important');
+                            const keepLtr = (
+                                node.id === 'sg-year-input' ||
+                                node.id === 'sg-date-input' ||
+                                (node.classList && node.classList.contains('sg-page-num')) ||
+                                (node.tagName === 'SPAN' && node.getAttribute('dir') === 'ltr' && node.closest && node.closest('#sg-footer-dynamic-text'))
+                            );
+                            if (keepLtr) {
+                                node.setAttribute('dir', 'ltr');
+                                node.style.setProperty('direction', 'ltr', 'important');
+                                node.style.setProperty('unicode-bidi', 'isolate', 'important');
+                            }
+                        });
+                    }
+                }
             },
             jsPDF: {
                 unit: 'mm',
@@ -7339,7 +7609,7 @@
             },
             pagebreak: {
                 mode: ['css', 'legacy'],
-                avoid: ['tr', '.sg-bottom-box']
+                avoid: ['tr', '.sg-bottom-box', '.sg-footer']
             }
         };
 
@@ -7356,9 +7626,9 @@
             const totalPages = pdf.internal.getNumberOfPages();
             for (let i = 1; i <= totalPages; i++) {
                 pdf.setPage(i);
-                pdf.setFontSize(8.5);
+                pdf.setFontSize(8);
                 pdf.setTextColor(71, 85, 105);
-                pdf.text('Page ' + i + ' of ' + totalPages, 12, pdf.internal.pageSize.getHeight() - 3.5);
+                pdf.text('Page ' + i + ' of ' + totalPages, 10, pdf.internal.pageSize.getHeight() - 1.8);
             }
         }).save().then(cleanupExportState).catch(function () {
             cleanupExportState();
