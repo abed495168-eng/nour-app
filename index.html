@@ -9035,6 +9035,194 @@
         .pb-paper.is-exporting-pdf .pb-card {
             height: 132mm !important;
         }
+        /* وضع كشف واحد في صفحة A4 كاملة (دون التأثير على وضعَي الكشفَين) */
+        .pb-paper.is-single-card {
+            justify-content: flex-start;
+        }
+        .pb-paper.is-single-card .pb-card[data-card-index="1"],
+        .pb-paper.is-single-card .pb-cut-line {
+            display: none !important;
+        }
+        .pb-paper.is-single-card .pb-card {
+            height: 272mm;
+            max-height: 274mm;
+            padding: 5.5mm 6.5mm 5mm;
+            border-width: 1.8px;
+        }
+        .pb-paper.is-single-card .pb-header {
+            grid-template-columns: 1.18fr 1.08fr 1.18fr;
+            gap: 10px;
+            padding-bottom: 6px;
+            border-bottom-width: 1.4px;
+            margin-bottom: 3.5mm;
+        }
+        .pb-paper.is-single-card .pb-header-ar {
+            font-size: 10.6px;
+            line-height: 1.54;
+        }
+        .pb-paper.is-single-card .pb-header-fr {
+            font-size: 9.7px;
+            line-height: 1.48;
+        }
+        .pb-paper.is-single-card .pb-header-line {
+            gap: 4px;
+            margin-top: 1px;
+        }
+        .pb-paper.is-single-card .pb-header-field {
+            font-size: 10.4px;
+            min-height: 15px;
+            padding: 0 3px;
+        }
+        .pb-paper.is-single-card .pb-header-center {
+            gap: 3.5px;
+        }
+        .pb-paper.is-single-card .pb-seal-wrap {
+            width: 54px;
+            height: 54px;
+            border-width: 1.4px;
+            padding: 2px;
+        }
+        .pb-paper.is-single-card .pb-seal-fallback svg {
+            width: 46px;
+            height: 46px;
+        }
+        .pb-paper.is-single-card .pb-doc-title-ar {
+            font-size: 13.8px;
+            line-height: 1.28;
+        }
+        .pb-paper.is-single-card .pb-doc-title-fr {
+            font-size: 10.3px;
+            line-height: 1.24;
+        }
+        .pb-paper.is-single-card .pb-level-band {
+            padding: 3px 8px;
+            font-size: 10.8px;
+            line-height: 1.32;
+            border-width: 1.2px;
+        }
+        .pb-paper.is-single-card .pb-level-band .pb-fr-inline {
+            font-size: 9.6px !important;
+        }
+        .pb-paper.is-single-card .pb-class-meta-row {
+            font-size: 10.8px;
+            gap: 9px;
+        }
+        .pb-paper.is-single-card .pb-year-inline {
+            font-size: 10px;
+            gap: 5px;
+            margin-top: 2px;
+        }
+        .pb-paper.is-single-card .pb-year-inline .pb-fr-inline {
+            font-size: 9px !important;
+        }
+        .pb-paper.is-single-card .pb-year-val {
+            min-width: 72px;
+            font-size: 10.5px;
+        }
+        .pb-paper.is-single-card .pb-student-frame {
+            border-width: 1.5px;
+        }
+        .pb-paper.is-single-card .pb-student-strip {
+            font-size: 11.8px;
+            border-bottom-width: 1.4px;
+        }
+        .pb-paper.is-single-card .pb-student-cell {
+            padding: 7px 10px;
+            gap: 7px;
+        }
+        .pb-paper.is-single-card .pb-student-input {
+            font-size: 12.2px;
+            min-height: 17px;
+            padding: 1px 4px;
+        }
+        .pb-paper.is-single-card .pb-table {
+            font-size: 11.8px;
+        }
+        .pb-paper.is-single-card .pb-table thead th {
+            font-size: 11.6px;
+            padding: 7px 6px;
+        }
+        .pb-paper.is-single-card .pb-table td {
+            padding: 3.5px 7px;
+            line-height: 1.28;
+        }
+        .pb-paper.is-single-card .pb-table .pb-col-ar-name {
+            padding-right: 10px;
+        }
+        .pb-paper.is-single-card .pb-table .pb-col-fr-name {
+            font-size: 11px;
+            padding-left: 10px;
+        }
+        .pb-paper.is-single-card .pb-score-input {
+            font-size: 12.8px;
+            min-width: 38px;
+            min-height: 18px;
+            padding: 1px 4px;
+        }
+        .pb-paper.is-single-card .pb-score-max {
+            font-size: 10.8px;
+        }
+        .pb-paper.is-single-card .pb-card[data-rows="9"] .pb-table tbody tr { height: 10.4mm; }
+        .pb-paper.is-single-card .pb-card[data-rows="7"] .pb-table tbody tr { height: 13.5mm; }
+        .pb-paper.is-single-card .pb-card[data-rows="6"] .pb-table tbody tr { height: 15.8mm; }
+        .pb-paper.is-single-card .pb-card[data-rows="5"] .pb-table tbody tr { height: 23.5mm; }
+        .pb-paper.is-single-card .pb-summary-split {
+            border-top-width: 1.4px;
+        }
+        .pb-paper.is-single-card .pb-summary-table {
+            font-size: 11px;
+        }
+        .pb-paper.is-single-card .pb-summary-table td {
+            height: 29px;
+            padding: 3px 6px;
+            line-height: 1.25;
+        }
+        .pb-paper.is-single-card .pb-sum-ar {
+            padding-right: 7px !important;
+        }
+        .pb-paper.is-single-card .pb-sum-fr {
+            font-size: 9.8px;
+            padding-left: 7px !important;
+        }
+        .pb-paper.is-single-card .pb-obs-row {
+            grid-template-columns: 102px 1fr 112px;
+            min-height: 19.5mm;
+            border-top-width: 1.4px;
+            border-bottom-width: 1.4px;
+        }
+        .pb-paper.is-single-card .pb-obs-lbl-ar {
+            font-size: 11.4px;
+        }
+        .pb-paper.is-single-card .pb-obs-lbl-fr {
+            font-size: 10.4px;
+        }
+        .pb-paper.is-single-card .pb-obs-input {
+            font-size: 12.4px;
+            padding: 6px 10px;
+            line-height: 1.4;
+        }
+        .pb-paper.is-single-card .pb-sign-row {
+            min-height: 28mm;
+        }
+        .pb-paper.is-single-card .pb-sign-col {
+            font-size: 11.6px;
+            padding: 6px 10px 6px;
+        }
+        .pb-paper.is-single-card .pb-sign-space {
+            height: 17mm;
+        }
+        body.is-exporting-pdf .pb-paper.is-single-card,
+        .pb-paper.is-exporting-pdf.is-single-card {
+            height: auto !important;
+            min-height: auto !important;
+            justify-content: flex-start !important;
+        }
+        body.is-exporting-pdf .pb-paper.is-single-card .pb-card,
+        .pb-paper.is-exporting-pdf.is-single-card .pb-card {
+            height: 268mm !important;
+            max-height: 270mm !important;
+            overflow: hidden !important;
+        }
         body.is-exporting-pdf .pb-paper-scroll {
             overflow: visible !important;
             padding: 0 !important;
@@ -9111,6 +9299,22 @@
                 page-break-inside: avoid !important;
                 break-inside: avoid !important;
             }
+            .pb-paper.is-single-card {
+                height: auto !important;
+                min-height: auto !important;
+                justify-content: flex-start !important;
+            }
+            .pb-paper.is-single-card .pb-card {
+                height: 268mm !important;
+                max-height: 270mm !important;
+                overflow: hidden !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            .pb-paper.is-single-card .pb-card[data-card-index="1"],
+            .pb-paper.is-single-card .pb-cut-line {
+                display: none !important;
+            }
             .pb-cut-line {
                 margin: 2.5mm 0 !important;
                 page-break-inside: avoid !important;
@@ -9140,7 +9344,7 @@
     <div class="pb-toolbar no-print" data-html2pdf-ignore="true" role="region" aria-label="إعدادات الكشوف الرسمية للتعليم الابتدائي">
         <div class="pb-toolbar-row">
             <div class="pb-toolbar-group">
-                <span class="pb-toolbar-title">الكشوف الرسمية الثنائية اللغة — التعليم الابتدائي (A4 عمودي: كشفان / صفحة)</span>
+                <span id="pb-toolbar-title" class="pb-toolbar-title">الكشوف الرسمية الثنائية اللغة — التعليم الابتدائي (A4 عمودي: كشف واحد / صفحة)</span>
                 <span id="pb-save-status" class="pb-save-badge">الحفظ التلقائي مفعل</span>
             </div>
             <div class="pb-toolbar-group">
@@ -9176,6 +9380,7 @@
             <div class="pb-toolbar-group">
                 <label for="pb-sheet-mode-select" class="pb-ctrl-label">وضع الصفحة:</label>
                 <select id="pb-sheet-mode-select" class="pb-ctrl-select">
+                    <option value="single" selected>كشف واحد في صفحة (A4 كاملة)</option>
                     <option value="duplicate">كشفان في صفحة (نسخة مكررة / مطابقة)</option>
                     <option value="two_students">كشفان في صفحة (تلميذان مختلفان)</option>
                 </select>
@@ -9330,7 +9535,8 @@
     let state = {
         level: '1AF',
         term: 't1',
-        sheetMode: 'duplicate',
+        sheetMode: 'single',
+        singleCardDefaultV1: true,
         shared: {
             drenAr: '',
             idenAr: '',
@@ -9462,6 +9668,8 @@
         });
     }
 
+    let shouldPersistMigration = false;
+
     function loadDraft() {
         try {
             const raw = localStorage.getItem(DRAFT_KEY);
@@ -9470,7 +9678,12 @@
             if (!parsed || typeof parsed !== 'object') return;
             if (LEVEL_META[parsed.level]) state.level = parsed.level;
             if (TERM_META[parsed.term]) state.term = parsed.term;
-            if (parsed.sheetMode === 'duplicate' || parsed.sheetMode === 'two_students') {
+            if (!parsed.singleCardDefaultV1) {
+                // ترحيل آمن لمرة واحدة: اعتماد كشف واحد افتراضياً مع حفظ بيانات التلميذين كاملةً
+                state.sheetMode = 'single';
+                state.singleCardDefaultV1 = true;
+                shouldPersistMigration = true;
+            } else if (parsed.sheetMode === 'single' || parsed.sheetMode === 'duplicate' || parsed.sheetMode === 'two_students') {
                 state.sheetMode = parsed.sheetMode;
             }
             if (parsed.shared && typeof parsed.shared === 'object') {
@@ -9503,6 +9716,7 @@
 
     function saveDraft(silent) {
         try {
+            state.singleCardDefaultV1 = true;
             localStorage.setItem(DRAFT_KEY, JSON.stringify(state));
             const badge = document.getElementById('pb-save-status');
             if (badge) badge.textContent = silent ? 'تم الحفظ تلقائياً' : 'تم الحفظ محلياً';
@@ -10019,7 +10233,9 @@
     function recalcAll(forceResult) {
         const warnings = [];
         computeAndApplyCard(0, forceResult === true, warnings);
-        computeAndApplyCard(1, forceResult === true, warnings);
+        if (state.sheetMode !== 'single') {
+            computeAndApplyCard(1, forceResult === true, warnings);
+        }
 
         const banner = document.getElementById('pb-warning-banner');
         if (banner) {
@@ -10175,13 +10391,29 @@
         });
     }
 
+    function updateToolbarTitle() {
+        const titleEl = document.getElementById('pb-toolbar-title');
+        if (!titleEl) return;
+        const suffix = (state.sheetMode === 'single')
+            ? '(A4 عمودي: كشف واحد / صفحة)'
+            : '(A4 عمودي: كشفان / صفحة)';
+        titleEl.textContent = 'الكشوف الرسمية الثنائية اللغة — التعليم الابتدائي ' + suffix;
+    }
+
     function renderSheets() {
         const root = document.getElementById('pb-paper-root');
         if (!root) return;
-        root.innerHTML =
-            buildCardHtml(0) +
-            '<div class="pb-cut-line" aria-hidden="true"><span>خط القص</span></div>' +
-            buildCardHtml(1);
+        const isSingle = (state.sheetMode === 'single');
+        root.classList.toggle('is-single-card', isSingle);
+        updateToolbarTitle();
+        if (isSingle) {
+            root.innerHTML = buildCardHtml(0);
+        } else {
+            root.innerHTML =
+                buildCardHtml(0) +
+                '<div class="pb-cut-line" aria-hidden="true"><span>خط القص</span></div>' +
+                buildCardHtml(1);
+        }
         applySealFallbacks();
         bindCardEvents();
         recalcAll(false);
@@ -10194,6 +10426,7 @@
         if (levelSel) levelSel.value = state.level;
         if (termSel) termSel.value = state.term;
         if (modeSel) modeSel.value = state.sheetMode;
+        updateToolbarTitle();
 
         const map = {
             'pb-shared-dren-ar': 'drenAr',
@@ -10347,7 +10580,10 @@
         }
         if (modeSel) {
             modeSel.addEventListener('change', function () {
-                state.sheetMode = (modeSel.value === 'two_students') ? 'two_students' : 'duplicate';
+                const nextMode = modeSel.value;
+                state.sheetMode = (nextMode === 'two_students' || nextMode === 'duplicate' || nextMode === 'single')
+                    ? nextMode
+                    : 'single';
                 renderSheets();
                 scheduleSave();
             });
@@ -10431,8 +10667,13 @@
         const clearBtn = document.getElementById('pb-btn-clear-students');
         if (clearBtn) {
             clearBtn.addEventListener('click', function () {
-                if (!confirm('هل تريد تفريغ بيانات التلميذ(ين) فقط مع الإبقاء على بيانات المدرسة وعتبة النجاح؟')) return;
-                state.cards = [makeEmptyCard(), makeEmptyCard()];
+                if (state.sheetMode === 'single') {
+                    if (!confirm('هل تريد تفريغ بيانات التلميذ الحالي فقط مع الإبقاء على بيانات المدرسة وعتبة النجاح؟')) return;
+                    state.cards[0] = makeEmptyCard();
+                } else {
+                    if (!confirm('هل تريد تفريغ بيانات التلميذ(ين) فقط مع الإبقاء على بيانات المدرسة وعتبة النجاح؟')) return;
+                    state.cards = [makeEmptyCard(), makeEmptyCard()];
+                }
                 renderSheets();
                 saveDraft(true);
             });
@@ -10453,6 +10694,10 @@
     syncToolbarValuesFromState();
     bindToolbarEvents();
     renderSheets();
+    if (shouldPersistMigration) {
+        shouldPersistMigration = false;
+        saveDraft(true);
+    }
 })();
 <\/script>
 </body>
