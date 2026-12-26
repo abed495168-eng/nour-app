@@ -6256,7 +6256,7 @@
             unicode-bidi: isolate;
         }
 
-        /* 2. جدول الدرجات (10 أعمدة - 5 مجموعات لونية) */
+        /* 2. جدول الدرجات (11 عموداً - 5 مجموعات لونية) */
         .sg-table {
             width: 100%;
             border-collapse: collapse;
@@ -6319,7 +6319,8 @@
             color: #92400E;
             font-weight: 800;
         }
-        .sg-col-annual-avg {
+        .sg-col-annual-avg,
+        .sg-col-subject-total {
             background: #FEF4F6 !important;
             color: #881337;
             font-weight: 800;
@@ -6810,7 +6811,7 @@
 
             <div class="sg-toolbar-group">
                 <button type="button" id="sg-btn-toggle-paste" class="sg-btn sg-btn-ghost">لصق قائمة أسماء دفعة واحدة</button>
-                <label for="sg-annual-mode-select" class="sg-ctrl-label">حساب المعدل السنوي:</label>
+                <label for="sg-annual-mode-select" class="sg-ctrl-label">حساب معدل المادة:</label>
                 <select id="sg-annual-mode-select" class="sg-ctrl-select">
                     <option value="simple_avg">متوسط بسيط (معدل الاختبارات + الامتحانات المُدخلة) ÷ عددها</option>
                     <option value="manual">يدوي بالكامل</option>
@@ -6907,17 +6908,18 @@
                     </div>
                 </div>
 
-                <!-- 2. جدول الدرجات (10 أعمدة - 5 مجموعات لونية) -->
+                <!-- 2. جدول الدرجات (11 عموداً - 5 مجموعات لونية) -->
                 <table id="sg-grades-table" class="sg-table">
                     <colgroup>
-                        <col style="width: 5%;">
-                        <col style="width: 23%;">
-                        <col style="width: 9%;">
-                        <col style="width: 9%;">
-                        <col style="width: 9%;">
-                        <col style="width: 9%;">
-                        <col style="width: 9%;">
-                        <col style="width: 9%;">
+                        <col style="width: 4.5%;">
+                        <col style="width: 21.5%;">
+                        <col style="width: 8%;">
+                        <col style="width: 8%;">
+                        <col style="width: 8%;">
+                        <col style="width: 8%;">
+                        <col style="width: 8%;">
+                        <col style="width: 8%;">
+                        <col style="width: 8%;">
                         <col style="width: 9%;">
                         <col style="width: 9%;">
                     </colgroup>
@@ -6927,7 +6929,7 @@
                             <th colspan="3" class="sg-grp-tests">نقاط الاختبارات</th>
                             <th colspan="1" class="sg-grp-tests-avg">المعدل</th>
                             <th colspan="3" class="sg-grp-exams">الامتحانات الفصلية</th>
-                            <th colspan="1" class="sg-grp-result">النتيجة</th>
+                            <th colspan="2" class="sg-grp-result">النتيجة</th>
                         </tr>
                         <tr class="sg-sub-row">
                             <th class="sg-sub-student">الرقم</th>
@@ -6939,7 +6941,8 @@
                             <th class="sg-sub-exams">الامتحان الأول</th>
                             <th class="sg-sub-exams">الامتحان الثاني</th>
                             <th class="sg-sub-exams">الامتحان الثالث</th>
-                            <th class="sg-sub-result">المعدل السنوي</th>
+                            <th class="sg-sub-result">معدل المادة</th>
+                            <th class="sg-sub-result">مجموع المادة</th>
                         </tr>
                     </thead>
                     <tbody id="sg-table-body"></tbody>
@@ -6952,11 +6955,11 @@
                     <div class="sg-stats-box">
                         <div class="sg-stats-title">ملخص إحصائي للقسم (يُملأ من طرف الأستاذ)</div>
                         <div class="sg-stats-line">
-                            <span>أعلى معدل في القسم:</span>
+                            <span>أعلى معدل مادة في القسم:</span>
                             <span id="sg-stat-max" class="sg-editable sg-stat-val" contenteditable="true" data-placeholder="...."></span>
                             <span>/ 20</span>
                             <span class="sg-stats-sep">|</span>
-                            <span>أدنى معدل:</span>
+                            <span>أدنى معدل مادة:</span>
                             <span id="sg-stat-min" class="sg-editable sg-stat-val" contenteditable="true" data-placeholder="...."></span>
                             <span>/ 20</span>
                         </div>
@@ -7060,6 +7063,15 @@
         return { state: 'valid', value: val };
     }
 
+    function parseCoeff(raw) {
+        const norm = normalizeDigits(raw);
+        if (!norm || /^\\.+$/.test(norm)) return null;
+        if (!/^\\d+(?:\\.\\d+)?$/.test(norm)) return null;
+        const val = parseFloat(norm);
+        if (!isFinite(val) || val <= 0) return null;
+        return val;
+    }
+
     function getTextVal(id) {
         const el = document.getElementById(id);
         if (!el) return '';
@@ -7117,13 +7129,14 @@
             '<td class="sg-score-cell"><div class="sg-editable sg-cell-input" contenteditable="true" data-col="e1" inputmode="decimal"></div></td>' +
             '<td class="sg-score-cell"><div class="sg-editable sg-cell-input" contenteditable="true" data-col="e2" inputmode="decimal"></div></td>' +
             '<td class="sg-score-cell"><div class="sg-editable sg-cell-input" contenteditable="true" data-col="e3" inputmode="decimal"></div></td>' +
-            '<td class="sg-col-annual-avg sg-score-cell"><div class="sg-editable sg-cell-input" contenteditable="true" data-col="annual" inputmode="decimal"></div></td>'
+            '<td class="sg-col-annual-avg sg-score-cell"><div class="sg-editable sg-cell-input" contenteditable="true" data-col="annual" inputmode="decimal"></div></td>' +
+            '<td class="sg-col-subject-total sg-score-cell"><div class="sg-editable sg-cell-input" contenteditable="true" data-col="subjectTotal" inputmode="decimal"></div></td>'
         );
     }
 
     function applyRowData(tr, data) {
         if (!tr || !data) return;
-        ['name', 't1', 't2', 't3', 'tavg', 'e1', 'e2', 'e3', 'annual'].forEach(function (col) {
+        ['name', 't1', 't2', 't3', 'tavg', 'e1', 'e2', 'e3', 'annual', 'subjectTotal'].forEach(function (col) {
             const cellEl = tr.querySelector('[data-col="' + col + '"]');
             if (cellEl && typeof data[col] === 'string') {
                 cellEl.innerText = data[col];
@@ -7131,6 +7144,7 @@
         });
         if (data.manualTavg) tr.setAttribute('data-manual-tavg', '1');
         if (data.manualAnnual) tr.setAttribute('data-manual-annual', '1');
+        if (data.manualTotal) tr.setAttribute('data-manual-total', '1');
     }
 
     function bindRowEvents(tr) {
@@ -7143,16 +7157,27 @@
             cellEl.addEventListener('input', function () {
                 if (col === 'tavg') {
                     tr.setAttribute('data-manual-tavg', '1');
+                    tr.removeAttribute('data-manual-total');
                     recalcAll(false);
                 } else if (col === 'annual') {
                     tr.setAttribute('data-manual-annual', '1');
+                    tr.removeAttribute('data-manual-total');
+                    recalcAll(false);
+                } else if (col === 'subjectTotal') {
+                    if ((cellEl.innerText || '').trim() === '') {
+                        tr.removeAttribute('data-manual-total');
+                    } else {
+                        tr.setAttribute('data-manual-total', '1');
+                    }
                     recalcAll(false);
                 } else if (col === 't1' || col === 't2' || col === 't3') {
                     tr.removeAttribute('data-manual-tavg');
                     if (getAnnualMode() === 'simple_avg') tr.removeAttribute('data-manual-annual');
+                    tr.removeAttribute('data-manual-total');
                     recalcAll(false);
                 } else if (col === 'e1' || col === 'e2' || col === 'e3') {
                     if (getAnnualMode() === 'simple_avg') tr.removeAttribute('data-manual-annual');
+                    tr.removeAttribute('data-manual-total');
                     recalcAll(false);
                 } else {
                     updateNamedStudentCount();
@@ -7232,6 +7257,7 @@
     function recalcAll(forceAnnualUpdate) {
         const rows = Array.from(document.querySelectorAll('#sg-table-body tr'));
         const annualMode = getAnnualMode();
+        const coeff = parseCoeff(getTextVal('sg-coef-input'));
         const warningSet = [];
 
         const annualPool = [];
@@ -7291,7 +7317,7 @@
             }
             if (computedTavg !== null) testAvgPool.push(computedTavg);
 
-            // حساب المعدل السنوي حسب الوضع المختار
+            // حساب معدل المادة حسب الوضع المختار (بنفس الصيغة الأصلية)
             const annualEl = tr.querySelector('[data-col="annual"]');
             const annualTd = annualEl ? annualEl.closest('td') : null;
             if (annualTd) annualTd.classList.remove('is-invalid');
@@ -7315,13 +7341,23 @@
                     finalAnnual = parsedA.value;
                 } else if (parsedA.state !== 'empty' && annualTd) {
                     annualTd.classList.add('is-invalid');
-                    warningSet.push(rowLabel + ' (المعدل السنوي): قيمة خارج المجال 0–20.');
+                    warningSet.push(rowLabel + ' (معدل المادة): قيمة خارج المجال 0–20.');
                 }
             }
             if (finalAnnual !== null) annualPool.push(finalAnnual);
+
+            // حساب مجموع المادة تلقائياً = معدل المادة × الضارب (متى توفرا وكان الضارب > 0)
+            const totalEl = tr.querySelector('[data-col="subjectTotal"]');
+            if (totalEl && tr.getAttribute('data-manual-total') !== '1') {
+                if (finalAnnual !== null && coeff !== null) {
+                    totalEl.innerText = formatClean(finalAnnual * coeff);
+                } else {
+                    totalEl.innerText = '';
+                }
+            }
         });
 
-        // تحديث الملخص الإحصائي تلقائياً (من المعدل السنوي إن وُجد، وإلا من معدل الاختبارات)
+        // تحديث الملخص الإحصائي تلقائياً (من معدل المادة إن وُجد، وإلا من معدل الاختبارات)
         const activePool = annualPool.length > 0 ? annualPool : testAvgPool;
         const statMaxEl = document.getElementById('sg-stat-max');
         const statMinEl = document.getElementById('sg-stat-min');
@@ -7369,9 +7405,10 @@
         const rows = Array.from(document.querySelectorAll('#sg-table-body tr')).map(function (tr) {
             const rowObj = {
                 manualTavg: tr.getAttribute('data-manual-tavg') === '1',
-                manualAnnual: tr.getAttribute('data-manual-annual') === '1'
+                manualAnnual: tr.getAttribute('data-manual-annual') === '1',
+                manualTotal: tr.getAttribute('data-manual-total') === '1'
             };
-            ['name', 't1', 't2', 't3', 'tavg', 'e1', 'e2', 'e3', 'annual'].forEach(function (col) {
+            ['name', 't1', 't2', 't3', 'tavg', 'e1', 'e2', 'e3', 'annual', 'subjectTotal'].forEach(function (col) {
                 const el = tr.querySelector('[data-col="' + col + '"]');
                 rowObj[col] = el ? (el.innerText || '') : '';
             });
@@ -7607,7 +7644,12 @@
                             const keepLtr = (
                                 node.id === 'sg-year-input' ||
                                 node.id === 'sg-date-input' ||
-                                (node.classList && node.classList.contains('sg-page-num')) ||
+                                node.id === 'sg-coef-input' ||
+                                (node.classList && (
+                                    node.classList.contains('sg-page-num') ||
+                                    node.classList.contains('sg-col-annual-avg') ||
+                                    node.classList.contains('sg-col-subject-total')
+                                )) ||
                                 (node.tagName === 'SPAN' && node.getAttribute('dir') === 'ltr' && node.closest && node.closest('#sg-footer-dynamic-text'))
                             );
                             if (keepLtr) {
@@ -7660,6 +7702,11 @@
             el.addEventListener('input', function () {
                 if (id === 'sg-student-count-input') {
                     studentCountManuallyEdited = (el.innerText || '').trim() !== '';
+                } else if (id === 'sg-coef-input') {
+                    document.querySelectorAll('#sg-table-body tr').forEach(function (tr) {
+                        tr.removeAttribute('data-manual-total');
+                    });
+                    recalcAll(false);
                 }
                 updateDynamicFooter();
                 scheduleAutoSave();
@@ -7745,6 +7792,7 @@
                 if (isSimple) {
                     document.querySelectorAll('#sg-table-body tr').forEach(function (tr) {
                         tr.removeAttribute('data-manual-annual');
+                        tr.removeAttribute('data-manual-total');
                     });
                     statsManuallyEdited = { max: false, min: false, passCount: false, passRate: false };
                 }
