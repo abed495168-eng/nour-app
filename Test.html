@@ -6564,12 +6564,194 @@
             page-break-inside: avoid !important;
             break-inside: avoid !important;
         }
+        /* شارة عدد الصفوف وأشرطة التحكم السريعة لمبتدئي الهاتف (مخفية تماماً في الطباعة وPDF) */
+        .sg-row-count-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            font-size: 11.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .sg-btn-quick {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            min-width: 36px;
+            padding: 4px 8px;
+        }
+        .sg-btn-quick.is-active {
+            background: #F59E0B;
+            color: #0f172a;
+            border-color: #D97706;
+            font-weight: 800;
+        }
+        .sg-quick-row-bar {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            direction: rtl;
+            max-width: 100%;
+        }
+        .sg-stepper-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: nowrap;
+        }
+        .sg-stepper-label {
+            font-size: 13px;
+            font-weight: 800;
+            color: #0f172a;
+            white-space: nowrap;
+        }
+        .sg-stepper-btn {
+            min-width: 44px;
+            min-height: 44px;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1;
+            border-radius: 8px;
+            border: 1.5px solid #94a3b8;
+            background: #ffffff;
+            color: #0f172a;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: inherit;
+        }
+        .sg-stepper-btn.is-plus {
+            border-color: #166534;
+            background: #f0fdf4;
+            color: #166534;
+        }
+        .sg-stepper-btn.is-minus {
+            border-color: #b91c1c;
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+        .sg-stepper-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        .sg-stepper-input {
+            width: 68px;
+            min-height: 44px;
+            height: 44px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 800;
+            border: 1.5px solid #94a3b8;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #0f172a;
+            font-family: inherit;
+            direction: ltr;
+        }
+        .sg-touch-btn {
+            min-height: 44px;
+            padding: 0 12px;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #0f172a;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+        .sg-touch-btn.is-add {
+            border-color: #166534;
+            background: #f0fdf4;
+            color: #166534;
+        }
+        .sg-touch-btn.is-del {
+            border-color: #b91c1c;
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+        .sg-touch-btn.is-trim {
+            border-color: #1e40af;
+            background: #eff6ff;
+            color: #1e3a8a;
+        }
+        .sg-touch-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        .sg-quick-hint {
+            width: 100%;
+            font-size: 11.5px;
+            color: #475569;
+            line-height: 1.5;
+        }
+        .sg-bottom-row-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            max-width: 100%;
+            margin: 10px 0 8px;
+            padding: 8px;
+            background: #f8fafc;
+            border: 1px dashed #94a3b8;
+            border-radius: 10px;
+            direction: rtl;
+        }
+        .sg-toast {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0f172a;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+            max-width: 92vw;
+            text-align: center;
+        }
+        .sg-toast.is-show {
+            opacity: 1;
+        }
+
         body.is-exporting-pdf .sg-paper-scroll {
             overflow: visible !important;
             padding: 0 !important;
         }
-        body.is-exporting-pdf .sg-scroll-hint {
+        body.is-exporting-pdf .sg-scroll-hint,
+        body.is-exporting-pdf .sg-quick-row-bar,
+        body.is-exporting-pdf .sg-bottom-row-bar,
+        body.is-exporting-pdf .sg-toast {
             display: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            height: 0 !important;
         }
         body.is-exporting-pdf .sg-editable:empty::before,
         .sg-paper.is-exporting-pdf .sg-editable:empty::before {
@@ -6654,8 +6836,14 @@
             .sg-toolbar,
             .sg-scroll-hint,
             .sg-warning-banner,
+            .sg-quick-row-bar,
+            .sg-bottom-row-bar,
+            .sg-toast,
             .no-print {
                 display: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                height: 0 !important;
             }
             .sg-paper-scroll {
                 overflow: visible !important;
@@ -6787,6 +6975,7 @@
         <div class="sg-toolbar-row">
             <div class="sg-toolbar-group">
                 <span class="sg-toolbar-title">كشف درجات الاختبارات والامتحانات (A4 بالعرض)</span>
+                <span id="sg-row-count-pill" class="sg-row-count-pill">(80 صفاً)</span>
                 <span id="sg-save-status" class="sg-save-badge">الحفظ التلقائي مفعل</span>
             </div>
             <div class="sg-toolbar-group">
@@ -6804,9 +6993,14 @@
                 <button type="button" id="sg-btn-del-row" class="sg-btn sg-btn-teal">- حذف آخر صف</button>
                 <div class="sg-row-count-combo">
                     <label for="sg-row-count-input" class="sg-ctrl-label">عدد الصفوف:</label>
-                    <input id="sg-row-count-input" type="number" min="1" max="100" value="20" class="sg-ctrl-input">
+                    <input id="sg-row-count-input" type="number" min="1" max="150" value="80" class="sg-ctrl-input">
                     <button type="button" id="sg-btn-apply-count" class="sg-btn sg-btn-amber">تطبيق</button>
                 </div>
+                <button type="button" class="sg-btn sg-btn-quick" data-sg-quick-rows="40">40</button>
+                <button type="button" class="sg-btn sg-btn-quick" data-sg-quick-rows="60">60</button>
+                <button type="button" class="sg-btn sg-btn-quick is-active" data-sg-quick-rows="80">80</button>
+                <button type="button" class="sg-btn sg-btn-quick" data-sg-quick-rows="100">100</button>
+                <button type="button" class="sg-btn sg-btn-quick" data-sg-quick-rows="120">120</button>
             </div>
 
             <div class="sg-toolbar-group">
@@ -6830,6 +7024,19 @@
     </div>
 
     <div id="sg-warning-banner" class="sg-warning-banner no-print" data-html2pdf-ignore="true" role="alert" aria-live="polite"></div>
+
+    <!-- شريط التحكم اللمسي الدائم أعلى الجدول (خارج حاوية التمرير الأفقي ومخفي في الطباعة وPDF) -->
+    <div id="sg-quick-row-bar" class="sg-quick-row-bar no-print" data-html2pdf-ignore="true" role="region" aria-label="التحكم السريع بعدد صفوف التلاميذ">
+        <div class="sg-stepper-group">
+            <label for="sg-top-count-input" class="sg-stepper-label">عدد التلاميذ:</label>
+            <button type="button" id="sg-top-btn-dec" class="sg-stepper-btn is-minus" aria-label="حذف آخر صف">−</button>
+            <input id="sg-top-count-input" type="number" inputmode="numeric" min="1" max="150" value="80" class="sg-stepper-input" aria-label="عدد صفوف التلاميذ">
+            <button type="button" id="sg-top-btn-inc" class="sg-stepper-btn is-plus" aria-label="إضافة صف جديد">+</button>
+        </div>
+        <button type="button" id="sg-top-btn-add5" class="sg-touch-btn is-add">+ إضافة 5</button>
+        <button type="button" id="sg-top-btn-trim" class="sg-touch-btn is-trim">حذف الصفوف الفارغة الزائدة</button>
+        <div class="sg-quick-hint">لمبتدئي الهاتف: اضغط (+) لإضافة صف، أو (−) لحذف آخر صف، أو «حذف الصفوف الفارغة الزائدة» لتقليص الجدول حسب عدد تلاميذك.</div>
+    </div>
 
     <div class="sg-scroll-hint no-print" data-html2pdf-ignore="true">اسحب أفقياً لعرض كامل الكشف (A4 بالعرض) ←→</div>
 
@@ -6947,6 +7154,13 @@
                     </thead>
                     <tbody id="sg-table-body"></tbody>
                 </table>
+
+                <!-- شريط سريع إضافي أسفل آخر صف في الجدول مباشرةً (قبل الملخص الإحصائي ومخفي في الطباعة وPDF) -->
+                <div id="sg-bottom-row-bar" class="sg-bottom-row-bar no-print" data-html2pdf-ignore="true" role="region" aria-label="أزرار سريعة أسفل الجدول">
+                    <button type="button" id="sg-bot-btn-add1" class="sg-touch-btn is-add">+ إضافة صف (81)</button>
+                    <button type="button" id="sg-bot-btn-del1" class="sg-touch-btn is-del">− حذف آخر صف</button>
+                    <button type="button" id="sg-bot-btn-trim" class="sg-touch-btn is-trim">حذف الصفوف الفارغة الزائدة</button>
+                </div>
             </div>
 
             <div>
@@ -6995,14 +7209,18 @@
     </div>
 </div>
 
+<div id="sg-toast" class="sg-toast no-print" data-html2pdf-ignore="true" role="status" aria-live="polite"></div>
+
 <script>
 (function () {
     const STORAGE_KEY = 'nour_sec_grades_draft';
-    const DEFAULT_ROW_COUNT = 20;
+    const DEFAULT_ROW_COUNT = 80;
     const MIN_ROWS = 1;
-    const MAX_ROWS = 100;
+    const MAX_ROWS = 150;
 
     let autoSaveTimer = null;
+    let toastTimer = null;
+    let shouldPersistMigration = false;
     let studentCountManuallyEdited = false;
     let statsManuallyEdited = { max: false, min: false, passCount: false, passRate: false };
 
@@ -7212,20 +7430,116 @@
         return tr;
     }
 
+    function showToast(msg) {
+        const el = document.getElementById('sg-toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+            el.classList.remove('is-show');
+        }, 2500);
+    }
+
+    function rowHasData(tr) {
+        if (!tr) return false;
+        const cells = tr.querySelectorAll('[data-col]');
+        for (let i = 0; i < cells.length; i++) {
+            if ((cells[i].innerText || '').trim() !== '') return true;
+        }
+        return false;
+    }
+
+    function savedRowHasData(r) {
+        if (!r || typeof r !== 'object') return false;
+        const cols = ['name', 't1', 't2', 't3', 'tavg', 'e1', 'e2', 'e3', 'annual', 'subjectTotal', 'notes'];
+        return cols.some(function (k) {
+            return r[k] !== undefined && r[k] !== null && String(r[k]).trim() !== '';
+        });
+    }
+
+    function updateRowControlsUI() {
+        const tbody = document.getElementById('sg-table-body');
+        const count = tbody ? tbody.children.length : DEFAULT_ROW_COUNT;
+
+        const pill = document.getElementById('sg-row-count-pill');
+        if (pill) pill.textContent = '(' + count + ' صفاً)';
+
+        const countInput = document.getElementById('sg-row-count-input');
+        if (countInput) {
+            countInput.max = String(MAX_ROWS);
+            countInput.value = String(count);
+        }
+
+        const topCountInput = document.getElementById('sg-top-count-input');
+        if (topCountInput) {
+            topCountInput.max = String(MAX_ROWS);
+            topCountInput.value = String(count);
+        }
+
+        const decBtns = [
+            document.getElementById('sg-top-btn-dec'),
+            document.getElementById('sg-bot-btn-del1'),
+            document.getElementById('sg-btn-del-row')
+        ];
+        decBtns.forEach(function (b) { if (b) b.disabled = (count <= MIN_ROWS); });
+
+        const incBtns = [
+            document.getElementById('sg-top-btn-inc'),
+            document.getElementById('sg-top-btn-add5'),
+            document.getElementById('sg-btn-add-row')
+        ];
+        incBtns.forEach(function (b) { if (b) b.disabled = (count >= MAX_ROWS); });
+
+        const botAdd1 = document.getElementById('sg-bot-btn-add1');
+        if (botAdd1) {
+            botAdd1.disabled = (count >= MAX_ROWS);
+            botAdd1.textContent = count < MAX_ROWS
+                ? ('+ إضافة صف (' + (count + 1) + ')')
+                : ('الحد الأقصى (' + MAX_ROWS + ')');
+        }
+
+        document.querySelectorAll('[data-sg-quick-rows]').forEach(function (btn) {
+            const qv = parseInt(btn.getAttribute('data-sg-quick-rows'), 10);
+            btn.classList.toggle('is-active', qv === count);
+        });
+    }
+
     function renumberRows() {
         const rows = document.querySelectorAll('#sg-table-body tr');
         rows.forEach(function (tr, idx) {
             const numTd = tr.querySelector('.sg-col-num');
             if (numTd) numTd.textContent = String(idx + 1);
         });
-        const countInput = document.getElementById('sg-row-count-input');
-        if (countInput) countInput.value = String(rows.length);
+        updateRowControlsUI();
     }
 
-    function setRowCount(targetCount) {
+    function setRowCount(targetCount, skipConfirm, options) {
         const tbody = document.getElementById('sg-table-body');
         if (!tbody) return;
-        const count = Math.max(MIN_ROWS, Math.min(MAX_ROWS, parseInt(targetCount, 10) || DEFAULT_ROW_COUNT));
+        const parsed = parseInt(normalizeDigits(targetCount), 10);
+        if (!isFinite(parsed) || parsed < MIN_ROWS) {
+            updateRowControlsUI();
+            return;
+        }
+        const prevCount = tbody.children.length;
+        const count = Math.max(MIN_ROWS, Math.min(MAX_ROWS, parsed));
+        if (count === prevCount) {
+            updateRowControlsUI();
+            return;
+        }
+
+        if (!skipConfirm && count < prevCount) {
+            let filledCount = 0;
+            for (let i = count; i < prevCount; i++) {
+                if (rowHasData(tbody.children[i])) filledCount++;
+            }
+            if (filledCount > 0 && !confirm('سيؤدي تقليص الجدول إلى ' + count + ' صفاً إلى حذف بيانات ' + filledCount + ' صفوف معبأة. هل تريد المتابعة؟')) {
+                updateRowControlsUI();
+                return;
+            }
+        }
+
         while (tbody.children.length < count) {
             addRow(null);
         }
@@ -7235,6 +7549,60 @@
         renumberRows();
         recalcAll(false);
         scheduleAutoSave();
+
+        if (!options || !options.silent) {
+            const delta = count - prevCount;
+            if (delta === 1) showToast('تمت إضافة صف — العدد الآن ' + count);
+            else if (delta > 1) showToast('تمت إضافة ' + delta + ' صفوف — العدد الآن ' + count);
+            else if (delta === -1) showToast('تم حذف آخر صف — العدد الآن ' + count);
+            else if (delta < -1) showToast('تم تقليص الجدول — العدد الآن ' + count);
+        }
+    }
+
+    function removeLastRowSafe() {
+        const tbody = document.getElementById('sg-table-body');
+        if (!tbody) return;
+        const count = tbody.children.length;
+        if (count <= MIN_ROWS) {
+            showToast('لا يمكن تقليص الجدول لأقل من صف واحد');
+            return;
+        }
+        const lastRow = tbody.lastElementChild;
+        if (rowHasData(lastRow)) {
+            if (!confirm('الصف رقم ' + count + ' يحتوي على بيانات. هل تريد حذفه؟')) {
+                return;
+            }
+        }
+        setRowCount(count - 1, true, { silent: true });
+        showToast('تم حذف آخر صف (رقم ' + count + ') — العدد الآن ' + (count - 1));
+    }
+
+    function trimTrailingEmptyRows() {
+        const tbody = document.getElementById('sg-table-body');
+        if (!tbody) return;
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+        let lastFilledIdx = -1;
+        for (let i = rows.length - 1; i >= 0; i--) {
+            if (rowHasData(rows[i])) {
+                lastFilledIdx = i;
+                break;
+            }
+        }
+        if (lastFilledIdx === -1) {
+            showToast('جميع الصفوف فارغة — استخدم زر (−) أو اكتب العدد المطلوب مباشرةً لتفادي تفريغ الجدول');
+            return;
+        }
+        const keepCount = lastFilledIdx + 1;
+        const emptyTail = rows.length - keepCount;
+        if (emptyTail <= 0) {
+            showToast('لا توجد صفوف فارغة زائدة في أسفل الجدول');
+            return;
+        }
+        if (!confirm('سيتم حذف ' + emptyTail + ' صفاً فارغاً في أسفل الجدول والإبقاء على ' + keepCount + ' صفاً. هل تريد المتابعة؟')) {
+            return;
+        }
+        setRowCount(keepCount, true, { silent: true });
+        showToast('تم حذف ' + emptyTail + ' صفاً فارغاً — العدد الآن ' + keepCount);
     }
 
     function getAnnualMode() {
@@ -7419,6 +7787,7 @@
             header: header,
             term: termEl ? (termEl.value || '') : '',
             annualMode: getAnnualMode(),
+            secRowCountDefaultV1: true,
             studentCountManuallyEdited: studentCountManuallyEdited,
             stats: {
                 max: getTextVal('sg-stat-max'),
@@ -7436,7 +7805,9 @@
             localStorage.setItem(STORAGE_KEY, JSON.stringify(collectState()));
             setSaveStatus(silent ? 'تم الحفظ تلقائياً' : 'تم حفظ المسودة مؤقتاً');
         } catch (e) {
-            setSaveStatus('تعذر الحفظ المحلي');
+            setSaveStatus((e && e.name === 'QuotaExceededError')
+                ? 'الذاكرة ممتلئة — استمر دون حفظ'
+                : 'تعذر الحفظ المحلي');
         }
     }
 
@@ -7501,15 +7872,29 @@
 
             const savedRows = Array.isArray(parsed.rows) && parsed.rows.length > 0 ? parsed.rows : null;
             if (savedRows) {
-                savedRows.forEach(function (r) { addRow(r); });
+                // ترقية آمنة للمسودات الفارغة السابقة إلى 80 صفاً لمرة واحدة فقط
+                if (!parsed.secRowCountDefaultV1) {
+                    const hasAnyData = savedRows.some(savedRowHasData);
+                    if (!hasAnyData && savedRows.length < DEFAULT_ROW_COUNT) {
+                        for (let i = 0; i < DEFAULT_ROW_COUNT; i++) addRow(null);
+                    } else {
+                        savedRows.forEach(function (r) { addRow(r); });
+                    }
+                    shouldPersistMigration = true;
+                } else {
+                    savedRows.forEach(function (r) { addRow(r); });
+                }
             } else {
                 for (let i = 0; i < DEFAULT_ROW_COUNT; i++) addRow(null);
+                if (!parsed.secRowCountDefaultV1) shouldPersistMigration = true;
             }
         } else {
             for (let i = 0; i < DEFAULT_ROW_COUNT; i++) addRow(null);
         }
 
         recalcAll(false);
+        updateRowControlsUI();
+        if (shouldPersistMigration) saveDraft(true);
     }
 
     function clearAllFields() {
@@ -7607,12 +7992,14 @@
         const cls = getTextVal('sg-class-input');
         const fileName = ('كشف_درجات_' + (cls ? cls.replace(/\\s+/g, '_') : 'الإعدادي_والثانوي') + '.pdf');
 
+        const tbodyCount = (document.getElementById('sg-table-body') || { children: [] }).children.length;
+        const dynamicScale = tbodyCount > 50 ? 1.5 : 2;
         const opt = {
             margin: [4, 4, 4, 4],
             filename: fileName,
             image: { type: 'jpeg', quality: 0.98 },
             html2canvas: {
-                scale: 2,
+                scale: dynamicScale,
                 useCORS: true,
                 letterRendering: false,
                 scrollX: 0,
@@ -7626,6 +8013,9 @@
                     if (clonedDoc.body) {
                         clonedDoc.body.style.direction = 'rtl';
                     }
+                    clonedDoc.querySelectorAll('.sg-quick-row-bar, .sg-bottom-row-bar, .sg-toast').forEach(function (el) {
+                        if (el && el.parentNode) el.parentNode.removeChild(el);
+                    });
                     const clonedPaper = clonedDoc.getElementById('sg-paper-root');
                     if (clonedPaper) {
                         clonedPaper.setAttribute('dir', 'rtl');
@@ -7736,27 +8126,69 @@
 
         const btnAdd = document.getElementById('sg-btn-add-row');
         if (btnAdd) btnAdd.addEventListener('click', function () {
-            addRow(null);
-            recalcAll(false);
-            scheduleAutoSave();
+            const tbody = document.getElementById('sg-table-body');
+            if (!tbody || tbody.children.length >= MAX_ROWS) return;
+            setRowCount(tbody.children.length + 1, true);
         });
 
         const btnDel = document.getElementById('sg-btn-del-row');
-        if (btnDel) btnDel.addEventListener('click', function () {
-            const tbody = document.getElementById('sg-table-body');
-            if (tbody && tbody.children.length > MIN_ROWS) {
-                tbody.removeChild(tbody.lastElementChild);
-                renumberRows();
-                recalcAll(false);
-                scheduleAutoSave();
-            }
-        });
+        if (btnDel) btnDel.addEventListener('click', removeLastRowSafe);
 
         const btnApplyCount = document.getElementById('sg-btn-apply-count');
-        if (btnApplyCount) btnApplyCount.addEventListener('click', function () {
-            const countInput = document.getElementById('sg-row-count-input');
-            if (countInput) setRowCount(countInput.value);
+        const countInputPanel = document.getElementById('sg-row-count-input');
+        if (btnApplyCount && countInputPanel) {
+            btnApplyCount.addEventListener('click', function () {
+                setRowCount(countInputPanel.value, false);
+            });
+            countInputPanel.addEventListener('keydown', function (ev) {
+                if (ev.key === 'Enter') {
+                    ev.preventDefault();
+                    setRowCount(countInputPanel.value, false);
+                }
+            });
+        }
+
+        document.querySelectorAll('[data-sg-quick-rows]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                setRowCount(btn.getAttribute('data-sg-quick-rows'), false);
+            });
         });
+
+        // أزرار الشريط اللمسي الدائم أعلى الجدول والشريط السريع أسفله
+        const topDecBtn = document.getElementById('sg-top-btn-dec');
+        const topIncBtn = document.getElementById('sg-top-btn-inc');
+        const topCountInput = document.getElementById('sg-top-count-input');
+        const topAdd5Btn = document.getElementById('sg-top-btn-add5');
+        const topTrimBtn = document.getElementById('sg-top-btn-trim');
+        const botAdd1Btn = document.getElementById('sg-bot-btn-add1');
+        const botDel1Btn = document.getElementById('sg-bot-btn-del1');
+        const botTrimBtn = document.getElementById('sg-bot-btn-trim');
+
+        if (topDecBtn) topDecBtn.addEventListener('click', removeLastRowSafe);
+        if (topIncBtn) topIncBtn.addEventListener('click', function () {
+            const tbody = document.getElementById('sg-table-body');
+            if (tbody) setRowCount(tbody.children.length + 1, false);
+        });
+        if (topAdd5Btn) topAdd5Btn.addEventListener('click', function () {
+            const tbody = document.getElementById('sg-table-body');
+            if (tbody) setRowCount(tbody.children.length + 5, false);
+        });
+        if (topTrimBtn) topTrimBtn.addEventListener('click', trimTrailingEmptyRows);
+        if (topCountInput) {
+            topCountInput.addEventListener('change', function () { setRowCount(topCountInput.value, false); });
+            topCountInput.addEventListener('keydown', function (ev) {
+                if (ev.key === 'Enter') {
+                    ev.preventDefault();
+                    setRowCount(topCountInput.value, false);
+                }
+            });
+        }
+        if (botAdd1Btn) botAdd1Btn.addEventListener('click', function () {
+            const tbody = document.getElementById('sg-table-body');
+            if (tbody) setRowCount(tbody.children.length + 1, false);
+        });
+        if (botDel1Btn) botDel1Btn.addEventListener('click', removeLastRowSafe);
+        if (botTrimBtn) botTrimBtn.addEventListener('click', trimTrailingEmptyRows);
 
         const btnToggleTools = document.getElementById('sg-btn-toggle-tools');
         const toolsPanel = document.getElementById('sg-toolbar-controls-panel');
