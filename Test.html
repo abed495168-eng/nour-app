@@ -4776,6 +4776,7 @@
             primary: [
                 { id: 'p_cover', title: 'غلاف سجل النداء ووثائق القسم (ملون)', desc: 'الغلاف الرسمي لسجل النداء مع بيانات المعلم والدليل المالي والهاتف والقسم', icon: 'fas fa-book-open' },
                 { id: 'p_bulletin', title: 'كشف الامتحان الفصلي (كشف فردي معتمد)', desc: 'نموذج كشف النقاط الرسمي للتلميذ للمراحل الابتدائية (1AP - 6AP)', icon: 'fas fa-file-invoice' },
+                { id: 'p_grades_memo', title: 'مذكرة رفع درجات امتحان الفصل', desc: 'لائحة نتائج القسم والإحصائيات — A4 عمودي، 60–100+ تلميذ', icon: 'fas fa-list-alt' },
                 { id: 'p1', title: 'لائحة تلاميذ القسم التفصيلية (124 تلميذ)', desc: 'استمارة شاملة مع الرقم المدرسي وتاريخ الميلاد والرقم الوطني والوكيل (124 تلميذ)', icon: 'fas fa-user-friends' },
                 { id: 'p_nominative', title: 'لائحة بأسماء التلاميذ (124 تلميذ - عمودان متقابلان)', desc: 'اللائحة الرسمية على صفحتين (1-60 ثم 61-124) مع خانة التوقيع', icon: 'fas fa-list-ol' },
                 { id: 'p2', title: 'سجل النداء والغياب الشهري (124 تلميذ)', desc: 'شبكة أيام الشهر (1-31) بالنقر السريع (| أو /) وحساب تلقائي للغياب والحضور والنسبة', icon: 'fas fa-calendar-check' },
@@ -9963,6 +9964,2149 @@
             editWindow.document.close();
         }
 
+        // مذكرة رفع درجات امتحان الفصل — التعليم الابتدائي (الجزء 1 + 2: الهيكل، الحسابات التلقائية، الرتب، الحفظ المحلي، وتصدير PDF)
+        function openPrimaryGradesMemoSheet(docTitle) {
+            const editWindow = window.open('', '_blank');
+            if (!editWindow) {
+                alert('يرجى السماح بفتح النوافذ المنبثقة لفتح مذكرة رفع درجات امتحان الفصل.');
+                return;
+            }
+
+            const baseHref = (typeof getPrintBaseHref === 'function') ? getPrintBaseHref() : '';
+            const sealUrl = (typeof getMauritaniaSealUrl === 'function') ? getMauritaniaSealUrl() : 'mauritania-seal.png.jpg';
+            const safeTitle = String(docTitle || 'مذكرة رفع درجات امتحان الفصل')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+            const safeSealUrl = String(sealUrl).replace(/"/g, '&quot;');
+            const safeBaseHref = String(baseHref).replace(/"/g, '&quot;');
+
+            editWindow.document.open();
+            editWindow.document.write(`<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    ${safeBaseHref ? `<base href="${safeBaseHref}">` : ''}
+    <title>${safeTitle}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"><\/script>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: #e5e7eb;
+            color: #000000;
+            font-family: 'Tajawal', Arial, sans-serif;
+            direction: rtl;
+            overflow-x: clip;
+        }
+        .gm-page-shell {
+            padding: 12px;
+        }
+
+        /* شريط التحكم العلوي (خارج الورقة ومخفي عند الطباعة وPDF) */
+        .gm-toolbar {
+            max-width: 210mm;
+            margin: 0 auto 10px;
+            background: #0f172a;
+            color: #ffffff;
+            border-radius: 10px;
+            padding: 10px 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .gm-toolbar-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 7px;
+        }
+        .gm-toolbar-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+        .gm-toolbar-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+        .gm-mode-pill {
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #f1f5f9;
+        }
+        .gm-save-pill {
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.22);
+            color: #d1fae5;
+        }
+        .gm-save-pill.is-warn {
+            background: rgba(245, 158, 11, 0.25);
+            color: #fef3c7;
+        }
+        .gm-pdf-note {
+            font-size: 10.5px;
+            color: #cbd5e1;
+            line-height: 1.35;
+            text-align: right;
+        }
+        .gm-ctrl-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #f1f5f9;
+            white-space: nowrap;
+        }
+        .gm-ctrl-select,
+        .gm-ctrl-input {
+            font-family: 'Tajawal', Arial, sans-serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #000000;
+            background: #ffffff;
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+            padding: 4px 7px;
+            outline: none;
+        }
+        .gm-ctrl-input:focus,
+        .gm-ctrl-select:focus {
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.28);
+        }
+        .gm-title-input {
+            min-width: 220px;
+            flex: 1;
+        }
+        .gm-row-combo {
+            display: inline-flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+        .gm-row-combo input {
+            width: 58px;
+            text-align: center;
+            direction: ltr;
+        }
+        .gm-threshold-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .gm-threshold-input {
+            width: 56px;
+            text-align: center;
+            direction: ltr;
+            font-weight: 800;
+        }
+        .gm-threshold-input.is-invalid {
+            border-color: #ef4444;
+            background: #fef2f2;
+            color: #991b1b;
+        }
+        .gm-btn {
+            border: none;
+            border-radius: 6px;
+            padding: 5px 9px;
+            font-family: 'Tajawal', Arial, sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: opacity 0.15s ease, transform 0.1s ease;
+        }
+        .gm-btn:hover { opacity: 0.92; }
+        .gm-btn:active { transform: scale(0.98); }
+        .gm-btn:disabled { opacity: 0.65; cursor: wait; }
+        .gm-btn-print { background: #f8fafc; color: #000000; }
+        .gm-btn-pdf { background: #f59e0b; color: #111827; }
+        .gm-btn-clear { background: #dc2626; color: #ffffff; }
+        .gm-btn-apply { background: #f59e0b; color: #111827; }
+        .gm-btn-quick { background: rgba(255, 255, 255, 0.16); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.3); padding: 4px 7px; }
+        .gm-btn-quick.is-active { background: #f59e0b; color: #111827; border-color: #fbbf24; }
+        .gm-btn-add { background: #e2e8f0; color: #0f172a; }
+        .gm-btn-del { background: #334155; color: #f8fafc; border: 1px solid #64748b; }
+        .gm-btn-cont { background: #0f766e; color: #ffffff; }
+        .gm-btn-cont.is-on { background: #f59e0b; color: #111827; }
+        .gm-btn-helper { background: #1e293b; color: #f8fafc; border: 1px solid #475569; }
+        .gm-btn-helper:hover { background: #334155; }
+        .gm-mobile-toggle {
+            display: none;
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+        .gm-controls-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding-top: 6px;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+        }
+        .gm-rule-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            padding-top: 6px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .gm-rule-label {
+            font-size: 11px;
+            font-weight: 800;
+            color: #fde68a;
+            white-space: nowrap;
+        }
+        .gm-paste-drawer {
+            display: none;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 7px;
+            padding: 8px;
+        }
+        .gm-paste-drawer.is-open {
+            display: block;
+        }
+        .gm-paste-textarea {
+            width: 100%;
+            min-height: 92px;
+            border-radius: 6px;
+            border: 1px solid #94a3b8;
+            padding: 6px 8px;
+            font-family: 'Tajawal', Arial, sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            color: #000000;
+            background: #ffffff;
+            resize: vertical;
+        }
+
+        .gm-warning-banner {
+            display: none;
+            max-width: 210mm;
+            margin: 0 auto 8px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            border-radius: 7px;
+            padding: 6px 10px;
+            font-size: 11.5px;
+            font-weight: 700;
+            line-height: 1.45;
+        }
+        .gm-scroll-hint {
+            display: none;
+            max-width: 210mm;
+            margin: 0 auto 6px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: #1e293b;
+            background: #f1f5f9;
+            border: 1px dashed #64748b;
+            border-radius: 6px;
+            padding: 4px 8px;
+        }
+
+        /* حاوية التمرير الأفقي للهاتف */
+        .gm-paper-scroll {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 14px;
+        }
+
+        /* الورقة الاقتصادية A4 عمودي بالأبيض والأسود */
+        .gm-paper {
+            width: 210mm;
+            min-height: 287mm;
+            margin: 0 auto;
+            background: #ffffff;
+            color: #000000;
+            padding: 5mm;
+            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.16);
+            direction: rtl;
+        }
+
+        /* تثبيت اتصال الحروف العربية ومنع التباعد */
+        #gm-paper-root,
+        #gm-paper-root * {
+            letter-spacing: 0 !important;
+            word-spacing: normal !important;
+            font-variant-ligatures: normal !important;
+            font-feature-settings: "liga" 1, "kern" 1 !important;
+        }
+        .gm-lbl {
+            display: inline-flex;
+            direction: rtl;
+            align-items: baseline;
+            gap: 2px;
+            white-space: nowrap;
+        }
+
+        /* الترويسة الثلاثية الفارغة */
+        .gm-header {
+            display: grid;
+            grid-template-columns: 1.2fr 1.1fr 0.9fr;
+            align-items: center;
+            gap: 8px;
+            border: 1.2px solid #000000;
+            border-bottom: 2px solid #000000;
+            background: #f1f5f9;
+            padding: 6px 8px;
+            margin-bottom: 5px;
+        }
+        .gm-paper.is-continuation .gm-header {
+            display: none !important;
+        }
+        .gm-header-right {
+            font-size: 9.5px;
+            font-weight: 700;
+            line-height: 1.5;
+            color: #000000;
+            text-align: right;
+        }
+        .gm-header-right .gm-ministry {
+            font-weight: 800;
+        }
+        .gm-header-line {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+            white-space: nowrap;
+        }
+        .gm-inline-field {
+            flex: 1;
+            min-width: 55px;
+            display: inline-block;
+            border-bottom: 1px dotted #475569;
+            padding: 0 3px;
+            min-height: 13px;
+            font-weight: 800;
+            line-height: 1.25;
+            outline: none;
+            color: #000000;
+        }
+        .gm-header-center {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .gm-seal-wrap {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid #000000;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 1px;
+        }
+        .gm-seal-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 50%;
+        }
+        .gm-seal-fallback {
+            display: none;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+        }
+        .gm-dynamic-title {
+            font-size: 12px;
+            font-weight: 800;
+            color: #000000;
+            line-height: 1.3;
+            margin: 0;
+        }
+        .gm-header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            font-size: 9.5px;
+            font-weight: 800;
+            color: #000000;
+            text-align: right;
+        }
+        .gm-year-field {
+            direction: ltr;
+            unicode-bidi: isolate;
+            text-align: center;
+            min-width: 72px;
+        }
+
+        /* حقول التحرير */
+        .gm-edit {
+            outline: none;
+            cursor: text;
+            color: #000000;
+        }
+        .gm-edit:hover {
+            background-color: #f1f5f9;
+        }
+        .gm-edit:focus {
+            background-color: #e2e8f0;
+            box-shadow: inset 0 0 0 1px #0f172a;
+        }
+        .gm-edit:empty::before {
+            content: attr(data-placeholder);
+            color: #94a3b8;
+            font-weight: 500;
+            pointer-events: none;
+        }
+
+        /* جدول رفع الدرجات مع الرؤوس العمودية المحمية من القصّ (128px / 32mm) */
+        .gm-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            font-size: 9pt;
+            color: #000000;
+        }
+        .gm-table thead {
+            display: table-header-group;
+        }
+        .gm-table tr {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        .gm-table th,
+        .gm-table td {
+            border: 1px solid #000000;
+            padding: 0;
+            vertical-align: middle;
+            text-align: center;
+            color: #000000;
+        }
+        .gm-table thead th {
+            background: #f1f5f9;
+            font-weight: 800;
+            height: 128px;
+            position: relative;
+            overflow: visible;
+        }
+        .gm-th-horizontal {
+            font-size: 8.5pt;
+            padding: 3px;
+            line-height: 1.25;
+        }
+        .gm-th-vertical {
+            padding: 0;
+        }
+        .gm-th-rot {
+            position: relative;
+            width: 100%;
+            height: 128px;
+            overflow: visible;
+        }
+        .gm-th-rot span {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-90deg);
+            transform-origin: center center;
+            width: 118px;
+            max-width: 122px;
+            white-space: normal;
+            overflow-wrap: break-word;
+            font-size: 10.5px;
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: 0 !important;
+            color: #000000;
+            text-align: center;
+            padding: 0 2px;
+        }
+        .gm-th-rot span.is-fr {
+            direction: ltr;
+            unicode-bidi: isolate;
+            font-family: Arial, 'Tajawal', sans-serif;
+            font-size: 10px;
+        }
+        .gm-table tbody tr {
+            height: 5.9mm;
+            background: #ffffff;
+        }
+        .gm-col-idx {
+            font-size: 8pt;
+            font-weight: 700;
+            background: #ffffff;
+        }
+        .gm-col-gender {
+            background: #f8fafc;
+            width: 28px;
+        }
+        .gm-gender-select {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: transparent;
+            font-family: 'Tajawal', Arial, sans-serif;
+            font-size: 8pt;
+            font-weight: 800;
+            color: #0f172a;
+            text-align: center;
+            cursor: pointer;
+            outline: none;
+            padding: 0;
+        }
+        .gm-cell-edit {
+            width: 100%;
+            height: 100%;
+            min-height: 5.5mm;
+            padding: 0 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8.5pt;
+            font-weight: 600;
+            line-height: 1.15;
+            overflow: hidden;
+        }
+        .gm-cell-name {
+            justify-content: flex-start;
+            text-align: right;
+            padding: 0 4px;
+            font-weight: 700;
+        }
+        .gm-cell-rim {
+            direction: ltr;
+            unicode-bidi: isolate;
+            font-size: 7.8pt;
+        }
+        .gm-cell-total,
+        .gm-cell-avg,
+        .gm-cell-rank {
+            direction: ltr;
+            unicode-bidi: isolate;
+            font-weight: 800;
+        }
+        .gm-cell-notes {
+            justify-content: flex-start;
+            text-align: right;
+            padding: 0 3px;
+            font-size: 8pt;
+            font-weight: 700;
+        }
+        .gm-cell-notes.is-pass { color: #065f46; }
+        .gm-cell-notes.is-fail { color: #991b1b; }
+        .gm-cell-edit.is-invalid,
+        td.is-invalid {
+            background: #fee2e2 !important;
+            color: #991b1b !important;
+            box-shadow: inset 0 0 0 1px #ef4444;
+        }
+
+        /* جدول الإحصائيات الختامي والتوقيعات (في نهاية آخر صفحة فقط) */
+        .gm-footer-block {
+            margin-top: 6px;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        .gm-stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            font-size: 8.8pt;
+            margin-bottom: 6px;
+        }
+        .gm-stats-table th,
+        .gm-stats-table td {
+            border: 1px solid #000000;
+            text-align: center;
+            vertical-align: middle;
+            padding: 3px 4px;
+            color: #000000;
+        }
+        .gm-stats-table thead th {
+            background: #f1f5f9;
+            font-weight: 800;
+            font-size: 8.2pt;
+            line-height: 1.2;
+        }
+        .gm-stats-cell {
+            height: 7mm;
+            font-weight: 800;
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+        .gm-sign-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border: 1px solid #000000;
+            min-height: 18mm;
+            background: #ffffff;
+        }
+        .gm-sign-col {
+            padding: 4px 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 9.5pt;
+            font-weight: 800;
+            color: #000000;
+        }
+        .gm-sign-col:first-child {
+            border-left: 1px solid #000000;
+        }
+        .gm-sign-space {
+            height: 10mm;
+            width: 100%;
+        }
+
+        /* وضع التصدير عبر html2pdf */
+        body.is-exporting-pdf .gm-toolbar,
+        body.is-exporting-pdf .gm-warning-banner,
+        body.is-exporting-pdf .gm-scroll-hint {
+            display: none !important;
+        }
+        body.is-exporting-pdf .gm-paper-scroll {
+            overflow: visible !important;
+            padding: 0 !important;
+        }
+        body.is-exporting-pdf .gm-paper,
+        .gm-paper.is-exporting-pdf {
+            width: 200mm !important;
+            min-height: auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            background: #ffffff !important;
+        }
+        body.is-exporting-pdf .gm-col-gender,
+        body.is-exporting-pdf .gm-col-gender-col,
+        .gm-paper.is-exporting-pdf .gm-col-gender,
+        .gm-paper.is-exporting-pdf .gm-col-gender-col {
+            display: none !important;
+            width: 0 !important;
+        }
+        body.is-exporting-pdf .gm-table thead th,
+        .gm-paper.is-exporting-pdf .gm-table thead th {
+            height: 32mm !important;
+        }
+        body.is-exporting-pdf .gm-th-rot,
+        .gm-paper.is-exporting-pdf .gm-th-rot {
+            height: 32mm !important;
+        }
+        body.is-exporting-pdf .gm-th-rot span,
+        .gm-paper.is-exporting-pdf .gm-th-rot span {
+            font-size: 8pt !important;
+            width: 29mm !important;
+            line-height: 1.25 !important;
+        }
+        body.is-exporting-pdf .gm-cell-edit.is-invalid,
+        body.is-exporting-pdf td.is-invalid,
+        .gm-paper.is-exporting-pdf .gm-cell-edit.is-invalid,
+        .gm-paper.is-exporting-pdf td.is-invalid {
+            background: transparent !important;
+            box-shadow: none !important;
+            color: #000000 !important;
+        }
+        body.is-exporting-pdf .gm-edit:empty::before,
+        .gm-paper.is-exporting-pdf .gm-edit:empty::before {
+            content: "" !important;
+            color: transparent !important;
+        }
+        body.is-exporting-pdf ::placeholder,
+        .gm-paper.is-exporting-pdf ::placeholder {
+            color: transparent !important;
+        }
+
+        /* التجاوب مع الهاتف */
+        @media (max-width: 820px) {
+            .gm-scroll-hint { display: block; }
+        }
+        @media (max-width: 640px) {
+            .gm-page-shell { padding: 8px; }
+            .gm-toolbar { padding: 8px 10px; }
+            .gm-mobile-toggle { display: inline-flex; }
+            .gm-controls-panel { display: none; }
+            .gm-controls-panel.is-open { display: flex; }
+            .gm-title-input { min-width: 100%; }
+        }
+
+        /* قواعد طباعة A4 عمودي اقتصادية */
+        @page {
+            size: A4 portrait;
+            margin: 5mm;
+        }
+        @media print {
+            html, body {
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: visible !important;
+                print-color-adjust: exact !important;
+                -webkit-print-color-adjust: exact !important;
+            }
+            .gm-page-shell { padding: 0 !important; }
+            .gm-toolbar,
+            .gm-warning-banner,
+            .gm-scroll-hint,
+            .gm-col-gender,
+            .gm-col-gender-col,
+            .no-print {
+                display: none !important;
+            }
+            .gm-paper-scroll {
+                overflow: visible !important;
+                padding: 0 !important;
+            }
+            .gm-paper {
+                width: 100% !important;
+                min-height: auto !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .gm-table {
+                font-size: 9pt !important;
+            }
+            .gm-table thead {
+                display: table-header-group !important;
+            }
+            .gm-table thead th {
+                height: 32mm !important;
+                background: #f1f5f9 !important;
+                overflow: visible !important;
+            }
+            .gm-th-rot {
+                height: 32mm !important;
+            }
+            .gm-th-rot span {
+                font-size: 8pt !important;
+                width: 29mm !important;
+                line-height: 1.25 !important;
+            }
+            .gm-table tr {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+            .gm-table tbody tr {
+                height: 5.8mm !important;
+            }
+            .gm-cell-edit.is-invalid,
+            td.is-invalid {
+                background: transparent !important;
+                box-shadow: none !important;
+                color: #000000 !important;
+            }
+            .gm-footer-block {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+            .gm-edit:empty::before {
+                content: "" !important;
+                color: transparent !important;
+            }
+            ::placeholder,
+            input::placeholder,
+            textarea::placeholder {
+                color: transparent !important;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="gm-page-shell">
+    <!-- شريط التحكم العلوي (خارج الورقة ومخفي عند الطباعة وPDF) -->
+    <div class="gm-toolbar no-print" data-html2pdf-ignore="true" role="region" aria-label="أدوات مذكرة رفع درجات امتحان الفصل">
+        <div class="gm-toolbar-row">
+            <div class="gm-toolbar-group">
+                <span class="gm-toolbar-title">مذكرة رفع درجات امتحان الفصل</span>
+                <span id="gm-mode-pill" class="gm-mode-pill">الصفحة الأولى (60 صفاً)</span>
+                <span id="gm-save-pill" class="gm-save-pill">الحفظ التلقائي مفعل</span>
+            </div>
+            <div class="gm-toolbar-group">
+                <button type="button" id="gm-btn-toggle-tools" class="gm-btn gm-mobile-toggle" aria-expanded="false" aria-controls="gm-controls-panel">خيارات الجدول والمستوى</button>
+                <button type="button" id="gm-btn-print" class="gm-btn gm-btn-print">طباعة المتصفح (A4)</button>
+                <button type="button" id="gm-btn-pdf" class="gm-btn gm-btn-pdf">تصدير PDF A4</button>
+                <button type="button" id="gm-btn-clear" class="gm-btn gm-btn-clear">تفريغ بيانات التلاميذ</button>
+            </div>
+        </div>
+        <div class="gm-pdf-note">عند تجاوز 80 صفاً يُنصح باستخدام «طباعة المتصفح (A4) ← حفظ كـ PDF» لأدق خط عربي وأعلى استقرار.</div>
+
+        <div id="gm-controls-panel" class="gm-controls-panel">
+            <div class="gm-toolbar-row">
+                <div class="gm-toolbar-group">
+                    <label for="gm-level-select" class="gm-ctrl-label">المستوى:</label>
+                    <select id="gm-level-select" class="gm-ctrl-select">
+                        <option value="1AF">1AF — الأولى ابتدائي</option>
+                        <option value="2AF">2AF — الثانية ابتدائي</option>
+                        <option value="3AF">3AF — الثالثة ابتدائي</option>
+                        <option value="4AF">4AF — الرابعة ابتدائي</option>
+                        <option value="5AF">5AF — الخامسة ابتدائي</option>
+                        <option value="6AF">6AF — السادسة ابتدائي</option>
+                    </select>
+
+                    <label for="gm-term-select" class="gm-ctrl-label">الفصل / الامتحان:</label>
+                    <select id="gm-term-select" class="gm-ctrl-select">
+                        <option value="الفصل الأول">الفصل الأول</option>
+                        <option value="الفصل الثاني">الفصل الثاني</option>
+                        <option value="الفصل الثالث">الفصل الثالث</option>
+                        <option value="امتحان التجاوز">امتحان التجاوز</option>
+                        <option value="المسابقة التجريبية الأولى">المسابقة التجريبية الأولى</option>
+                        <option value="المسابقة التجريبية الثانية">المسابقة التجريبية الثانية</option>
+                        <option value="المسابقة التجريبية الثالثة">المسابقة التجريبية الثالثة</option>
+                        <option value="custom">عنوان مخصّص</option>
+                    </select>
+                </div>
+                <div class="gm-toolbar-group" style="flex: 1;">
+                    <label for="gm-title-input" class="gm-ctrl-label">العنوان:</label>
+                    <input id="gm-title-input" type="text" class="gm-ctrl-input gm-title-input" value="مذكرة رفع درجات امتحان الفصل الأول">
+                </div>
+            </div>
+
+            <div class="gm-toolbar-row">
+                <div class="gm-toolbar-group">
+                    <div class="gm-row-combo">
+                        <label for="gm-row-count-input" class="gm-ctrl-label">عدد الصفوف:</label>
+                        <input id="gm-row-count-input" type="number" min="1" max="150" value="60" class="gm-ctrl-input">
+                        <button type="button" id="gm-btn-apply-count" class="gm-btn gm-btn-apply">تطبيق</button>
+                    </div>
+                    <button type="button" class="gm-btn gm-btn-quick" data-quick-rows="40">40</button>
+                    <button type="button" class="gm-btn gm-btn-quick is-active" data-quick-rows="60">60</button>
+                    <button type="button" class="gm-btn gm-btn-quick" data-quick-rows="80">80</button>
+                    <button type="button" class="gm-btn gm-btn-quick" data-quick-rows="100">100</button>
+                </div>
+
+                <div class="gm-toolbar-group">
+                    <button type="button" id="gm-btn-add-1" class="gm-btn gm-btn-add">+ إضافة صف</button>
+                    <button type="button" id="gm-btn-add-10" class="gm-btn gm-btn-add">+ إضافة 10 صفوف</button>
+                    <button type="button" id="gm-btn-del-1" class="gm-btn gm-btn-del">- حذف آخر صف</button>
+                    <button type="button" id="gm-btn-toggle-cont" class="gm-btn gm-btn-cont">صفحة متابعة ثانية فارغة</button>
+                </div>
+            </div>
+
+            <!-- قاعدة النجاح الخاصة بالمذكرة (مستقلة عن مفاتيح الكشوف الفردية) -->
+            <div class="gm-rule-bar">
+                <label for="gm-pass-rule-select" class="gm-rule-label">قاعدة النجاح في المذكرة:</label>
+                <select id="gm-pass-rule-select" class="gm-ctrl-select">
+                    <option value="manual">يدوي (دون فرض ناجح / راسب)</option>
+                    <option value="auto_pass">الكل ناجح (سنة أولى / قسمين)</option>
+                    <option value="threshold">حسب عتبة النجاح</option>
+                </select>
+                <div id="gm-threshold-wrap" class="gm-threshold-wrap" style="display: none;">
+                    <label for="gm-pass-threshold-input" class="gm-ctrl-label">العتبة:</label>
+                    <input id="gm-pass-threshold-input" type="text" inputmode="decimal" min="0" max="20" step="0.25" value="8" placeholder="8" class="gm-ctrl-input gm-threshold-input" aria-label="عتبة النجاح في المذكرة">
+                    <button type="button" class="gm-btn gm-btn-quick gm-th-preset" data-gm-th="8">8</button>
+                    <button type="button" class="gm-btn gm-btn-quick gm-th-preset" data-gm-th="9">9</button>
+                    <button type="button" class="gm-btn gm-btn-quick gm-th-preset" data-gm-th="9.5">9.5</button>
+                    <button type="button" class="gm-btn gm-btn-quick gm-th-preset" data-gm-th="10">10</button>
+                </div>
+
+                <div class="gm-toolbar-group" style="margin-right: auto;">
+                    <button type="button" id="gm-btn-calc-ranks" class="gm-btn gm-btn-helper">حساب الرتب تلقائياً</button>
+                    <button type="button" id="gm-btn-toggle-paste" class="gm-btn gm-btn-helper">لصق قائمة أسماء دفعة واحدة</button>
+                </div>
+            </div>
+
+            <!-- لوحة لصق قائمة الأسماء دفعة واحدة -->
+            <div id="gm-paste-drawer" class="gm-paste-drawer">
+                <label for="gm-bulk-paste-textarea" class="gm-ctrl-label" style="display: block; margin-bottom: 5px;">الصق سطراً لكل تلميذ (الاسم وحده، أو الاسم + Code RIM مفصولاً بـ Tab أو فاصلة):</label>
+                <textarea id="gm-bulk-paste-textarea" class="gm-paste-textarea" placeholder="أحمد محمد&#9;RIM12345&#10;فاطمة سالم, RIM67890"></textarea>
+                <div class="gm-toolbar-group" style="margin-top: 6px;">
+                    <button type="button" id="gm-btn-paste-apply" class="gm-btn gm-btn-apply">إدراج الأسماء في الجدول</button>
+                    <button type="button" id="gm-btn-paste-close" class="gm-btn gm-btn-del">إغلاق</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="gm-warning-banner" class="gm-warning-banner no-print" data-html2pdf-ignore="true" role="alert" aria-live="polite"></div>
+    <div class="gm-scroll-hint no-print" data-html2pdf-ignore="true">اسحب أفقياً لعرض كامل اللائحة ←→</div>
+
+    <div class="gm-paper-scroll">
+        <div id="gm-paper-root" class="gm-paper" dir="rtl">
+            <!-- الترويسة الثلاثية الفارغة -->
+            <header class="gm-header">
+                <div class="gm-header-right">
+                    <div>الجمهورية الإسلامية الموريتانية</div>
+                    <div class="gm-ministry">وزارة التربية وإصلاح النظام التعليمي</div>
+                    <div class="gm-header-line">
+                        <span class="gm-lbl" dir="rtl"><span>الإدارة الجهوية للتربية بولاية</span><span>:</span></span>
+                        <span id="gm-wilaya-input" class="gm-edit gm-inline-field" contenteditable="true" data-header="wilaya" data-placeholder=""></span>
+                    </div>
+                    <div class="gm-header-line">
+                        <span class="gm-lbl" dir="rtl"><span>مفتشية مقاطعة</span><span>:</span></span>
+                        <span id="gm-iden-input" class="gm-edit gm-inline-field" contenteditable="true" data-header="iden" data-placeholder=""></span>
+                    </div>
+                    <div class="gm-header-line">
+                        <span class="gm-lbl" dir="rtl"><span>مدرسة</span><span>:</span></span>
+                        <span id="gm-school-input" class="gm-edit gm-inline-field" contenteditable="true" data-header="school" data-placeholder=""></span>
+                    </div>
+                </div>
+
+                <div class="gm-header-center">
+                    <div class="gm-seal-wrap">
+                        <img id="gm-seal-img" class="gm-seal-img" src="${safeSealUrl}" crossorigin="anonymous" alt="الختم الرسمي" loading="eager" decoding="sync">
+                        <div id="gm-seal-fallback" class="gm-seal-fallback" aria-hidden="true">
+                            <svg viewBox="0 0 36 36" width="34" height="34">
+                                <circle cx="18" cy="18" r="16" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                                <path d="M18 10a7.5 7.5 0 1 0 6.8 10.6 6 6 0 1 1-6.8-10.6z" fill="#000"/>
+                                <polygon points="18,12 19.2,15.5 22.8,15.5 19.9,17.6 21,21 18,18.9 15,21 16.1,17.6 13.2,15.5 16.8,15.5" fill="#000"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h1 id="gm-dynamic-title" class="gm-dynamic-title">مذكرة رفع درجات امتحان الفصل الأول</h1>
+                </div>
+
+                <div class="gm-header-left">
+                    <div class="gm-header-line">
+                        <span class="gm-lbl" dir="rtl"><span>القسم</span><span>:</span></span>
+                        <span id="gm-class-input" class="gm-edit gm-inline-field" contenteditable="true" data-header="className" data-placeholder=""></span>
+                    </div>
+                    <div class="gm-header-line">
+                        <span class="gm-lbl" dir="rtl"><span>السنة الدراسية</span><span>:</span></span>
+                        <span id="gm-year-input" class="gm-edit gm-inline-field gm-year-field" dir="ltr" contenteditable="true" data-header="year" data-placeholder="2026 / 2027"></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- جدول رفع الدرجات -->
+            <table id="gm-table" class="gm-table">
+                <colgroup id="gm-colgroup"></colgroup>
+                <thead id="gm-thead"></thead>
+                <tbody id="gm-tbody"></tbody>
+            </table>
+
+            <!-- جدول الإحصائيات الختامي والتوقيعات (في نهاية آخر صفحة فقط) -->
+            <div class="gm-footer-block">
+                <table class="gm-stats-table">
+                    <thead>
+                        <tr>
+                            <th>المسجلون</th>
+                            <th>منهم البنات</th>
+                            <th>المشاركون</th>
+                            <th>منهم البنات</th>
+                            <th>الناجحون</th>
+                            <th>منهم البنات</th>
+                            <th>نسبة النجاح %</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="gm-edit gm-stats-cell" contenteditable="true" data-stat="reg"></td>
+                            <td class="gm-edit gm-stats-cell" contenteditable="true" data-stat="regGirls"></td>
+                            <td class="gm-edit gm-stats-cell" contenteditable="true" data-stat="part"></td>
+                            <td class="gm-edit gm-stats-cell" contenteditable="true" data-stat="partGirls"></td>
+                            <td class="gm-edit gm-stats-cell" contenteditable="true" data-stat="pass"></td>
+                            <td class="gm-edit gm-stats-cell" contenteditable="true" data-stat="passGirls"></td>
+                            <td class="gm-edit gm-stats-cell" contenteditable="true" data-stat="passRate"></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="gm-sign-grid">
+                    <div class="gm-sign-col">
+                        <div>توقيع المعلم(ة) / المعلمين</div>
+                        <div class="gm-sign-space"></div>
+                    </div>
+                    <div class="gm-sign-col">
+                        <div>المدير</div>
+                        <div class="gm-sign-space"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    const DRAFT_KEY = 'nour_prim_memo_draft';
+    const MAIN_DEFAULT_ROWS = 60;
+    const MAIN_MAX_ROWS = 150;
+    const CONT_DEFAULT_ROWS = 45;
+    const CONT_MAX_ROWS = 100;
+    const ALLOWED_RULES = ['manual', 'auto_pass', 'threshold'];
+
+    const LEVEL_SUBJECTS = {
+        '1AF': [
+            { key: 'isl', label: 'التربية الإسلامية', max: 40, fr: false },
+            { key: 'read', label: 'القراءة', max: 30, fr: false },
+            { key: 'expr', label: 'التعبير', max: 20, fr: false },
+            { key: 'write', label: 'الكتابة', max: 20, fr: false },
+            { key: 'chant', label: 'الأناشيد والمحفوظات', max: 10, fr: false },
+            { key: 'math', label: 'الرياضيات', max: 40, fr: false },
+            { key: 'civ', label: 'الإيقاظ والسلوك المدني', max: 15, fr: false },
+            { key: 'craft', label: 'الأعمال اليدوية والرسم', max: 15, fr: false },
+            { key: 'sport', label: 'الرياضة', max: 10, fr: false }
+        ],
+        '2AF': [
+            { key: 'isl', label: 'التربية الإسلامية', max: 30, fr: false },
+            { key: 'arb', label: 'اللغة العربية', max: 50, fr: false },
+            { key: 'math', label: 'الرياضيات', max: 40, fr: false },
+            { key: 'civ', label: 'التربية المدنية', max: 15, fr: false },
+            { key: 'craft', label: 'الأعمال اليدوية', max: 15, fr: false },
+            { key: 'lang', label: 'Langage', max: 10, fr: true },
+            { key: 'lect', label: 'Lecture', max: 10, fr: true },
+            { key: 'ecri', label: 'Écriture', max: 10, fr: true },
+            { key: 'chan', label: 'Chant', max: 10, fr: true },
+            { key: 'sport', label: 'الرياضة', max: 10, fr: false }
+        ],
+        '3AF': [
+            { key: 'isl', label: 'التربية الإسلامية', max: 30, fr: false },
+            { key: 'civ', label: 'التربية المدنية', max: 10, fr: false },
+            { key: 'arb', label: 'اللغة العربية', max: 50, fr: false },
+            { key: 'hg', label: 'التاريخ والجغرافيا', max: 10, fr: false },
+            { key: 'sci', label: 'العلوم', max: 10, fr: false },
+            { key: 'math', label: 'الرياضيات', max: 40, fr: false },
+            { key: 'fr', label: 'Français', max: 30, fr: true },
+            { key: 'art', label: 'الرسم', max: 10, fr: false },
+            { key: 'sport', label: 'الرياضة', max: 10, fr: false }
+        ],
+        '4AF': [
+            { key: 'isl', label: 'التربية الإسلامية', max: 30, fr: false },
+            { key: 'civ', label: 'التربية المدنية', max: 10, fr: false },
+            { key: 'arb', label: 'اللغة العربية', max: 50, fr: false },
+            { key: 'hg', label: 'التاريخ والجغرافيا', max: 10, fr: false },
+            { key: 'sci', label: 'العلوم', max: 10, fr: false },
+            { key: 'math', label: 'الرياضيات', max: 40, fr: false },
+            { key: 'fr', label: 'Français', max: 30, fr: true },
+            { key: 'art', label: 'الرسم', max: 10, fr: false },
+            { key: 'sport', label: 'الرياضة', max: 10, fr: false }
+        ],
+        '5AF': [
+            { key: 'arb', label: 'اللغة العربية', max: 50, fr: false },
+            { key: 'isl', label: 'التربية الإسلامية', max: 20, fr: false },
+            { key: 'civ', label: 'التربية المدنية', max: 10, fr: false },
+            { key: 'hg', label: 'التاريخ والجغرافيا', max: 20, fr: false },
+            { key: 'math', label: 'الرياضيات', max: 50, fr: false },
+            { key: 'fr', label: 'Français', max: 30, fr: true },
+            { key: 'sci', label: 'العلوم', max: 20, fr: false }
+        ],
+        '6AF': [
+            { key: 'arb', label: 'اللغة العربية', max: 50, fr: false },
+            { key: 'isl', label: 'التربية الإسلامية', max: 20, fr: false },
+            { key: 'civ', label: 'التربية المدنية', max: 10, fr: false },
+            { key: 'hg', label: 'التاريخ والجغرافيا', max: 20, fr: false },
+            { key: 'math', label: 'الرياضيات', max: 50, fr: false },
+            { key: 'fr', label: 'Français', max: 30, fr: true },
+            { key: 'sci', label: 'العلوم', max: 20, fr: false }
+        ]
+    };
+
+    function emptyRow() {
+        return { name: '', rim: '', gender: '', scores: {}, total: '', avg: '', rank: '', notes: '', notesManual: false };
+    }
+
+    const state = {
+        level: '1AF',
+        term: 'الفصل الأول',
+        title: 'مذكرة رفع درجات امتحان الفصل الأول',
+        isContinuation: false,
+        mainRowCount: MAIN_DEFAULT_ROWS,
+        contRowCount: CONT_DEFAULT_ROWS,
+        passRule: 'manual',
+        passThreshold: 8,
+        header: { wilaya: '', iden: '', school: '', className: '', year: '' },
+        statsManual: {},
+        statsValues: { reg: '', regGirls: '', part: '', partGirls: '', pass: '', passGirls: '', passRate: '' },
+        savedRows: []
+    };
+
+    let statsTimer = null;
+    let saveTimer = null;
+
+    function escapeHtml(str) {
+        return String(str == null ? '' : str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function normalizeNumberInput(raw) {
+        let s = String(raw == null ? '' : raw);
+        const arDigits = '٠١٢٣٤٥٦٧٨٩';
+        const faDigits = '۰۱۲۳۴۵۶۷۸۹';
+        s = s.replace(/[٠-٩]/g, function (d) { return String(arDigits.indexOf(d)); });
+        s = s.replace(/[۰-۹]/g, function (d) { return String(faDigits.indexOf(d)); });
+        s = s.replace(/[٫,،]/g, '.');
+        s = s.replace(/[\\u200e\\u200f\\u061c\\u202a-\\u202e\\u00a0]/g, '');
+        s = s.replace(/\\s+/g, '').trim();
+        return s;
+    }
+
+    function formatClean(num) {
+        if (typeof num !== 'number' || !isFinite(num)) return '';
+        const rounded = Math.round((num + Number.EPSILON) * 100) / 100;
+        if (!isFinite(rounded)) return '';
+        return String(rounded);
+    }
+
+    function parseScore(raw, maxScore) {
+        const normalized = normalizeNumberInput(raw);
+        if (!normalized || /^\\.+$/.test(normalized)) return { state: 'empty', value: null };
+        if (/^-/.test(normalized)) return { state: 'negative', value: null };
+        if (!/^\\d+(?:\\.\\d+)?$/.test(normalized)) return { state: 'invalid', value: null };
+        const val = parseFloat(normalized);
+        if (!isFinite(val) || val < 0) return { state: 'invalid', value: null };
+        if (maxScore !== null && maxScore > 0 && val > maxScore) return { state: 'exceeds', value: val };
+        return { state: 'valid', value: val };
+    }
+
+    function parseThreshold(raw) {
+        const normalized = normalizeNumberInput(raw);
+        if (!normalized || !/^\\d+(?:\\.\\d+)?$/.test(normalized)) return null;
+        const val = parseFloat(normalized);
+        if (!isFinite(val) || val < 0 || val > 20) return null;
+        return Math.round((val + Number.EPSILON) * 100) / 100;
+    }
+
+    function getActiveRowCount() {
+        return state.isContinuation ? state.contRowCount : state.mainRowCount;
+    }
+
+    function getActiveMaxRows() {
+        return state.isContinuation ? CONT_MAX_ROWS : MAIN_MAX_ROWS;
+    }
+
+    function setActiveRowCount(n) {
+        const max = getActiveMaxRows();
+        const clamped = Math.max(1, Math.min(max, n));
+        if (state.isContinuation) state.contRowCount = clamped;
+        else state.mainRowCount = clamped;
+        return clamped;
+    }
+
+    function buildTitleFromTerm(termVal) {
+        if (!termVal || termVal === 'custom') return state.title;
+        if (termVal === 'امتحان التجاوز') return 'مذكرة رفع درجات امتحان التجاوز';
+        if (termVal.indexOf('المسابقة') === 0) return 'مذكرة رفع درجات ' + termVal;
+        return 'مذكرة رفع درجات امتحان ' + termVal;
+    }
+
+    function showWarning(msg) {
+        const banner = document.getElementById('gm-warning-banner');
+        if (!banner) return;
+        if (msg) {
+            banner.textContent = msg;
+            banner.style.display = 'block';
+        } else {
+            banner.textContent = '';
+            banner.style.display = 'none';
+        }
+    }
+
+    function readCurrentRowsData() {
+        const tbody = document.getElementById('gm-tbody');
+        if (!tbody) return [];
+        const out = [];
+        Array.from(tbody.querySelectorAll('tr')).forEach(function (tr) {
+            const obj = emptyRow();
+            obj.notesManual = tr.getAttribute('data-notes-manual') === '1';
+            const gSel = tr.querySelector('.gm-gender-select');
+            if (gSel) obj.gender = gSel.value || '';
+            tr.querySelectorAll('[data-col]').forEach(function (cell) {
+                const col = cell.getAttribute('data-col');
+                if (col === 'gender') return;
+                const val = cell.textContent || '';
+                if (col.indexOf('score:') === 0) {
+                    const sk = col.slice(6);
+                    if (val.trim() !== '') obj.scores[sk] = val;
+                } else {
+                    obj[col] = val;
+                }
+            });
+            out.push(obj);
+        });
+        return out;
+    }
+
+    function rowHasData(tr) {
+        if (!tr) return false;
+        const gSel = tr.querySelector('.gm-gender-select');
+        if (gSel && gSel.value !== '') return true;
+        const cells = tr.querySelectorAll('[contenteditable="true"]');
+        for (let i = 0; i < cells.length; i++) {
+            if ((cells[i].textContent || '').trim() !== '') return true;
+        }
+        return false;
+    }
+
+    function createRowElement(index, subjects, data) {
+        const tr = document.createElement('tr');
+        const d = data || emptyRow();
+        if (d.notesManual) tr.setAttribute('data-notes-manual', '1');
+
+        const tdIdx = document.createElement('td');
+        tdIdx.className = 'gm-col-idx';
+        tdIdx.textContent = String(index + 1);
+        tr.appendChild(tdIdx);
+
+        const tdName = document.createElement('td');
+        const divName = document.createElement('div');
+        divName.className = 'gm-edit gm-cell-edit gm-cell-name';
+        divName.setAttribute('contenteditable', 'true');
+        divName.setAttribute('data-col', 'name');
+        divName.textContent = d.name || '';
+        tdName.appendChild(divName);
+        tr.appendChild(tdName);
+
+        // عمود الجنس الاختياري للشاشة فقط (مخفي تماماً في الطباعة وPDF)
+        const tdGender = document.createElement('td');
+        tdGender.className = 'gm-col-gender no-print';
+        tdGender.setAttribute('data-html2pdf-ignore', 'true');
+        const gSel = document.createElement('select');
+        gSel.className = 'gm-gender-select';
+        gSel.setAttribute('data-col', 'gender');
+        gSel.setAttribute('aria-label', 'الجنس');
+        gSel.innerHTML = '<option value=""></option><option value="ذ">ذ</option><option value="أ">أ</option>';
+        gSel.value = (d.gender === 'ذ' || d.gender === 'أ') ? d.gender : '';
+        tdGender.appendChild(gSel);
+        tr.appendChild(tdGender);
+
+        const tdRim = document.createElement('td');
+        const divRim = document.createElement('div');
+        divRim.className = 'gm-edit gm-cell-edit gm-cell-rim';
+        divRim.setAttribute('contenteditable', 'true');
+        divRim.setAttribute('dir', 'ltr');
+        divRim.setAttribute('data-col', 'rim');
+        divRim.textContent = d.rim || '';
+        tdRim.appendChild(divRim);
+        tr.appendChild(tdRim);
+
+        subjects.forEach(function (sub) {
+            const td = document.createElement('td');
+            const div = document.createElement('div');
+            div.className = 'gm-edit gm-cell-edit';
+            div.setAttribute('contenteditable', 'true');
+            div.setAttribute('inputmode', 'decimal');
+            div.setAttribute('dir', 'ltr');
+            div.setAttribute('data-col', 'score:' + sub.key);
+            div.setAttribute('data-max', String(sub.max));
+            div.textContent = (d.scores && d.scores[sub.key]) ? d.scores[sub.key] : '';
+            td.appendChild(div);
+            tr.appendChild(td);
+        });
+
+        [
+            { col: 'total', cls: 'gm-cell-total' },
+            { col: 'avg', cls: 'gm-cell-avg' },
+            { col: 'rank', cls: 'gm-cell-rank' },
+            { col: 'notes', cls: 'gm-cell-notes' }
+        ].forEach(function (meta) {
+            const td = document.createElement('td');
+            const div = document.createElement('div');
+            div.className = 'gm-edit gm-cell-edit ' + meta.cls;
+            div.setAttribute('contenteditable', 'true');
+            div.setAttribute('data-col', meta.col);
+            if (meta.col !== 'notes') div.setAttribute('dir', 'ltr');
+            div.textContent = d[meta.col] || '';
+            td.appendChild(div);
+            tr.appendChild(td);
+        });
+
+        return tr;
+    }
+
+    function recalcSingleRow(tr, forceNoteUpdate) {
+        if (!tr) return { hasName: false, hasScore: false, isGirl: false, avg: null, total: null, hasExceed: false };
+        const nameEl = tr.querySelector('[data-col="name"]');
+        const gSel = tr.querySelector('.gm-gender-select');
+        const hasName = !!(nameEl && (nameEl.textContent || '').trim() !== '');
+        const isGirl = !!(gSel && gSel.value === 'أ');
+
+        let total = 0;
+        let validCount = 0;
+        let hasExceed = false;
+
+        tr.querySelectorAll('[data-col^="score:"]').forEach(function (el) {
+            const maxVal = parseFloat(el.getAttribute('data-max'));
+            const maxScore = isFinite(maxVal) && maxVal > 0 ? maxVal : null;
+            const parsed = parseScore(el.textContent || '', maxScore);
+            const td = el.closest('td');
+            el.classList.remove('is-invalid');
+            if (td) td.classList.remove('is-invalid');
+            el.removeAttribute('title');
+
+            if (parsed.state === 'valid') {
+                total += parsed.value;
+                validCount += 1;
+            } else if (parsed.state === 'exceeds') {
+                total += parsed.value;
+                validCount += 1;
+                hasExceed = true;
+                el.classList.add('is-invalid');
+                if (td) td.classList.add('is-invalid');
+                el.setAttribute('title', 'تجاوز الحد الأقصى (' + maxScore + ')');
+            } else if (parsed.state === 'negative' || parsed.state === 'invalid') {
+                el.classList.add('is-invalid');
+                if (td) td.classList.add('is-invalid');
+                el.setAttribute('title', 'قيمة غير صالحة لم تُحتسب');
+            }
+        });
+
+        const totalEl = tr.querySelector('[data-col="total"]');
+        const avgEl = tr.querySelector('[data-col="avg"]');
+        const notesEl = tr.querySelector('[data-col="notes"]');
+
+        let avg = null;
+        if (validCount > 0) {
+            const cleanTotal = formatClean(total);
+            avg = Math.round(((total / 10) + Number.EPSILON) * 100) / 100;
+            const cleanAvg = formatClean(avg);
+            if (totalEl && document.activeElement !== totalEl) totalEl.textContent = cleanTotal;
+            if (avgEl && document.activeElement !== avgEl) avgEl.textContent = cleanAvg;
+        } else {
+            if (totalEl && document.activeElement !== totalEl) totalEl.textContent = '';
+            if (avgEl && document.activeElement !== avgEl) avgEl.textContent = '';
+        }
+
+        if (notesEl) {
+            const isManualNote = tr.getAttribute('data-notes-manual') === '1';
+            if (forceNoteUpdate || !isManualNote) {
+                if (forceNoteUpdate) tr.removeAttribute('data-notes-manual');
+                if (state.passRule === 'manual') {
+                    if (forceNoteUpdate) notesEl.textContent = '';
+                } else if (avg === null) {
+                    if (forceNoteUpdate || !isManualNote) notesEl.textContent = '';
+                } else if (state.passRule === 'auto_pass') {
+                    notesEl.textContent = 'ناجح';
+                } else if (state.passRule === 'threshold') {
+                    const th = (typeof state.passThreshold === 'number' && isFinite(state.passThreshold)) ? state.passThreshold : 8;
+                    notesEl.textContent = (avg >= th) ? 'ناجح' : 'راسب';
+                }
+            }
+            const noteTxt = (notesEl.textContent || '').trim();
+            notesEl.classList.toggle('is-pass', /ناجح/.test(noteTxt));
+            notesEl.classList.toggle('is-fail', /راسب/.test(noteTxt));
+        }
+
+        return { hasName: hasName, hasScore: validCount > 0, isGirl: isGirl, avg: avg, total: validCount > 0 ? total : null, hasExceed: hasExceed };
+    }
+
+    function recalcAllRows(forceNoteUpdate) {
+        const tbody = document.getElementById('gm-tbody');
+        if (!tbody) return;
+        let exceedCount = 0;
+        Array.from(tbody.querySelectorAll('tr')).forEach(function (tr) {
+            const info = recalcSingleRow(tr, forceNoteUpdate === true);
+            if (info.hasExceed) exceedCount += 1;
+        });
+        if (exceedCount > 0) {
+            showWarning('تنبيه لطيف: توجد درجات تتجاوز الحد الأقصى للمادة (مظلّلة بإطار أحمر على الشاشة فقط وتُخفى في الطباعة).');
+        } else {
+            showWarning('');
+        }
+        updateStatsNow();
+    }
+
+    function updateStatsNow() {
+        const tbody = document.getElementById('gm-tbody');
+        if (!tbody) return;
+        let reg = 0, regGirls = 0, part = 0, partGirls = 0, pass = 0, passGirls = 0;
+        const rule = state.passRule;
+        const th = (typeof state.passThreshold === 'number' && isFinite(state.passThreshold)) ? state.passThreshold : 8;
+
+        Array.from(tbody.querySelectorAll('tr')).forEach(function (tr) {
+            const nameEl = tr.querySelector('[data-col="name"]');
+            const avgEl = tr.querySelector('[data-col="avg"]');
+            const gSel = tr.querySelector('.gm-gender-select');
+            const isGirl = !!(gSel && gSel.value === 'أ');
+            const hasName = !!(nameEl && (nameEl.textContent || '').trim() !== '');
+            const avgParsed = parseScore(avgEl ? avgEl.textContent : '', 20);
+            const hasScore = (avgParsed.state === 'valid' || avgParsed.state === 'exceeds');
+
+            if (hasName) {
+                reg += 1;
+                if (isGirl) regGirls += 1;
+            }
+            if (hasScore) {
+                part += 1;
+                if (isGirl) partGirls += 1;
+                if (rule === 'auto_pass') {
+                    pass += 1;
+                    if (isGirl) passGirls += 1;
+                } else if (rule === 'threshold' && avgParsed.value >= th) {
+                    pass += 1;
+                    if (isGirl) passGirls += 1;
+                }
+            }
+        });
+
+        const hasAnyData = (reg > 0 || part > 0);
+        const computed = {
+            reg: reg > 0 ? String(reg) : '',
+            regGirls: (reg > 0 && regGirls > 0) ? String(regGirls) : (reg > 0 ? '' : ''),
+            part: part > 0 ? String(part) : '',
+            partGirls: (part > 0 && partGirls > 0) ? String(partGirls) : '',
+            pass: (rule !== 'manual' && part > 0) ? String(pass) : '',
+            passGirls: (rule !== 'manual' && part > 0 && passGirls > 0) ? String(passGirls) : '',
+            passRate: (rule !== 'manual' && part > 0) ? (formatClean((pass / part) * 100) + '%') : ''
+        };
+
+        document.querySelectorAll('[data-stat]').forEach(function (cell) {
+            const k = cell.getAttribute('data-stat');
+            if (state.statsManual[k] || document.activeElement === cell) return;
+            if (!hasAnyData) {
+                cell.textContent = '';
+                state.statsValues[k] = '';
+                return;
+            }
+            if (rule === 'manual' && (k === 'pass' || k === 'passGirls' || k === 'passRate')) {
+                return;
+            }
+            cell.textContent = computed[k];
+            state.statsValues[k] = computed[k];
+        });
+    }
+
+    function scheduleStatsUpdate() {
+        clearTimeout(statsTimer);
+        statsTimer = setTimeout(updateStatsNow, 150);
+    }
+
+    function saveDraftNow() {
+        const pill = document.getElementById('gm-save-pill');
+        try {
+            const rows = readCurrentRowsData();
+            // تقليص الحجم بتخزين الصفوف المعبأة مع فهارسها أو حتى آخر صف معبأ فقط
+            let lastNonEmpty = -1;
+            for (let i = rows.length - 1; i >= 0; i--) {
+                const r = rows[i];
+                const hasScores = r.scores && Object.keys(r.scores).length > 0;
+                if (r.name || r.rim || r.gender || r.total || r.avg || r.rank || r.notes || hasScores) {
+                    lastNonEmpty = i;
+                    break;
+                }
+            }
+            const trimmedRows = lastNonEmpty >= 0 ? rows.slice(0, lastNonEmpty + 1) : [];
+            const payload = {
+                level: state.level,
+                term: state.term,
+                title: state.title,
+                isContinuation: state.isContinuation,
+                mainRowCount: state.mainRowCount,
+                contRowCount: state.contRowCount,
+                passRule: state.passRule,
+                passThreshold: state.passThreshold,
+                header: state.header,
+                statsManual: state.statsManual,
+                statsValues: state.statsValues,
+                rows: trimmedRows
+            };
+            localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
+            state.savedRows = trimmedRows;
+            if (pill) {
+                pill.classList.remove('is-warn');
+                pill.textContent = 'تم الحفظ تلقائياً';
+            }
+        } catch (err) {
+            if (pill) {
+                pill.classList.add('is-warn');
+                pill.textContent = (err && err.name === 'QuotaExceededError')
+                    ? 'الذاكرة ممتلئة — استمر دون حفظ'
+                    : 'الحفظ المحلي غير متاح حالياً';
+            }
+        }
+    }
+
+    function scheduleDraftSave() {
+        clearTimeout(saveTimer);
+        const pill = document.getElementById('gm-save-pill');
+        if (pill && !pill.classList.contains('is-warn')) pill.textContent = 'جاري الحفظ...';
+        saveTimer = setTimeout(saveDraftNow, 350);
+    }
+
+    function loadDraft() {
+        try {
+            const raw = localStorage.getItem(DRAFT_KEY);
+            if (!raw) return;
+            const parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== 'object') return;
+            if (LEVEL_SUBJECTS[parsed.level]) state.level = parsed.level;
+            if (typeof parsed.term === 'string') state.term = parsed.term;
+            if (typeof parsed.title === 'string' && parsed.title.trim()) state.title = parsed.title;
+            if (typeof parsed.isContinuation === 'boolean') state.isContinuation = parsed.isContinuation;
+            if (typeof parsed.mainRowCount === 'number' && parsed.mainRowCount >= 1 && parsed.mainRowCount <= MAIN_MAX_ROWS) {
+                state.mainRowCount = Math.floor(parsed.mainRowCount);
+            }
+            if (typeof parsed.contRowCount === 'number' && parsed.contRowCount >= 1 && parsed.contRowCount <= CONT_MAX_ROWS) {
+                state.contRowCount = Math.floor(parsed.contRowCount);
+            }
+            if (ALLOWED_RULES.indexOf(parsed.passRule) !== -1) state.passRule = parsed.passRule;
+            const pt = parseThreshold(parsed.passThreshold);
+            if (pt !== null) state.passThreshold = pt;
+            if (parsed.header && typeof parsed.header === 'object') {
+                Object.keys(state.header).forEach(function (k) {
+                    if (typeof parsed.header[k] === 'string') state.header[k] = parsed.header[k];
+                });
+            }
+            if (parsed.statsManual && typeof parsed.statsManual === 'object') state.statsManual = parsed.statsManual;
+            if (parsed.statsValues && typeof parsed.statsValues === 'object') {
+                Object.keys(state.statsValues).forEach(function (k) {
+                    if (typeof parsed.statsValues[k] === 'string') state.statsValues[k] = parsed.statsValues[k];
+                });
+            }
+            if (Array.isArray(parsed.rows)) state.savedRows = parsed.rows;
+        } catch (err) {}
+    }
+
+    function updateStatusUI() {
+        const count = getActiveRowCount();
+        const max = getActiveMaxRows();
+        const paper = document.getElementById('gm-paper-root');
+        if (paper) paper.classList.toggle('is-continuation', state.isContinuation);
+
+        const pill = document.getElementById('gm-mode-pill');
+        if (pill) {
+            pill.textContent = state.isContinuation
+                ? ('صفحة متابعة ثانية فارغة (' + count + ' صفاً)')
+                : ('الصفحة الأولى (' + count + ' صفاً)');
+        }
+
+        const countInput = document.getElementById('gm-row-count-input');
+        if (countInput) {
+            countInput.max = String(max);
+            countInput.value = String(count);
+        }
+
+        const contBtn = document.getElementById('gm-btn-toggle-cont');
+        if (contBtn) {
+            contBtn.classList.toggle('is-on', state.isContinuation);
+            contBtn.textContent = state.isContinuation
+                ? 'العودة إلى الصفحة الأولى'
+                : 'صفحة متابعة ثانية فارغة';
+        }
+
+        document.querySelectorAll('[data-quick-rows]').forEach(function (btn) {
+            const qv = parseInt(btn.getAttribute('data-quick-rows'), 10);
+            btn.classList.toggle('is-active', qv === count);
+        });
+
+        const ruleSel = document.getElementById('gm-pass-rule-select');
+        const thWrap = document.getElementById('gm-threshold-wrap');
+        const thInput = document.getElementById('gm-pass-threshold-input');
+        if (ruleSel) ruleSel.value = state.passRule;
+        if (thWrap) thWrap.style.display = (state.passRule === 'threshold') ? 'inline-flex' : 'none';
+        if (thInput && document.activeElement !== thInput) {
+            thInput.value = formatClean(state.passThreshold);
+        }
+        document.querySelectorAll('[data-gm-th]').forEach(function (btn) {
+            const pv = parseFloat(btn.getAttribute('data-gm-th'));
+            btn.classList.toggle('is-active', Math.abs(pv - state.passThreshold) < 0.001);
+        });
+    }
+
+    function syncHeaderFromState() {
+        const levelSel = document.getElementById('gm-level-select');
+        const termSel = document.getElementById('gm-term-select');
+        const titleInput = document.getElementById('gm-title-input');
+        const titleEl = document.getElementById('gm-dynamic-title');
+        if (levelSel) levelSel.value = state.level;
+        if (termSel) termSel.value = state.term;
+        if (titleInput) titleInput.value = state.title;
+        if (titleEl) titleEl.textContent = state.title || 'مذكرة رفع درجات امتحان الفصل';
+
+        document.querySelectorAll('[data-header]').forEach(function (el) {
+            const k = el.getAttribute('data-header');
+            el.textContent = state.header[k] || '';
+        });
+
+        document.querySelectorAll('[data-stat]').forEach(function (el) {
+            const k = el.getAttribute('data-stat');
+            if (state.statsManual[k] && state.statsValues[k]) {
+                el.textContent = state.statsValues[k];
+            }
+        });
+    }
+
+    function renderTable(dataSource) {
+        const subjects = LEVEL_SUBJECTS[state.level] || LEVEL_SUBJECTS['1AF'];
+        const existingData = Array.isArray(dataSource) ? dataSource : [];
+        const targetCount = getActiveRowCount();
+
+        const colgroup = document.getElementById('gm-colgroup');
+        const thead = document.getElementById('gm-thead');
+        const tbody = document.getElementById('gm-tbody');
+        if (!colgroup || !thead || !tbody) return;
+
+        // توزيع عروض الأعمدة بدقة (عمود الجنس للشاشة فقط لا يؤثر على الطباعة)
+        const fixedSum = 4.5 + 21.5 + 10.5 + 6.5 + 6.5 + 5 + 9.5; // 64%
+        const subWidth = (100 - fixedSum) / subjects.length;
+
+        let colsHtml = '<col style="width:4.5%;"><col style="width:21.5%;"><col class="gm-col-gender-col" data-html2pdf-ignore="true" style="width:28px;"><col style="width:10.5%;">';
+        subjects.forEach(function () {
+            colsHtml += '<col style="width:' + subWidth.toFixed(2) + '%;">';
+        });
+        colsHtml += '<col style="width:6.5%;"><col style="width:6.5%;"><col style="width:5%;"><col style="width:9.5%;">';
+        colgroup.innerHTML = colsHtml;
+
+        let headHtml = '<tr>';
+        headHtml += '<th class="gm-th-horizontal">الرقم</th>';
+        headHtml += '<th class="gm-th-horizontal">الاسم الكامل</th>';
+        headHtml += '<th class="gm-th-horizontal gm-col-gender no-print" data-html2pdf-ignore="true">ج</th>';
+        headHtml += '<th class="gm-th-horizontal">الرقم المدرسي<br><span dir="ltr" style="font-size:7pt;font-family:Arial,sans-serif;">Code RIM</span></th>';
+        subjects.forEach(function (sub) {
+            const cls = sub.fr ? ' class="is-fr"' : '';
+            headHtml += '<th class="gm-th-vertical"><div class="gm-th-rot"><span' + cls + '>' + escapeHtml(sub.label) + ' (' + sub.max + ')</span></div></th>';
+        });
+        headHtml += '<th class="gm-th-vertical"><div class="gm-th-rot"><span>المجموع (200)</span></div></th>';
+        headHtml += '<th class="gm-th-vertical"><div class="gm-th-rot"><span>المعدل (20)</span></div></th>';
+        headHtml += '<th class="gm-th-vertical"><div class="gm-th-rot"><span>الرتبة</span></div></th>';
+        headHtml += '<th class="gm-th-horizontal">الملاحظات</th>';
+        headHtml += '</tr>';
+        thead.innerHTML = headHtml;
+
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < targetCount; i++) {
+            frag.appendChild(createRowElement(i, subjects, existingData[i] || null));
+        }
+        tbody.innerHTML = '';
+        tbody.appendChild(frag);
+
+        updateStatusUI();
+        recalcAllRows(false);
+    }
+
+    function applyRowCount(requested, skipConfirm) {
+        const parsed = parseInt(requested, 10);
+        if (!isFinite(parsed) || parsed < 1) return;
+        const max = getActiveMaxRows();
+        const nextCount = Math.max(1, Math.min(max, parsed));
+        const tbody = document.getElementById('gm-tbody');
+        if (!tbody) return;
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+
+        if (!skipConfirm && nextCount < rows.length) {
+            let hasFilled = false;
+            for (let i = nextCount; i < rows.length; i++) {
+                if (rowHasData(rows[i])) {
+                    hasFilled = true;
+                    break;
+                }
+            }
+            if (hasFilled && !confirm('تحتوي الصفوف التي سيتم حذفها على بيانات. هل تريد المتابعة وحذفها؟')) {
+                updateStatusUI();
+                return;
+            }
+        }
+
+        setActiveRowCount(nextCount);
+        const subjects = LEVEL_SUBJECTS[state.level] || LEVEL_SUBJECTS['1AF'];
+        if (nextCount > rows.length) {
+            const frag = document.createDocumentFragment();
+            for (let i = rows.length; i < nextCount; i++) {
+                frag.appendChild(createRowElement(i, subjects, null));
+            }
+            tbody.appendChild(frag);
+        } else if (nextCount < rows.length) {
+            for (let i = rows.length - 1; i >= nextCount; i--) {
+                tbody.removeChild(rows[i]);
+            }
+        }
+        updateStatusUI();
+        scheduleStatsUpdate();
+        scheduleDraftSave();
+    }
+
+    function calculateRanks() {
+        const tbody = document.getElementById('gm-tbody');
+        if (!tbody) return;
+        const entries = [];
+        Array.from(tbody.querySelectorAll('tr')).forEach(function (tr) {
+            const totalEl = tr.querySelector('[data-col="total"]');
+            const parsed = parseScore(totalEl ? totalEl.textContent : '', null);
+            const rankEl = tr.querySelector('[data-col="rank"]');
+            if (parsed.state === 'valid' && isFinite(parsed.value)) {
+                entries.push({ tr: tr, rankEl: rankEl, total: parsed.value });
+            } else if (rankEl) {
+                rankEl.textContent = '';
+            }
+        });
+        entries.sort(function (a, b) { return b.total - a.total; });
+        let prevTotal = null;
+        let currentRank = 0;
+        entries.forEach(function (item, idx) {
+            if (prevTotal === null || Math.abs(item.total - prevTotal) > 0.0001) {
+                currentRank = idx + 1;
+                prevTotal = item.total;
+            }
+            if (item.rankEl) item.rankEl.textContent = String(currentRank);
+        });
+        scheduleDraftSave();
+    }
+
+    function applyBulkPaste() {
+        const ta = document.getElementById('gm-bulk-paste-textarea');
+        const tbody = document.getElementById('gm-tbody');
+        if (!ta || !tbody) return;
+
+        const lines = (ta.value || '').split(/\\r?\\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+        if (lines.length === 0) return;
+
+        const maxAllowed = getActiveMaxRows();
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+        let targetIdx = rows.findIndex(function (tr) {
+            const n = tr.querySelector('[data-col="name"]');
+            return !n || (n.textContent || '').trim() === '';
+        });
+        if (targetIdx === -1) targetIdx = rows.length;
+
+        const needed = Math.min(maxAllowed, targetIdx + lines.length);
+        if (needed > rows.length) {
+            applyRowCount(needed, true);
+        }
+
+        let truncated = 0;
+        lines.forEach(function (line) {
+            if (targetIdx >= maxAllowed) {
+                truncated += 1;
+                return;
+            }
+            const tr = tbody.children[targetIdx];
+            if (!tr) return;
+            const parts = line.split(/\\t|,|،/).map(function (p) { return p.trim(); });
+            const nameVal = parts[0] || '';
+            const rimVal = parts.length > 1 ? parts[1] : '';
+            const nameEl = tr.querySelector('[data-col="name"]');
+            const rimEl = tr.querySelector('[data-col="rim"]');
+            if (nameEl) nameEl.textContent = nameVal;
+            if (rimEl && rimVal) rimEl.textContent = rimVal;
+            targetIdx += 1;
+        });
+
+        ta.value = '';
+        const drawer = document.getElementById('gm-paste-drawer');
+        if (drawer) drawer.classList.remove('is-open');
+
+        if (truncated > 0) {
+            showWarning('تنبيه لطيف: تم إدراج الأسماء حتى الحد الأقصى (' + maxAllowed + ' صفاً) وتجاوزت القائمة الحد بـ ' + truncated + ' اسماً.');
+        } else {
+            showWarning('');
+        }
+        updateStatsNow();
+        scheduleDraftSave();
+    }
+
+    async function exportPortraitPdf() {
+        const paper = document.getElementById('gm-paper-root');
+        if (!paper) return;
+        if (typeof html2pdf !== 'function') {
+            alert('تعذر تحميل محرك PDF حالياً. سيتم فتح طباعة المتصفح A4.');
+            window.print();
+            return;
+        }
+
+        const pdfBtn = document.getElementById('gm-btn-pdf');
+        const oldTxt = pdfBtn ? pdfBtn.textContent : '';
+        if (pdfBtn) {
+            pdfBtn.disabled = true;
+            pdfBtn.textContent = 'جاري تجهيز PDF...';
+        }
+
+        try {
+            if (document.fonts && document.fonts.ready) {
+                await Promise.race([
+                    document.fonts.ready,
+                    new Promise(function (resolve) { setTimeout(resolve, 1500); })
+                ]);
+            }
+        } catch (err) {}
+
+        document.body.classList.add('is-exporting-pdf');
+        paper.classList.add('is-exporting-pdf');
+
+        const activeCount = getActiveRowCount();
+        const dynamicScale = activeCount > 50 ? 1.5 : 2;
+        const fileName = 'مذكرة_درجات_' + state.level + '.pdf';
+
+        const opt = {
+            margin: [5, 5, 5, 5],
+            filename: fileName,
+            image: { type: 'jpeg', quality: 0.96 },
+            html2canvas: {
+                scale: dynamicScale,
+                useCORS: true,
+                letterRendering: false,
+                scrollX: 0,
+                scrollY: 0,
+                backgroundColor: '#ffffff',
+                onclone: function (clonedDoc) {
+                    if (clonedDoc.documentElement) {
+                        clonedDoc.documentElement.setAttribute('dir', 'rtl');
+                        clonedDoc.documentElement.style.direction = 'rtl';
+                    }
+                    if (clonedDoc.body) {
+                        clonedDoc.body.style.direction = 'rtl';
+                    }
+                    const clonedPaper = clonedDoc.getElementById('gm-paper-root');
+                    if (clonedPaper) {
+                        clonedPaper.setAttribute('dir', 'rtl');
+                        clonedPaper.style.setProperty('direction', 'rtl', 'important');
+                        clonedPaper.style.setProperty('letter-spacing', '0px', 'important');
+                        clonedPaper.style.setProperty('word-spacing', 'normal', 'important');
+                        clonedPaper.style.setProperty('font-variant-ligatures', 'normal', 'important');
+                        clonedPaper.style.setProperty('font-feature-settings', '"liga" 1, "kern" 1', 'important');
+                        clonedPaper.querySelectorAll('.gm-col-gender, .gm-col-gender-col').forEach(function (g) {
+                            g.parentNode && g.parentNode.removeChild(g);
+                        });
+                        clonedPaper.querySelectorAll('*').forEach(function (node) {
+                            if (!node || !node.style) return;
+                            node.style.setProperty('letter-spacing', '0px', 'important');
+                            node.style.setProperty('word-spacing', 'normal', 'important');
+                            node.style.setProperty('font-variant-ligatures', 'normal', 'important');
+                            node.style.setProperty('font-feature-settings', '"liga" 1, "kern" 1', 'important');
+                            const keepLtr = (
+                                node.id === 'gm-year-input' ||
+                                (node.classList && (
+                                    node.classList.contains('gm-cell-rim') ||
+                                    node.classList.contains('is-fr') ||
+                                    node.classList.contains('gm-cell-total') ||
+                                    node.classList.contains('gm-cell-avg') ||
+                                    node.classList.contains('gm-cell-rank') ||
+                                    node.classList.contains('gm-stats-cell')
+                                ))
+                            );
+                            if (keepLtr) {
+                                node.setAttribute('dir', 'ltr');
+                                node.style.setProperty('direction', 'ltr', 'important');
+                                node.style.setProperty('unicode-bidi', 'isolate', 'important');
+                            }
+                        });
+                    }
+                }
+            },
+            jsPDF: {
+                orientation: 'portrait',
+                unit: 'mm',
+                format: 'a4'
+            },
+            pagebreak: {
+                mode: ['css', 'legacy'],
+                avoid: ['tr', '.gm-footer-block']
+            }
+        };
+
+        const cleanup = function () {
+            document.body.classList.remove('is-exporting-pdf');
+            paper.classList.remove('is-exporting-pdf');
+            if (pdfBtn) {
+                pdfBtn.disabled = false;
+                pdfBtn.textContent = oldTxt;
+            }
+        };
+
+        html2pdf().set(opt).from(paper).save().then(cleanup).catch(function () {
+            cleanup();
+            window.print();
+        });
+    }
+
+    function bindSealFallback() {
+        const img = document.getElementById('gm-seal-img');
+        const fb = document.getElementById('gm-seal-fallback');
+        if (!img) return;
+        const showFb = function () {
+            img.style.display = 'none';
+            if (fb) fb.style.display = 'flex';
+        };
+        img.addEventListener('error', function () {
+            if (img.getAttribute('data-retried') !== '1') {
+                img.setAttribute('data-retried', '1');
+                img.src = 'mauritania-seal.png.jpg';
+            } else {
+                showFb();
+            }
+        });
+        if (img.complete && img.naturalWidth === 0) showFb();
+    }
+
+    function bindEvents() {
+        const toggleBtn = document.getElementById('gm-btn-toggle-tools');
+        const panel = document.getElementById('gm-controls-panel');
+        if (toggleBtn && panel) {
+            toggleBtn.addEventListener('click', function () {
+                const isOpen = panel.classList.toggle('is-open');
+                toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+        }
+
+        // تفويض أحداث واحد على tbody لتحسين الأداء مع 60–150 صفاً
+        const tbody = document.getElementById('gm-tbody');
+        if (tbody) {
+            tbody.addEventListener('input', function (ev) {
+                const target = ev.target;
+                if (!target || !target.getAttribute) return;
+                const col = target.getAttribute('data-col');
+                if (!col) return;
+                const tr = target.closest('tr');
+                if (!tr) return;
+
+                if (col.indexOf('score:') === 0) {
+                    const info = recalcSingleRow(tr, false);
+                    if (info.hasExceed) {
+                        showWarning('تنبيه لطيف: توجد درجات تتجاوز الحد الأقصى للمادة (مظلّلة بإطار أحمر على الشاشة فقط وتُخفى في الطباعة).');
+                    }
+                    scheduleStatsUpdate();
+                } else if (col === 'notes') {
+                    tr.setAttribute('data-notes-manual', '1');
+                    const txt = (target.textContent || '').trim();
+                    target.classList.toggle('is-pass', /ناجح/.test(txt));
+                    target.classList.toggle('is-fail', /راسب/.test(txt));
+                } else if (col === 'name') {
+                    scheduleStatsUpdate();
+                }
+                scheduleDraftSave();
+            });
+
+            tbody.addEventListener('change', function (ev) {
+                const target = ev.target;
+                if (target && target.classList && target.classList.contains('gm-gender-select')) {
+                    scheduleStatsUpdate();
+                    scheduleDraftSave();
+                }
+            });
+        }
+
+        // الترويسة القابلة للتحرير
+        document.querySelectorAll('[data-header]').forEach(function (el) {
+            el.addEventListener('input', function () {
+                const k = el.getAttribute('data-header');
+                state.header[k] = el.textContent || '';
+                scheduleDraftSave();
+            });
+        });
+
+        // تعديل خانات الإحصائيات يدوياً مع حفظ التفضيل اليدوي
+        document.querySelectorAll('[data-stat]').forEach(function (cell) {
+            cell.addEventListener('input', function () {
+                const k = cell.getAttribute('data-stat');
+                const val = (cell.textContent || '').trim();
+                if (val === '') {
+                    delete state.statsManual[k];
+                    state.statsValues[k] = '';
+                } else {
+                    state.statsManual[k] = true;
+                    state.statsValues[k] = cell.textContent || '';
+                }
+                scheduleDraftSave();
+            });
+        });
+
+        const levelSel = document.getElementById('gm-level-select');
+        if (levelSel) {
+            levelSel.addEventListener('change', function () {
+                const current = readCurrentRowsData();
+                state.level = LEVEL_SUBJECTS[levelSel.value] ? levelSel.value : '1AF';
+                renderTable(current);
+                scheduleDraftSave();
+            });
+        }
+
+        const termSel = document.getElementById('gm-term-select');
+        const titleInput = document.getElementById('gm-title-input');
+        const titleEl = document.getElementById('gm-dynamic-title');
+        if (termSel) {
+            termSel.addEventListener('change', function () {
+                state.term = termSel.value;
+                if (termSel.value !== 'custom') {
+                    const nextTitle = buildTitleFromTerm(termSel.value);
+                    state.title = nextTitle;
+                    if (titleInput) titleInput.value = nextTitle;
+                    if (titleEl) titleEl.textContent = nextTitle;
+                } else if (titleInput) {
+                    titleInput.focus();
+                }
+                scheduleDraftSave();
+            });
+        }
+        if (titleInput && titleEl) {
+            titleInput.addEventListener('input', function () {
+                state.title = titleInput.value;
+                titleEl.textContent = titleInput.value || 'مذكرة رفع درجات امتحان الفصل';
+                scheduleDraftSave();
+            });
+        }
+
+        // قاعدة النجاح في المذكرة (مستقلة داخل nour_prim_memo_draft)
+        const ruleSel = document.getElementById('gm-pass-rule-select');
+        const thInput = document.getElementById('gm-pass-threshold-input');
+        if (ruleSel) {
+            ruleSel.addEventListener('change', function () {
+                state.passRule = ALLOWED_RULES.indexOf(ruleSel.value) !== -1 ? ruleSel.value : 'manual';
+                delete state.statsManual.pass;
+                delete state.statsManual.passGirls;
+                delete state.statsManual.passRate;
+                updateStatusUI();
+                recalcAllRows(true);
+                scheduleDraftSave();
+            });
+        }
+        if (thInput) {
+            thInput.addEventListener('input', function () {
+                const parsed = parseThreshold(thInput.value);
+                if (parsed !== null) {
+                    thInput.classList.remove('is-invalid');
+                    state.passThreshold = parsed;
+                    delete state.statsManual.pass;
+                    delete state.statsManual.passGirls;
+                    delete state.statsManual.passRate;
+                    updateStatusUI();
+                    recalcAllRows(true);
+                    scheduleDraftSave();
+                } else {
+                    thInput.classList.add('is-invalid');
+                }
+            });
+            thInput.addEventListener('blur', function () {
+                const parsed = parseThreshold(thInput.value);
+                if (parsed !== null) {
+                    thInput.classList.remove('is-invalid');
+                    thInput.value = formatClean(parsed);
+                    state.passThreshold = parsed;
+                } else {
+                    thInput.value = formatClean(state.passThreshold);
+                    thInput.classList.remove('is-invalid');
+                }
+                updateStatusUI();
+            });
+        }
+        document.querySelectorAll('[data-gm-th]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const parsed = parseThreshold(btn.getAttribute('data-gm-th'));
+                if (parsed === null) return;
+                state.passThreshold = parsed;
+                state.passRule = 'threshold';
+                delete state.statsManual.pass;
+                delete state.statsManual.passGirls;
+                delete state.statsManual.passRate;
+                if (thInput) {
+                    thInput.classList.remove('is-invalid');
+                    thInput.value = formatClean(parsed);
+                }
+                updateStatusUI();
+                recalcAllRows(true);
+                scheduleDraftSave();
+            });
+        });
+
+        const applyBtn = document.getElementById('gm-btn-apply-count');
+        const countInput = document.getElementById('gm-row-count-input');
+        if (applyBtn && countInput) {
+            applyBtn.addEventListener('click', function () { applyRowCount(countInput.value, false); });
+            countInput.addEventListener('keydown', function (ev) {
+                if (ev.key === 'Enter') {
+                    ev.preventDefault();
+                    applyRowCount(countInput.value, false);
+                }
+            });
+        }
+
+        document.querySelectorAll('[data-quick-rows]').forEach(function (btn) {
+            btn.addEventListener('click', function () { applyRowCount(btn.getAttribute('data-quick-rows'), false); });
+        });
+
+        const add1Btn = document.getElementById('gm-btn-add-1');
+        if (add1Btn) add1Btn.addEventListener('click', function () { applyRowCount(getActiveRowCount() + 1, false); });
+        const add10Btn = document.getElementById('gm-btn-add-10');
+        if (add10Btn) add10Btn.addEventListener('click', function () { applyRowCount(getActiveRowCount() + 10, false); });
+        const del1Btn = document.getElementById('gm-btn-del-1');
+        if (del1Btn) del1Btn.addEventListener('click', function () {
+            if (getActiveRowCount() <= 1) return;
+            applyRowCount(getActiveRowCount() - 1, false);
+        });
+
+        const contBtn = document.getElementById('gm-btn-toggle-cont');
+        if (contBtn) {
+            contBtn.addEventListener('click', function () {
+                const current = readCurrentRowsData();
+                if (!state.isContinuation) state.savedRows = current;
+                state.isContinuation = !state.isContinuation;
+                renderTable(state.isContinuation ? [] : state.savedRows);
+                scheduleDraftSave();
+            });
+        }
+
+        const ranksBtn = document.getElementById('gm-btn-calc-ranks');
+        if (ranksBtn) ranksBtn.addEventListener('click', calculateRanks);
+
+        const pasteToggleBtn = document.getElementById('gm-btn-toggle-paste');
+        const pasteDrawer = document.getElementById('gm-paste-drawer');
+        const pasteApplyBtn = document.getElementById('gm-btn-paste-apply');
+        const pasteCloseBtn = document.getElementById('gm-btn-paste-close');
+        if (pasteToggleBtn && pasteDrawer) {
+            pasteToggleBtn.addEventListener('click', function () {
+                pasteDrawer.classList.toggle('is-open');
+            });
+        }
+        if (pasteCloseBtn && pasteDrawer) {
+            pasteCloseBtn.addEventListener('click', function () {
+                pasteDrawer.classList.remove('is-open');
+            });
+        }
+        if (pasteApplyBtn) pasteApplyBtn.addEventListener('click', applyBulkPaste);
+
+        const printBtn = document.getElementById('gm-btn-print');
+        if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+
+        const pdfBtn = document.getElementById('gm-btn-pdf');
+        if (pdfBtn) pdfBtn.addEventListener('click', exportPortraitPdf);
+
+        const clearBtn = document.getElementById('gm-btn-clear');
+        if (clearBtn) {
+            clearBtn.addEventListener('click', function () {
+                if (!confirm('هل تريد تفريغ بيانات التلاميذ والإحصائيات فقط مع الإبقاء على بيانات المدرسة والمستوى والفصل وعتبة النجاح؟')) return;
+                state.savedRows = [];
+                state.statsManual = {};
+                state.statsValues = { reg: '', regGirls: '', part: '', partGirls: '', pass: '', passGirls: '', passRate: '' };
+                document.querySelectorAll('#gm-tbody [contenteditable="true"], [data-stat]').forEach(function (el) {
+                    el.textContent = '';
+                    el.classList.remove('is-invalid', 'is-pass', 'is-fail');
+                });
+                document.querySelectorAll('#gm-tbody .gm-gender-select').forEach(function (s) { s.value = ''; });
+                document.querySelectorAll('#gm-tbody tr').forEach(function (tr) { tr.removeAttribute('data-notes-manual'); });
+                showWarning('');
+                saveDraftNow();
+            });
+        }
+    }
+
+    loadDraft();
+    syncHeaderFromState();
+    bindSealFallback();
+    bindEvents();
+    renderTable(state.savedRows);
+})();
+<\/script>
+</body>
+</html>`);
+            editWindow.document.close();
+        }
+
         // توليد استمارات حقيبة المدرس
         function generateAndPrintDoc(docId, docTitle) {
             if (docId === 's_grades_landscape') {
@@ -9971,6 +12115,10 @@
             }
             if (docId === 'p_bulletin') {
                 openPrimaryOfficialBulletinSheet(docTitle);
+                return;
+            }
+            if (docId === 'p_grades_memo') {
+                openPrimaryGradesMemoSheet(docTitle);
                 return;
             }
             const editWindow = window.open('', '_blank');
