@@ -12139,24 +12139,24 @@
         tmpCtx.fillStyle = '#000000';
 
         const fontFamily = isFr ? "Arial, 'Tajawal', sans-serif" : "'Tajawal', Arial, sans-serif";
-        let fontSize = w < 29 ? 9.5 : (isFr ? 10 : 10.5);
+        let fontSize = w <= 28 ? 8.5 : (w <= 32 ? 9.5 : (isFr ? 10 : 10.5));
         tmpCtx.font = '800 ' + fontSize + 'px ' + fontFamily;
 
         const maxLineWidth = Math.max(40, labelAreaH - 8);
         let lines = wrapHeaderLines(tmpCtx, label, maxLineWidth);
         if (lines.length === 2) {
             const maxMeasured = Math.max(tmpCtx.measureText(lines[0]).width, tmpCtx.measureText(lines[1]).width);
-            if (maxMeasured > maxLineWidth) {
-                fontSize = Math.max(8, fontSize - 1);
+            if (maxMeasured > maxLineWidth || (fontSize * 2.25 > w - 3)) {
+                fontSize = Math.max(7.5, Math.min(fontSize - 0.8, (w - 4) / 2.4));
                 tmpCtx.font = '800 ' + fontSize + 'px ' + fontFamily;
                 lines = wrapHeaderLines(tmpCtx, label, maxLineWidth);
             }
         } else if (lines.length === 1 && tmpCtx.measureText(lines[0]).width > maxLineWidth) {
-            fontSize = Math.max(8, fontSize - 1);
+            fontSize = Math.max(7.5, fontSize - 1);
             tmpCtx.font = '800 ' + fontSize + 'px ' + fontFamily;
         }
 
-        const lineStep = Math.min(fontSize * 1.28, (w - 4) / Math.max(1, lines.length));
+        const lineStep = Math.min(fontSize * 1.26, (w - 4) / Math.max(1, lines.length));
         const startY = (w / 2) - ((lines.length - 1) * lineStep) / 2;
         lines.forEach(function (line, idx) {
             tmpCtx.fillText(line, labelAreaH / 2, startY + idx * lineStep);
@@ -12314,18 +12314,20 @@
                     x: 0,
                     y: 0,
                     width: captureWidth,
-                    windowWidth: Math.max(captureWidth + 16, 800),
+                    windowWidth: captureWidth,
                     backgroundColor: '#ffffff',
                     onclone: function (clonedDoc) {
                         if (clonedDoc.documentElement) {
                             clonedDoc.documentElement.setAttribute('dir', 'rtl');
                             clonedDoc.documentElement.style.direction = 'rtl';
+                            clonedDoc.documentElement.style.width = captureWidth + 'px';
                             clonedDoc.documentElement.style.margin = '0';
                             clonedDoc.documentElement.style.padding = '0';
                             clonedDoc.documentElement.style.overflow = 'visible';
                         }
                         if (clonedDoc.body) {
                             clonedDoc.body.style.direction = 'rtl';
+                            clonedDoc.body.style.width = captureWidth + 'px';
                             clonedDoc.body.style.margin = '0';
                             clonedDoc.body.style.padding = '0';
                             clonedDoc.body.style.overflow = 'visible';
