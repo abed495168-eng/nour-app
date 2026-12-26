@@ -10753,19 +10753,53 @@
             margin: 0 !important;
             padding: 0 !important;
         }
+        /* صور رؤوس الأعمدة العمودية عالية الدقة أثناء تصدير PDF فقط */
+        .memo-pdf-hdr-img {
+            display: none;
+            border: 0;
+            padding: 0;
+            margin: 0 auto;
+        }
+        body.is-exporting-pdf {
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            background: #ffffff !important;
+        }
+        body.is-exporting-pdf .gm-page-shell {
+            padding: 0 !important;
+            margin: 0 !important;
+            width: 198mm !important;
+            max-width: 198mm !important;
+            overflow: visible !important;
+        }
         body.is-exporting-pdf .gm-paper-scroll {
             overflow: visible !important;
             padding: 0 !important;
+            margin: 0 !important;
+            width: 198mm !important;
+            max-width: 198mm !important;
         }
         body.is-exporting-pdf .gm-paper,
         .gm-paper.is-exporting-pdf {
-            width: 200mm !important;
+            width: 198mm !important;
+            max-width: 198mm !important;
+            min-width: 0 !important;
             min-height: auto !important;
             margin: 0 !important;
             padding: 0 !important;
+            box-sizing: border-box !important;
+            overflow: visible !important;
             box-shadow: none !important;
             border-radius: 0 !important;
             background: #ffffff !important;
+        }
+        body.is-exporting-pdf .gm-table,
+        .gm-paper.is-exporting-pdf .gm-table {
+            width: 100% !important;
+            max-width: 100% !important;
+            table-layout: fixed !important;
+            margin: 0 !important;
         }
         body.is-exporting-pdf .gm-col-gender,
         body.is-exporting-pdf .gm-col-gender-col,
@@ -10777,6 +10811,26 @@
         body.is-exporting-pdf .gm-table thead th,
         .gm-paper.is-exporting-pdf .gm-table thead th {
             height: 32mm !important;
+            box-sizing: border-box !important;
+        }
+        body.is-exporting-pdf .gm-th-vertical,
+        .gm-paper.is-exporting-pdf .gm-th-vertical {
+            padding: 0 !important;
+            vertical-align: middle !important;
+            background: #f1f5f9 !important;
+            overflow: hidden !important;
+        }
+        body.is-exporting-pdf .gm-th-vertical.has-pdf-hdr-img .gm-th-rot,
+        .gm-paper.is-exporting-pdf .gm-th-vertical.has-pdf-hdr-img .gm-th-rot {
+            display: none !important;
+        }
+        body.is-exporting-pdf .gm-th-vertical.has-pdf-hdr-img .memo-pdf-hdr-img,
+        .gm-paper.is-exporting-pdf .gm-th-vertical.has-pdf-hdr-img .memo-pdf-hdr-img {
+            display: block !important;
+            width: 100% !important;
+            height: 100% !important;
+            max-width: 100% !important;
+            object-fit: fill !important;
         }
         body.is-exporting-pdf .gm-th-rot,
         .gm-paper.is-exporting-pdf .gm-th-rot {
@@ -11835,11 +11889,11 @@
         headHtml += '<th class="gm-th-horizontal">الرقم المدرسي<br><span dir="ltr" style="font-size:7pt;font-family:Arial,sans-serif;">Code RIM</span></th>';
         subjects.forEach(function (sub) {
             const cls = sub.fr ? ' class="is-fr"' : '';
-            headHtml += '<th class="gm-th-vertical"><div class="gm-th-rot"><span' + cls + '>' + escapeHtml(sub.label) + ' (' + sub.max + ')</span></div></th>';
+            headHtml += '<th class="gm-th-vertical" data-gm-label="' + escapeHtml(sub.label) + '" data-gm-max="' + escapeHtml(String(sub.max)) + '" data-gm-fr="' + (sub.fr ? '1' : '0') + '"><div class="gm-th-rot"><span' + cls + '>' + escapeHtml(sub.label) + ' (' + sub.max + ')</span></div></th>';
         });
-        headHtml += '<th class="gm-th-vertical"><div class="gm-th-rot"><span>المجموع (200)</span></div></th>';
-        headHtml += '<th class="gm-th-vertical"><div class="gm-th-rot"><span>المعدل (20)</span></div></th>';
-        headHtml += '<th class="gm-th-vertical"><div class="gm-th-rot"><span>الرتبة</span></div></th>';
+        headHtml += '<th class="gm-th-vertical" data-gm-label="المجموع" data-gm-max="200" data-gm-fr="0"><div class="gm-th-rot"><span>المجموع (200)</span></div></th>';
+        headHtml += '<th class="gm-th-vertical" data-gm-label="المعدل" data-gm-max="20" data-gm-fr="0"><div class="gm-th-rot"><span>المعدل (20)</span></div></th>';
+        headHtml += '<th class="gm-th-vertical" data-gm-label="الرتبة" data-gm-max="" data-gm-fr="0"><div class="gm-th-rot"><span>الرتبة</span></div></th>';
         headHtml += '<th class="gm-th-horizontal">الملاحظات</th>';
         headHtml += '</tr>';
         thead.innerHTML = headHtml;
@@ -12040,8 +12094,161 @@
         scheduleDraftSave();
     }
 
+    function wrapHeaderLines(ctx, text, maxWidth) {
+        const clean = String(text || '').trim();
+        if (!clean) return [];
+        if (ctx.measureText(clean).width <= maxWidth) return [clean];
+        const words = clean.split(/\s+/);
+        if (words.length <= 1) return [clean];
+        // اختيار نقطة تقسيم متوازنة لسطرين دون قصّ الكلمات
+        let bestSplit = 1;
+        let bestDiff = Infinity;
+        for (let i = 1; i < words.length; i++) {
+            const l1 = words.slice(0, i).join(' ');
+            const l2 = words.slice(i).join(' ');
+            const w1 = ctx.measureText(l1).width;
+            const w2 = ctx.measureText(l2).width;
+            const penalty = (w1 > maxWidth || w2 > maxWidth) ? 10000 : 0;
+            const diff = Math.abs(w1 - w2) + penalty;
+            if (diff < bestDiff) {
+                bestDiff = diff;
+                bestSplit = i;
+            }
+        }
+        return [words.slice(0, bestSplit).join(' '), words.slice(bestSplit).join(' ')];
+    }
+
+    function renderVerticalHeaderDataUrl(label, maxText, isFr, w, h) {
+        const dpr = 3;
+        const hasMax = String(maxText || '').trim() !== '';
+        const badgeH = hasMax ? Math.min(18, Math.max(15, Math.round(h * 0.14))) : 0;
+        const labelAreaH = Math.max(60, h - badgeH);
+
+        // 1) كانفاس أفقي مؤقت لتشكيل الحروف العربية متّصلة تماماً عبر المتصفح
+        const tmpCanvas = document.createElement('canvas');
+        tmpCanvas.width = Math.round(labelAreaH * dpr);
+        tmpCanvas.height = Math.round(w * dpr);
+        const tmpCtx = tmpCanvas.getContext('2d');
+        if (!tmpCtx) return '';
+
+        tmpCtx.scale(dpr, dpr);
+        tmpCtx.clearRect(0, 0, labelAreaH, w);
+        tmpCtx.direction = isFr ? 'ltr' : 'rtl';
+        tmpCtx.textAlign = 'center';
+        tmpCtx.textBaseline = 'middle';
+        tmpCtx.fillStyle = '#000000';
+
+        const fontFamily = isFr ? "Arial, 'Tajawal', sans-serif" : "'Tajawal', Arial, sans-serif";
+        let fontSize = w < 29 ? 9.5 : (isFr ? 10 : 10.5);
+        tmpCtx.font = '800 ' + fontSize + 'px ' + fontFamily;
+
+        const maxLineWidth = Math.max(40, labelAreaH - 8);
+        let lines = wrapHeaderLines(tmpCtx, label, maxLineWidth);
+        if (lines.length === 2) {
+            const maxMeasured = Math.max(tmpCtx.measureText(lines[0]).width, tmpCtx.measureText(lines[1]).width);
+            if (maxMeasured > maxLineWidth) {
+                fontSize = Math.max(8, fontSize - 1);
+                tmpCtx.font = '800 ' + fontSize + 'px ' + fontFamily;
+                lines = wrapHeaderLines(tmpCtx, label, maxLineWidth);
+            }
+        } else if (lines.length === 1 && tmpCtx.measureText(lines[0]).width > maxLineWidth) {
+            fontSize = Math.max(8, fontSize - 1);
+            tmpCtx.font = '800 ' + fontSize + 'px ' + fontFamily;
+        }
+
+        const lineStep = Math.min(fontSize * 1.28, (w - 4) / Math.max(1, lines.length));
+        const startY = (w / 2) - ((lines.length - 1) * lineStep) / 2;
+        lines.forEach(function (line, idx) {
+            tmpCtx.fillText(line, labelAreaH / 2, startY + idx * lineStep);
+        });
+
+        // 2) كانفاس الهدف بأبعاد الخلية مع تدوير النص -90deg ورسم الوزن أفقياً باتجاه LTR أسفله
+        const targetCanvas = document.createElement('canvas');
+        targetCanvas.width = Math.round(w * dpr);
+        targetCanvas.height = Math.round(h * dpr);
+        const tCtx = targetCanvas.getContext('2d');
+        if (!tCtx) return '';
+
+        tCtx.scale(dpr, dpr);
+        tCtx.fillStyle = '#f1f5f9';
+        tCtx.fillRect(0, 0, w, h);
+
+        tCtx.save();
+        tCtx.translate(w / 2, labelAreaH / 2);
+        tCtx.rotate(-Math.PI / 2);
+        tCtx.drawImage(tmpCanvas, -labelAreaH / 2, -w / 2, labelAreaH, w);
+        tCtx.restore();
+
+        if (hasMax) {
+            tCtx.strokeStyle = '#64748b';
+            tCtx.lineWidth = 0.75;
+            tCtx.beginPath();
+            tCtx.moveTo(0, labelAreaH + 0.5);
+            tCtx.lineTo(w, labelAreaH + 0.5);
+            tCtx.stroke();
+
+            const badgeFontSize = w < 28 ? 8 : (String(maxText).length >= 3 ? 8.5 : 9.5);
+            tCtx.direction = 'ltr';
+            tCtx.textAlign = 'center';
+            tCtx.textBaseline = 'middle';
+            tCtx.fillStyle = '#000000';
+            tCtx.font = '800 ' + badgeFontSize + 'px Arial, sans-serif';
+            tCtx.fillText(String(maxText), w / 2, labelAreaH + (badgeH / 2) + 0.5);
+        }
+
+        return targetCanvas.toDataURL('image/png');
+    }
+
+    async function buildVerticalHeaderImages(paper) {
+        const headers = Array.from(paper.querySelectorAll('#gm-thead th.gm-th-vertical'));
+        const created = [];
+        for (let i = 0; i < headers.length; i++) {
+            const th = headers[i];
+            const rect = th.getBoundingClientRect();
+            const w = Math.max(20, Math.round(rect.width));
+            const h = Math.max(100, Math.round(rect.height));
+
+            let label = th.getAttribute('data-gm-label') || '';
+            let maxText = th.getAttribute('data-gm-max');
+            const isFr = th.getAttribute('data-gm-fr') === '1';
+
+            if (!label) {
+                const span = th.querySelector('.gm-th-rot span');
+                const rawText = span ? (span.textContent || '').trim() : '';
+                const m = rawText.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+                if (m) {
+                    label = m[1].trim();
+                    maxText = m[2].trim();
+                } else {
+                    label = rawText;
+                    maxText = '';
+                }
+            }
+            if (maxText == null) maxText = '';
+
+            const dataUrl = renderVerticalHeaderDataUrl(label, maxText, isFr, w, h);
+            if (!dataUrl) continue;
+
+            const img = document.createElement('img');
+            img.className = 'memo-pdf-hdr-img';
+            img.width = w;
+            img.height = h;
+            img.alt = maxText ? (label + ' (' + maxText + ')') : label;
+            img.src = dataUrl;
+            th.appendChild(img);
+            th.classList.add('has-pdf-hdr-img');
+            created.push(img);
+
+            try {
+                if (img.decode) await img.decode();
+            } catch (err) {}
+        }
+        return created;
+    }
+
     async function exportPortraitPdf() {
         const paper = document.getElementById('gm-paper-root');
+        const scrollWrap = document.querySelector('.gm-paper-scroll');
         if (!paper) return;
         if (typeof html2pdf !== 'function') {
             alert('تعذر تحميل محرك PDF حالياً. سيتم فتح طباعة المتصفح A4.');
@@ -12051,10 +12258,27 @@
 
         const pdfBtn = document.getElementById('gm-btn-pdf');
         const oldTxt = pdfBtn ? pdfBtn.textContent : '';
+        const prevScrollLeft = scrollWrap ? scrollWrap.scrollLeft : 0;
         if (pdfBtn) {
             pdfBtn.disabled = true;
             pdfBtn.textContent = 'جاري تجهيز PDF...';
         }
+
+        const cleanup = function () {
+            paper.querySelectorAll('.memo-pdf-hdr-img').forEach(function (img) {
+                if (img && img.parentNode) img.parentNode.removeChild(img);
+            });
+            paper.querySelectorAll('th.has-pdf-hdr-img').forEach(function (th) {
+                th.classList.remove('has-pdf-hdr-img');
+            });
+            document.body.classList.remove('is-exporting-pdf');
+            paper.classList.remove('is-exporting-pdf');
+            if (scrollWrap) scrollWrap.scrollLeft = prevScrollLeft;
+            if (pdfBtn) {
+                pdfBtn.disabled = false;
+                pdfBtn.textContent = oldTxt;
+            }
+        };
 
         try {
             if (document.fonts && document.fonts.ready) {
@@ -12063,95 +12287,130 @@
                     new Promise(function (resolve) { setTimeout(resolve, 1500); })
                 ]);
             }
-        } catch (err) {}
 
-        document.body.classList.add('is-exporting-pdf');
-        paper.classList.add('is-exporting-pdf');
+            if (scrollWrap) scrollWrap.scrollLeft = 0;
+            document.body.classList.add('is-exporting-pdf');
+            paper.classList.add('is-exporting-pdf');
+            // فرض إعادة حساب التخطيط بعرض A4 صافي (198mm) بدون عمود الجنس قبل قياس الرؤوس
+            void paper.offsetWidth;
 
-        const activeCount = getActiveRowCount();
-        const dynamicScale = activeCount > 50 ? 1.5 : 2;
-        const fileName = 'مذكرة_درجات_' + state.level + '.pdf';
+            await buildVerticalHeaderImages(paper);
 
-        const opt = {
-            margin: [5, 5, 5, 5],
-            filename: fileName,
-            image: { type: 'jpeg', quality: 0.96 },
-            html2canvas: {
-                scale: dynamicScale,
-                useCORS: true,
-                letterRendering: false,
-                scrollX: 0,
-                scrollY: 0,
-                backgroundColor: '#ffffff',
-                onclone: function (clonedDoc) {
-                    if (clonedDoc.documentElement) {
-                        clonedDoc.documentElement.setAttribute('dir', 'rtl');
-                        clonedDoc.documentElement.style.direction = 'rtl';
+            const activeCount = getActiveRowCount();
+            const dynamicScale = activeCount > 50 ? 1.5 : 2;
+            const captureWidth = Math.ceil(Math.max(paper.getBoundingClientRect().width, paper.scrollWidth));
+            const fileName = 'مذكرة_درجات_' + state.level + '.pdf';
+
+            const opt = {
+                margin: [5, 5, 5, 5],
+                filename: fileName,
+                image: { type: 'jpeg', quality: 0.96 },
+                html2canvas: {
+                    scale: dynamicScale,
+                    useCORS: true,
+                    letterRendering: false,
+                    scrollX: 0,
+                    scrollY: 0,
+                    x: 0,
+                    y: 0,
+                    width: captureWidth,
+                    windowWidth: Math.max(captureWidth + 16, 800),
+                    backgroundColor: '#ffffff',
+                    onclone: function (clonedDoc) {
+                        if (clonedDoc.documentElement) {
+                            clonedDoc.documentElement.setAttribute('dir', 'rtl');
+                            clonedDoc.documentElement.style.direction = 'rtl';
+                            clonedDoc.documentElement.style.margin = '0';
+                            clonedDoc.documentElement.style.padding = '0';
+                            clonedDoc.documentElement.style.overflow = 'visible';
+                        }
+                        if (clonedDoc.body) {
+                            clonedDoc.body.style.direction = 'rtl';
+                            clonedDoc.body.style.margin = '0';
+                            clonedDoc.body.style.padding = '0';
+                            clonedDoc.body.style.overflow = 'visible';
+                        }
+                        const clonedShell = clonedDoc.querySelector('.gm-page-shell');
+                        if (clonedShell) {
+                            clonedShell.style.setProperty('padding', '0', 'important');
+                            clonedShell.style.setProperty('margin', '0', 'important');
+                            clonedShell.style.setProperty('width', '198mm', 'important');
+                            clonedShell.style.setProperty('max-width', '198mm', 'important');
+                            clonedShell.style.setProperty('overflow', 'visible', 'important');
+                        }
+                        const clonedScroll = clonedDoc.querySelector('.gm-paper-scroll');
+                        if (clonedScroll) {
+                            clonedScroll.style.setProperty('overflow', 'visible', 'important');
+                            clonedScroll.style.setProperty('padding', '0', 'important');
+                            clonedScroll.style.setProperty('margin', '0', 'important');
+                            clonedScroll.style.setProperty('width', '198mm', 'important');
+                            clonedScroll.style.setProperty('max-width', '198mm', 'important');
+                            clonedScroll.scrollLeft = 0;
+                        }
+                        const clonedPaper = clonedDoc.getElementById('gm-paper-root');
+                        if (clonedPaper) {
+                            clonedPaper.setAttribute('dir', 'rtl');
+                            clonedPaper.style.setProperty('direction', 'rtl', 'important');
+                            clonedPaper.style.setProperty('width', '198mm', 'important');
+                            clonedPaper.style.setProperty('max-width', '198mm', 'important');
+                            clonedPaper.style.setProperty('min-width', '0', 'important');
+                            clonedPaper.style.setProperty('box-sizing', 'border-box', 'important');
+                            clonedPaper.style.setProperty('margin', '0', 'important');
+                            clonedPaper.style.setProperty('padding', '0', 'important');
+                            clonedPaper.style.setProperty('overflow', 'visible', 'important');
+                            clonedPaper.style.setProperty('letter-spacing', '0px', 'important');
+                            clonedPaper.style.setProperty('word-spacing', 'normal', 'important');
+                            clonedPaper.style.setProperty('font-variant-ligatures', 'normal', 'important');
+                            clonedPaper.style.setProperty('font-feature-settings', '"liga" 1, "kern" 1', 'important');
+                            clonedPaper.querySelectorAll('.gm-col-gender, .gm-col-gender-col, .gm-quick-row-bar, .gm-bottom-row-bar, .gm-toast').forEach(function (g) {
+                                g.parentNode && g.parentNode.removeChild(g);
+                            });
+                            clonedPaper.querySelectorAll('*').forEach(function (node) {
+                                if (!node || !node.style) return;
+                                if (node.classList && node.classList.contains('memo-pdf-hdr-img')) return;
+                                node.style.setProperty('letter-spacing', '0px', 'important');
+                                node.style.setProperty('word-spacing', 'normal', 'important');
+                                node.style.setProperty('font-variant-ligatures', 'normal', 'important');
+                                node.style.setProperty('font-feature-settings', '"liga" 1, "kern" 1', 'important');
+                                const keepLtr = (
+                                    node.id === 'gm-year-input' ||
+                                    (node.classList && (
+                                        node.classList.contains('gm-cell-rim') ||
+                                        node.classList.contains('is-fr') ||
+                                        node.classList.contains('gm-cell-total') ||
+                                        node.classList.contains('gm-cell-avg') ||
+                                        node.classList.contains('gm-cell-rank') ||
+                                        node.classList.contains('gm-stats-cell')
+                                    ))
+                                );
+                                if (keepLtr) {
+                                    node.setAttribute('dir', 'ltr');
+                                    node.style.setProperty('direction', 'ltr', 'important');
+                                    node.style.setProperty('unicode-bidi', 'isolate', 'important');
+                                }
+                            });
+                        }
                     }
-                    if (clonedDoc.body) {
-                        clonedDoc.body.style.direction = 'rtl';
-                    }
-                    const clonedPaper = clonedDoc.getElementById('gm-paper-root');
-                    if (clonedPaper) {
-                        clonedPaper.setAttribute('dir', 'rtl');
-                        clonedPaper.style.setProperty('direction', 'rtl', 'important');
-                        clonedPaper.style.setProperty('letter-spacing', '0px', 'important');
-                        clonedPaper.style.setProperty('word-spacing', 'normal', 'important');
-                        clonedPaper.style.setProperty('font-variant-ligatures', 'normal', 'important');
-                        clonedPaper.style.setProperty('font-feature-settings', '"liga" 1, "kern" 1', 'important');
-                        clonedPaper.querySelectorAll('.gm-col-gender, .gm-col-gender-col, .gm-quick-row-bar, .gm-bottom-row-bar, .gm-toast').forEach(function (g) {
-                            g.parentNode && g.parentNode.removeChild(g);
-                        });
-                        clonedPaper.querySelectorAll('*').forEach(function (node) {
-                            if (!node || !node.style) return;
-                            node.style.setProperty('letter-spacing', '0px', 'important');
-                            node.style.setProperty('word-spacing', 'normal', 'important');
-                            node.style.setProperty('font-variant-ligatures', 'normal', 'important');
-                            node.style.setProperty('font-feature-settings', '"liga" 1, "kern" 1', 'important');
-                            const keepLtr = (
-                                node.id === 'gm-year-input' ||
-                                (node.classList && (
-                                    node.classList.contains('gm-cell-rim') ||
-                                    node.classList.contains('is-fr') ||
-                                    node.classList.contains('gm-cell-total') ||
-                                    node.classList.contains('gm-cell-avg') ||
-                                    node.classList.contains('gm-cell-rank') ||
-                                    node.classList.contains('gm-stats-cell')
-                                ))
-                            );
-                            if (keepLtr) {
-                                node.setAttribute('dir', 'ltr');
-                                node.style.setProperty('direction', 'ltr', 'important');
-                                node.style.setProperty('unicode-bidi', 'isolate', 'important');
-                            }
-                        });
-                    }
+                },
+                jsPDF: {
+                    orientation: 'portrait',
+                    unit: 'mm',
+                    format: 'a4'
+                },
+                pagebreak: {
+                    mode: ['css', 'legacy'],
+                    avoid: ['tr', '.gm-footer-block']
                 }
-            },
-            jsPDF: {
-                orientation: 'portrait',
-                unit: 'mm',
-                format: 'a4'
-            },
-            pagebreak: {
-                mode: ['css', 'legacy'],
-                avoid: ['tr', '.gm-footer-block']
-            }
-        };
+            };
 
-        const cleanup = function () {
-            document.body.classList.remove('is-exporting-pdf');
-            paper.classList.remove('is-exporting-pdf');
-            if (pdfBtn) {
-                pdfBtn.disabled = false;
-                pdfBtn.textContent = oldTxt;
-            }
-        };
-
-        html2pdf().set(opt).from(paper).save().then(cleanup).catch(function () {
+            await html2pdf().set(opt).from(paper).save();
+        } catch (err) {
             cleanup();
             window.print();
-        });
+            return;
+        } finally {
+            cleanup();
+        }
     }
 
     function bindSealFallback() {
