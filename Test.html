@@ -7760,10 +7760,2217 @@
             editWindow.document.close();
         }
 
+        // نموذج الكشوف الرسمية الثنائية اللغة للتعليم الابتدائي (A4 عمودي - كشفان في كل صفحة)
+        function openPrimaryOfficialBulletinSheet(docTitle) {
+            const editWindow = window.open('', '_blank');
+            if (!editWindow) {
+                alert('يرجى السماح بفتح النوافذ المنبثقة لفتح كشف التعليم الابتدائي.');
+                return;
+            }
+
+            const baseHref = (typeof getPrintBaseHref === 'function') ? getPrintBaseHref() : '';
+            const sealUrl = (typeof getMauritaniaSealUrl === 'function') ? getMauritaniaSealUrl() : 'mauritania-seal.png.jpg';
+            const safeTitle = String(docTitle || 'الكشوف الرسمية للتعليم الابتدائي (A4 عمودي)')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+            const safeSealUrl = String(sealUrl).replace(/"/g, '&quot;');
+            const safeBaseHref = String(baseHref).replace(/"/g, '&quot;');
+
+            editWindow.document.open();
+            editWindow.document.write(`<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    ${safeBaseHref ? `<base href="${safeBaseHref}">` : ''}
+    <title>${safeTitle}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"><\/script>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: #e5e7eb;
+            color: #000000;
+            font-family: 'Tajawal', Arial, sans-serif;
+            direction: rtl;
+            overflow-x: clip;
+        }
+        .pb-page-shell {
+            padding: 12px;
+        }
+
+        /* شريط التحكم الذكي أعلى الورقة (مخفي تماماً في الطباعة وPDF) */
+        .pb-toolbar {
+            max-width: 210mm;
+            margin: 0 auto 10px;
+            background: #111827;
+            color: #ffffff;
+            border-radius: 10px;
+            padding: 10px 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .pb-toolbar-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 7px;
+        }
+        .pb-toolbar-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+        .pb-toolbar-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+        .pb-save-badge {
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #e5e7eb;
+        }
+        .pb-ctrl-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #f3f4f6;
+            white-space: nowrap;
+        }
+        .pb-ctrl-select,
+        .pb-ctrl-input {
+            font-family: 'Tajawal', Arial, sans-serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #000000;
+            background: #ffffff;
+            border: 1px solid #9ca3af;
+            border-radius: 6px;
+            padding: 4px 7px;
+            outline: none;
+        }
+        .pb-ctrl-input:focus,
+        .pb-ctrl-select:focus {
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.28);
+        }
+        .pb-shared-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 6px;
+            padding-top: 6px;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+        }
+        .pb-shared-field {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .pb-shared-field label {
+            font-size: 10px;
+            font-weight: 700;
+            color: #d1d5db;
+        }
+        .pb-shared-field input {
+            width: 100%;
+            font-family: 'Tajawal', Arial, sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 6px;
+            border-radius: 5px;
+            border: 1px solid #6b7280;
+            background: #ffffff;
+            color: #000000;
+            outline: none;
+        }
+        .pb-shared-field input[dir="ltr"] {
+            text-align: center;
+            unicode-bidi: isolate;
+        }
+        .pb-btn {
+            border: none;
+            border-radius: 6px;
+            padding: 5px 10px;
+            font-family: 'Tajawal', Arial, sans-serif;
+            font-size: 11.5px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: opacity 0.15s ease, transform 0.1s ease;
+            white-space: nowrap;
+        }
+        .pb-btn:hover { opacity: 0.92; }
+        .pb-btn:active { transform: scale(0.98); }
+        .pb-btn:disabled { opacity: 0.65; cursor: wait; }
+        .pb-btn-clear { background: #dc2626; color: #ffffff; }
+        .pb-btn-print { background: #f3f4f6; color: #000000; }
+        .pb-btn-pdf { background: #d97706; color: #111827; }
+
+        /* شريط قاعدة النتيجة داخل شريط الأدوات */
+        .bulletin-rule-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            padding-top: 6px;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+        }
+        .bulletin-rule-label {
+            font-size: 11px;
+            font-weight: 800;
+            color: #fde68a;
+            white-space: nowrap;
+        }
+        .bulletin-rule-select {
+            font-family: 'Tajawal', Arial, sans-serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 3px 7px;
+            border-radius: 6px;
+            border: 1px solid #9ca3af;
+            background: #ffffff;
+            color: #000000;
+        }
+        .bulletin-threshold-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .bulletin-threshold-input {
+            width: 54px;
+            text-align: center;
+            font-family: 'Tajawal', Arial, sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 3px 5px;
+            border-radius: 5px;
+            border: 1px solid #9ca3af;
+            background: #ffffff;
+            color: #000000;
+            direction: ltr;
+        }
+        .bulletin-threshold-input.is-threshold-invalid {
+            border-color: #ef4444;
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+        .bulletin-threshold-presets {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .bulletin-preset-btn {
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            border-radius: 5px;
+            padding: 2px 8px;
+            font-family: 'Tajawal', Arial, sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .bulletin-preset-btn.is-active {
+            background: #f59e0b;
+            border-color: #fbbf24;
+            color: #111827;
+        }
+
+        .pb-warning-banner {
+            display: none;
+            max-width: 210mm;
+            margin: 0 auto 8px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            border-radius: 7px;
+            padding: 6px 10px;
+            font-size: 11.5px;
+            font-weight: 700;
+            line-height: 1.45;
+        }
+        .pb-scroll-hint {
+            display: none;
+            max-width: 210mm;
+            margin: 0 auto 6px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: #374151;
+            background: #f3f4f6;
+            border: 1px dashed #9ca3af;
+            border-radius: 6px;
+            padding: 4px 8px;
+        }
+
+        /* حاوية التمرير الأفقي للهاتف لمنع قص الحافة اليمنى */
+        .pb-paper-scroll {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 14px;
+        }
+
+        /* ورقة A4 عمودية (كشفان في صفحة واحدة بالأبيض والأسود) */
+        .pb-paper {
+            width: 210mm;
+            min-height: 287mm;
+            margin: 0 auto;
+            background: #ffffff;
+            color: #000000;
+            padding: 5mm;
+            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.16);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            direction: rtl;
+        }
+
+        /* منع تقطّع الحروف العربية وانزياح النقطتين في العرض والطباعة وhtml2canvas */
+        #pb-paper-root,
+        #pb-paper-root * {
+            letter-spacing: 0px !important;
+            letter-spacing: normal !important;
+            word-spacing: normal !important;
+            font-variant-ligatures: normal !important;
+            font-feature-settings: "liga" 1, "kern" 1 !important;
+        }
+        .pb-lbl {
+            display: inline-flex;
+            direction: rtl;
+            align-items: baseline;
+            gap: 2px;
+            white-space: nowrap;
+        }
+        .pb-lbl-num {
+            display: inline-flex;
+            direction: rtl;
+            align-items: baseline;
+            gap: 3px;
+            white-space: nowrap;
+        }
+        .pb-fr-inline {
+            direction: ltr;
+            unicode-bidi: isolate;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        /* بطاقة الكشف الواحد = نصف صفحة A4 عمودية (~133mm) */
+        .pb-card {
+            width: 100%;
+            height: 133mm;
+            border: 1.5px solid #000000;
+            background: #ffffff;
+            padding: 2.5mm 3mm 2.2mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            page-break-inside: avoid;
+            break-inside: avoid;
+            position: relative;
+        }
+        .pb-card.is-dup-mirror {
+            background: #ffffff;
+        }
+
+        /* خط القصّ المتقطع بين الكشفين */
+        .pb-cut-line {
+            width: 100%;
+            margin: 2.5mm 0;
+            border-top: 1px dashed #64748b;
+            height: 0;
+            position: relative;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        .pb-cut-line span {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ffffff;
+            padding: 0 6px;
+            font-size: 9px;
+            font-weight: 700;
+            color: #64748b;
+            letter-spacing: 0 !important;
+            line-height: 1.3;
+        }
+
+        /* حقول التحرير النظيفة */
+        .pb-edit {
+            outline: none;
+            min-height: 13px;
+            cursor: text;
+            word-break: break-word;
+            color: #000000;
+        }
+        .pb-edit:hover {
+            background-color: #f3f4f6;
+        }
+        .pb-edit:focus {
+            background-color: #e5e7eb;
+            box-shadow: inset 0 0 0 1px #111827;
+        }
+        .pb-edit:empty::before {
+            content: attr(data-placeholder);
+            color: #9ca3af;
+            font-weight: 500;
+            pointer-events: none;
+        }
+
+        /* الترويسة الثلاثية الرسمية (عربي يمين / ختم وعنوان وسط / فرنسي يسار) */
+        .pb-header {
+            display: grid;
+            grid-template-columns: 1.18fr 1.05fr 1.18fr;
+            align-items: start;
+            gap: 6px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #000000;
+            margin-bottom: 3px;
+        }
+        .pb-header-ar {
+            direction: rtl;
+            text-align: right;
+            font-size: 8.6px;
+            font-weight: 700;
+            line-height: 1.42;
+            color: #000000;
+        }
+        .pb-header-fr {
+            direction: ltr;
+            text-align: left;
+            font-size: 8.1px;
+            font-weight: 700;
+            line-height: 1.4;
+            color: #000000;
+            font-family: Arial, 'Tajawal', sans-serif;
+        }
+        .pb-header-line {
+            display: flex;
+            align-items: baseline;
+            gap: 3px;
+            white-space: nowrap;
+        }
+        .pb-header-field {
+            flex: 1;
+            min-width: 28px;
+            border-bottom: 1px dotted #4b5563;
+            padding: 0 2px;
+            font-size: 8.5px;
+            font-weight: 700;
+            text-align: right;
+            line-height: 1.2;
+        }
+        .pb-header-fr .pb-header-field {
+            text-align: left;
+            direction: ltr;
+        }
+        .pb-header-center {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+        .pb-seal-wrap {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 50%;
+            border: 1px solid #111827;
+            background: #ffffff;
+            padding: 1px;
+            flex-shrink: 0;
+        }
+        .pb-seal-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 50%;
+        }
+        .pb-seal-fallback {
+            width: 100%;
+            height: 100%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .pb-doc-title-ar {
+            font-size: 10.5px;
+            font-weight: 800;
+            color: #000000;
+            line-height: 1.25;
+        }
+        .pb-doc-title-fr {
+            font-size: 8.4px;
+            font-weight: 700;
+            color: #000000;
+            direction: ltr;
+            unicode-bidi: isolate;
+            line-height: 1.2;
+        }
+        .pb-level-band {
+            border: 1px solid #000000;
+            background: #f3f4f6;
+            border-radius: 3px;
+            padding: 1.5px 6px;
+            font-size: 8.8px;
+            font-weight: 800;
+            color: #000000;
+            line-height: 1.28;
+            width: 100%;
+            text-align: center;
+        }
+        .pb-year-inline {
+            display: inline-flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 4px;
+            font-size: 8.3px;
+            font-weight: 700;
+            color: #000000;
+            margin-top: 1px;
+        }
+        .pb-year-val {
+            display: inline-block;
+            min-width: 58px;
+            border-bottom: 1px dotted #4b5563;
+            text-align: center;
+            direction: ltr;
+            unicode-bidi: isolate;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        .pb-class-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 8.4px;
+            font-weight: 800;
+            color: #000000;
+        }
+
+        /* شريط بيانات التلميذ(ة) داخل أعلى إطار الجدول */
+        .pb-student-frame {
+            border: 1.2px solid #000000;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+        }
+        .pb-student-strip {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            border-bottom: 1.2px solid #000000;
+            background: #f9fafb;
+            font-size: 9.5px;
+            font-weight: 800;
+            color: #000000;
+        }
+        .pb-student-cell {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 2.5px 6px;
+        }
+        .pb-student-cell:first-child {
+            border-left: 1px solid #000000;
+        }
+        .pb-student-input {
+            flex: 1;
+            min-width: 40px;
+            border-bottom: 1px dotted #6b7280;
+            font-size: 10px;
+            font-weight: 800;
+            text-align: center;
+            line-height: 1.25;
+            padding: 0 3px;
+        }
+        .pb-student-input.is-rim {
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+
+        /* جدول المواد والدرجات الثنائي اللغة (4 أعمدة بفاصل مزدوج في الوسط) */
+        .pb-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            font-size: 9.4px;
+            flex: 1;
+        }
+        .pb-table th,
+        .pb-table td {
+            border: 1px solid #000000;
+            padding: 1.5px 4px;
+            vertical-align: middle;
+            color: #000000;
+            line-height: 1.2;
+        }
+        .pb-table thead th {
+            background: #f3f4f6;
+            font-weight: 800;
+            font-size: 9.3px;
+            padding: 2.5px 4px;
+            text-align: center;
+        }
+        .pb-table .pb-col-ar-name {
+            text-align: right;
+            font-weight: 700;
+            padding-right: 6px;
+        }
+        .pb-table .pb-col-fr-name {
+            direction: ltr;
+            text-align: left;
+            font-weight: 700;
+            padding-left: 6px;
+            font-family: Arial, 'Tajawal', sans-serif;
+            font-size: 9px;
+        }
+        .pb-table .pb-center-divider {
+            border-left: 3px double #000000 !important;
+        }
+        .pb-table .pb-score-td {
+            text-align: center;
+            font-weight: 800;
+            padding: 1px 2px;
+        }
+        .pb-score-pair {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            direction: ltr;
+            unicode-bidi: isolate;
+            width: 100%;
+        }
+        .pb-score-input {
+            display: inline-block;
+            min-width: 28px;
+            min-height: 13px;
+            text-align: center;
+            font-size: 9.8px;
+            font-weight: 800;
+            border-bottom: 1px dotted #9ca3af;
+            line-height: 1.15;
+            padding: 0 2px;
+        }
+        .pb-score-max {
+            font-size: 8.8px;
+            font-weight: 700;
+            color: #111827;
+            white-space: nowrap;
+        }
+        .pb-table td.is-invalid,
+        .pb-score-input.is-invalid {
+            background: #fee2e2 !important;
+            color: #991b1b !important;
+            box-shadow: inset 0 0 0 1px #ef4444;
+        }
+
+        /* ضبط ارتفاع صفوف الجدول حسب عدد المواد لتناسب نصف A4 تماماً */
+        .pb-card[data-rows="9"] .pb-table tbody tr { height: 18px; }
+        .pb-card[data-rows="7"] .pb-table tbody tr { height: 22px; }
+        .pb-card[data-rows="6"] .pb-table tbody tr { height: 25px; }
+        .pb-card[data-rows="5"] .pb-table tbody tr { height: 29px; }
+
+        /* الأسطر الختامية المنقسمة (يمين: مجموع/معدل/رتبة — يسار: معدلات الفصول 1/2/3) */
+        .pb-summary-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-top: 1.2px solid #000000;
+        }
+        .pb-summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            font-size: 8.8px;
+        }
+        .pb-summary-table td {
+            border: 1px solid #000000;
+            padding: 1.8px 3px;
+            vertical-align: middle;
+            font-weight: 700;
+            height: 18px;
+            line-height: 1.18;
+        }
+        .pb-summary-half-right {
+            border-left: 3px double #000000;
+        }
+        .pb-summary-half-right .pb-summary-table td:last-child,
+        .pb-summary-half-left .pb-summary-table td:last-child {
+            border-left: none;
+        }
+        .pb-summary-half-right .pb-summary-table td:first-child,
+        .pb-summary-half-left .pb-summary-table td:first-child {
+            border-right: none;
+        }
+        .pb-summary-table tr:first-child td {
+            border-top: none;
+        }
+        .pb-sum-ar {
+            text-align: right;
+            padding-right: 4px !important;
+            background: #f9fafb;
+            font-weight: 800 !important;
+        }
+        .pb-sum-fr {
+            direction: ltr;
+            text-align: left;
+            padding-left: 4px !important;
+            font-family: Arial, 'Tajawal', sans-serif;
+            font-size: 8.1px;
+            background: #f9fafb;
+            font-weight: 700 !important;
+        }
+        .pb-sum-val {
+            text-align: center;
+            font-weight: 800 !important;
+            padding: 1px 2px !important;
+        }
+        .pb-avg-highlight {
+            background: #f3f4f6;
+        }
+
+        /* صف الملاحظات والتوقيعات */
+        .pb-obs-row {
+            display: grid;
+            grid-template-columns: 78px 1fr 82px;
+            border-top: 1.2px solid #000000;
+            border-bottom: 1.2px solid #000000;
+            min-height: 11.5mm;
+            background: #ffffff;
+        }
+        .pb-obs-lbl-ar {
+            border-left: 1px solid #000000;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9.2px;
+            font-weight: 800;
+            padding: 2px 4px;
+        }
+        .pb-obs-lbl-fr {
+            border-right: 1px solid #000000;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            direction: ltr;
+            font-family: Arial, 'Tajawal', sans-serif;
+            font-size: 8.6px;
+            font-weight: 800;
+            padding: 2px 4px;
+        }
+        .pb-obs-input {
+            padding: 3px 6px;
+            font-size: 9.8px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            line-height: 1.3;
+        }
+        .pb-obs-input.is-pass { color: #065f46; }
+        .pb-obs-input.is-fail { color: #991b1b; }
+
+        .pb-sign-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 14.5mm;
+            background: #ffffff;
+        }
+        .pb-sign-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2px 6px 3px;
+            font-size: 9.2px;
+            font-weight: 800;
+            color: #000000;
+        }
+        .pb-sign-col:first-child {
+            border-left: 1px solid #000000;
+        }
+        .pb-sign-space {
+            height: 8mm;
+            width: 100%;
+        }
+
+        /* وضع التصدير PDF */
+        body.is-exporting-pdf .pb-paper,
+        .pb-paper.is-exporting-pdf {
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            margin: 0 !important;
+            width: 200mm !important;
+            min-height: auto !important;
+            padding: 0 !important;
+            background: #ffffff !important;
+            direction: rtl !important;
+        }
+        body.is-exporting-pdf .pb-card,
+        .pb-paper.is-exporting-pdf .pb-card {
+            height: 132mm !important;
+        }
+        body.is-exporting-pdf .pb-paper-scroll {
+            overflow: visible !important;
+            padding: 0 !important;
+        }
+        body.is-exporting-pdf .pb-scroll-hint,
+        body.is-exporting-pdf .pb-warning-banner {
+            display: none !important;
+        }
+        body.is-exporting-pdf .pb-edit:empty::before,
+        .pb-paper.is-exporting-pdf .pb-edit:empty::before {
+            content: "" !important;
+            color: transparent !important;
+        }
+        body.is-exporting-pdf ::placeholder,
+        .pb-paper.is-exporting-pdf ::placeholder {
+            color: transparent !important;
+        }
+        body.is-exporting-pdf .pb-table td.is-invalid,
+        body.is-exporting-pdf .pb-score-input.is-invalid,
+        .pb-paper.is-exporting-pdf .pb-table td.is-invalid,
+        .pb-paper.is-exporting-pdf .pb-score-input.is-invalid {
+            background: transparent !important;
+            box-shadow: none !important;
+            color: #000000 !important;
+        }
+
+        /* التجاوب مع الهاتف */
+        @media (max-width: 820px) {
+            .pb-scroll-hint { display: block; }
+            .pb-shared-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 520px) {
+            .pb-page-shell { padding: 8px; }
+            .pb-shared-grid { grid-template-columns: 1fr; }
+        }
+
+        /* طباعة A4 عمودي اقتصادية بالأبيض والأسود (كشفان في صفحة واحدة) */
+        @page {
+            size: A4 portrait;
+            margin: 5mm;
+        }
+        @media print {
+            html, body {
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: visible !important;
+                print-color-adjust: exact !important;
+                -webkit-print-color-adjust: exact !important;
+            }
+            .pb-page-shell { padding: 0 !important; }
+            .pb-toolbar,
+            .bulletin-rule-toolbar,
+            .pb-warning-banner,
+            .pb-scroll-hint,
+            .no-print {
+                display: none !important;
+            }
+            .pb-paper-scroll {
+                overflow: visible !important;
+                padding: 0 !important;
+            }
+            .pb-paper {
+                width: 100% !important;
+                min-height: auto !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                direction: rtl !important;
+            }
+            .pb-card {
+                height: 132mm !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            .pb-cut-line {
+                margin: 2.5mm 0 !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            .pb-edit:empty::before {
+                content: "" !important;
+                color: transparent !important;
+            }
+            ::placeholder,
+            input::placeholder,
+            textarea::placeholder {
+                color: transparent !important;
+            }
+            .pb-table td.is-invalid,
+            .pb-score-input.is-invalid {
+                background: transparent !important;
+                box-shadow: none !important;
+                color: #000000 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="pb-page-shell">
+    <!-- شريط التحكم الذكي (خارج A4 ومخفي تماماً في الطباعة وPDF) -->
+    <div class="pb-toolbar no-print" data-html2pdf-ignore="true" role="region" aria-label="إعدادات الكشوف الرسمية للتعليم الابتدائي">
+        <div class="pb-toolbar-row">
+            <div class="pb-toolbar-group">
+                <span class="pb-toolbar-title">الكشوف الرسمية الثنائية اللغة — التعليم الابتدائي (A4 عمودي: كشفان / صفحة)</span>
+                <span id="pb-save-status" class="pb-save-badge">الحفظ التلقائي مفعل</span>
+            </div>
+            <div class="pb-toolbar-group">
+                <button type="button" id="pb-btn-clear-students" class="pb-btn pb-btn-clear">تفريغ بيانات التلميذ(ين)</button>
+                <button type="button" id="pb-btn-print" class="pb-btn pb-btn-print">طباعة المتصفح (A4)</button>
+                <button type="button" id="pb-btn-pdf" class="pb-btn pb-btn-pdf">تصدير PDF A4</button>
+            </div>
+        </div>
+
+        <div class="pb-toolbar-row">
+            <div class="pb-toolbar-group">
+                <label for="pb-level-select" class="pb-ctrl-label">المستوى:</label>
+                <select id="pb-level-select" class="pb-ctrl-select">
+                    <option value="1AF">1AF — الأولى ابتدائي (كشوف القسم الأول)</option>
+                    <option value="2AF">2AF — الثانية ابتدائي (كشوف القسم الثاني)</option>
+                    <option value="3AF">3AF — الثالثة ابتدائي (كشوف القسم الثالث)</option>
+                    <option value="4AF">4AF — الرابعة ابتدائي (كشوف القسم الرابع)</option>
+                    <option value="5AF">5AF — الخامسة ابتدائي (كشوف القسم الخامس)</option>
+                    <option value="6AF">6AF — السادسة ابتدائي (كشوف القسم السادس)</option>
+                </select>
+            </div>
+
+            <div class="pb-toolbar-group">
+                <label for="pb-term-select" class="pb-ctrl-label">الفصل / الكشف:</label>
+                <select id="pb-term-select" class="pb-ctrl-select">
+                    <option value="t1">الفصل الأول (1er trimestre)</option>
+                    <option value="t2">الفصل الثاني (2ème trimestre)</option>
+                    <option value="t3">امتحان التجاوز (Composition de passage)</option>
+                    <option value="bulletin">كشف الدرجات النهائي (Bulletin des notes)</option>
+                </select>
+            </div>
+
+            <div class="pb-toolbar-group">
+                <label for="pb-sheet-mode-select" class="pb-ctrl-label">وضع الصفحة:</label>
+                <select id="pb-sheet-mode-select" class="pb-ctrl-select">
+                    <option value="duplicate">كشفان في صفحة (نسخة مكررة / مطابقة)</option>
+                    <option value="two_students">كشفان في صفحة (تلميذان مختلفان)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- أداة قاعدة النتيجة القائمة -->
+        <div class="bulletin-rule-toolbar no-print" data-html2pdf-ignore="true" role="group" aria-label="إعداد قاعدة النتيجة">
+            <label for="bulletin-pass-rule-select" class="bulletin-rule-label">قاعدة النتيجة:</label>
+            <select id="bulletin-pass-rule-select" class="bulletin-rule-select">
+                <option value="manual">يدوي (يحدّده المعلم)</option>
+                <option value="auto_pass">الكل ناجح (سنة أولى / قسمين)</option>
+                <option value="threshold">حسب عتبة النجاح</option>
+            </select>
+            <div id="bulletin-threshold-wrap" class="bulletin-threshold-wrap" style="display: none;">
+                <label for="bulletin-pass-threshold-input" class="bulletin-rule-label">العتبة:</label>
+                <input id="bulletin-pass-threshold-input" type="text" inputmode="decimal" min="0" max="20" step="0.25" value="8" placeholder="8" class="bulletin-threshold-input" aria-label="عتبة النجاح من 20">
+                <div class="bulletin-threshold-presets" role="group" aria-label="عتبات سريعة">
+                    <button type="button" class="bulletin-preset-btn" data-threshold="8">8</button>
+                    <button type="button" class="bulletin-preset-btn" data-threshold="9">9</button>
+                    <button type="button" class="bulletin-preset-btn" data-threshold="9.5">9.5</button>
+                    <button type="button" class="bulletin-preset-btn" data-threshold="10">10</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- حقول مشتركة سريعة للرأس (تُعمَّم تلقائياً على الكشفين وتبدأ فارغة تماماً) -->
+        <div class="pb-shared-grid" role="group" aria-label="البيانات المشتركة للترويسة">
+            <div class="pb-shared-field">
+                <label for="pb-shared-dren-ar">الإدارة الجهوية للتربية (عربي)</label>
+                <input id="pb-shared-dren-ar" type="text" placeholder="اتركه فارغاً أو اكتب الولاية">
+            </div>
+            <div class="pb-shared-field">
+                <label for="pb-shared-iden-ar">مفتشية مقاطعة (عربي)</label>
+                <input id="pb-shared-iden-ar" type="text" placeholder="مفتشية المقاطعة">
+            </div>
+            <div class="pb-shared-field">
+                <label for="pb-shared-school-ar">مدرسة (عربي)</label>
+                <input id="pb-shared-school-ar" type="text" placeholder="اسم المدرسة">
+            </div>
+            <div class="pb-shared-field">
+                <label for="pb-shared-year">السنة الدراسية / Année scolaire</label>
+                <input id="pb-shared-year" type="text" dir="ltr" placeholder="2026 / 2027">
+            </div>
+            <div class="pb-shared-field">
+                <label for="pb-shared-dren-fr">DREN de (Français)</label>
+                <input id="pb-shared-dren-fr" type="text" dir="ltr" placeholder="DREN">
+            </div>
+            <div class="pb-shared-field">
+                <label for="pb-shared-iden-fr">IDEN de (Français)</label>
+                <input id="pb-shared-iden-fr" type="text" dir="ltr" placeholder="IDEN">
+            </div>
+            <div class="pb-shared-field">
+                <label for="pb-shared-school-fr">Ecole (Français)</label>
+                <input id="pb-shared-school-fr" type="text" dir="ltr" placeholder="Ecole">
+            </div>
+        </div>
+    </div>
+
+    <div id="pb-warning-banner" class="pb-warning-banner no-print" data-html2pdf-ignore="true" role="alert" aria-live="polite"></div>
+    <div class="pb-scroll-hint no-print" data-html2pdf-ignore="true">اسحب أفقياً لعرض كامل الكشف ←→</div>
+
+    <div class="pb-paper-scroll">
+        <div id="pb-paper-root" class="pb-paper" dir="rtl"></div>
+    </div>
+</div>
+
+<script>
+(function () {
+    const DRAFT_KEY = 'nour_prim_official_draft';
+    const PASS_RULE_KEY = 'nour_exam_pass_rule';
+    const PASS_THRESHOLD_KEY = 'nour_exam_pass_threshold';
+    const ALLOWED_PASS_RULES = ['manual', 'auto_pass', 'threshold'];
+    const SEAL_URL = ${JSON.stringify(safeSealUrl)};
+
+    const LEVEL_META = {
+        '1AF': {
+            code: '1AF',
+            arTitle: 'كشوف القسم الأول',
+            frTitle: 'Relevés de la classe 1AF',
+            subjects: [
+                { key: 'isl', ar: 'التربية الإسلامية', fr: 'Éducation Islamique', max: 40 },
+                { key: 'arb', ar: 'اللغة العربية', fr: 'Langue arabe', max: 80 },
+                { key: 'math', ar: 'الرياضيات', fr: 'Mathématiques', max: 40 },
+                { key: 'civ', ar: 'التربية المدنية', fr: 'Éducation Civique', max: 15 },
+                { key: 'tech', ar: 'التربية الفنية', fr: 'Éducation Technique', max: 15 },
+                { key: 'sport', ar: 'الرياضة البدنية', fr: 'Éducation Sportive', max: 10 }
+            ]
+        },
+        '2AF': {
+            code: '2AF',
+            arTitle: 'كشوف القسم الثاني',
+            frTitle: 'Relevés de la classe 2AF',
+            subjects: [
+                { key: 'isl', ar: 'التربية الإسلامية', fr: 'Éducation Islamique', max: 30 },
+                { key: 'arb', ar: 'اللغة العربية', fr: 'Langue arabe', max: 50 },
+                { key: 'math', ar: 'الرياضيات', fr: 'Mathématiques', max: 40 },
+                { key: 'civ', ar: 'التربية المدنية', fr: 'Éducation Civique', max: 15 },
+                { key: 'tech', ar: 'التربية الفنية', fr: 'Éducation Technique', max: 15 },
+                { key: 'fr', ar: 'الفرنسية', fr: 'Français', max: 40 },
+                { key: 'sport', ar: 'الرياضة البدنية', fr: 'Éducation Sportive', max: 10 }
+            ]
+        }
+    };
+
+    const UPPER_SUBJECTS = [
+        { key: 'isl', ar: 'التربية الإسلامية', fr: 'Éducation Islamique', max: 30 },
+        { key: 'arb', ar: 'اللغة العربية', fr: 'Langue arabe', max: 50 },
+        { key: 'math', ar: 'الرياضيات', fr: 'Mathématiques', max: 40 },
+        { key: 'civ', ar: 'التربية المدنية', fr: 'Éducation Civique', max: 10 },
+        { key: 'tech', ar: 'التربية الفنية', fr: 'Éducation Technique', max: 10 },
+        { key: 'fr', ar: 'الفرنسية', fr: 'Français', max: 30 },
+        { key: 'hg', ar: 'التاريخ والجغرافيا', fr: 'Histoire-Géographie', max: 10 },
+        { key: 'sci', ar: 'العلوم الطبيعية', fr: 'Sciences Naturelles', max: 10 },
+        { key: 'sport', ar: 'الرياضة البدنية', fr: 'Éducation Sportive', max: 10 }
+    ];
+
+    [
+        ['3AF', 'كشوف القسم الثالث', 'Relevés de la classe 3AF'],
+        ['4AF', 'كشوف القسم الرابع', 'Relevés de la classe 4AF'],
+        ['5AF', 'كشوف القسم الخامس', 'Relevés de la classe 5AF'],
+        ['6AF', 'كشوف القسم السادس', 'Relevés de la classe 6AF']
+    ].forEach(function (item) {
+        LEVEL_META[item[0]] = {
+            code: item[0],
+            arTitle: item[1],
+            frTitle: item[2],
+            subjects: UPPER_SUBJECTS
+        };
+    });
+
+    const TERM_META = {
+        t1: { ar: 'الفصل الأول', fr: '1er trimestre' },
+        t2: { ar: 'الفصل الثاني', fr: '2ème trimestre' },
+        t3: { ar: 'امتحان التجاوز', fr: 'Composition de passage' },
+        bulletin: { ar: 'كشف الدرجات — امتحان التجاوز', fr: 'Bulletin des notes — Composition de passage' }
+    };
+
+    function makeEmptyCard() {
+        return {
+            name: '',
+            rim: '',
+            scores: {},
+            termAvgs: { t1: '', t2: '', t3: '' },
+            annualAvgOverride: '',
+            rank: '',
+            notes: '',
+            notesManual: false
+        };
+    }
+
+    let state = {
+        level: '1AF',
+        term: 't1',
+        sheetMode: 'duplicate',
+        shared: {
+            drenAr: '',
+            idenAr: '',
+            schoolAr: '',
+            drenFr: '',
+            idenFr: '',
+            schoolFr: '',
+            year: ''
+        },
+        cards: [makeEmptyCard(), makeEmptyCard()]
+    };
+
+    let autoSaveTimer = null;
+
+    function escapeHtml(str) {
+        return String(str == null ? '' : str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function normalizeNumberInput(raw) {
+        let s = String(raw == null ? '' : raw);
+        const arDigits = '٠١٢٣٤٥٦٧٨٩';
+        const faDigits = '۰۱۲۳۴۵۶۷۸۹';
+        s = s.replace(/[٠-٩]/g, function (d) { return String(arDigits.indexOf(d)); });
+        s = s.replace(/[۰-۹]/g, function (d) { return String(faDigits.indexOf(d)); });
+        s = s.replace(/[٫,،]/g, '.');
+        s = s.replace(/[\\u200e\\u200f\\u061c\\u202a-\\u202e\\u00a0]/g, '');
+        s = s.replace(/\\s+/g, '').trim();
+        return s;
+    }
+
+    function formatClean(num) {
+        if (typeof num !== 'number' || !isFinite(num)) return '';
+        const rounded = Math.round((num + Number.EPSILON) * 100) / 100;
+        if (!isFinite(rounded)) return '';
+        return String(rounded);
+    }
+
+    function parseScore(raw, maxScore) {
+        const normalized = normalizeNumberInput(raw);
+        if (!normalized || /^\\.+$/.test(normalized)) {
+            return { state: 'empty', value: null };
+        }
+        if (/^-/.test(normalized)) {
+            return { state: 'negative', value: null };
+        }
+        if (!/^\\d+(?:\\.\\d+)?$/.test(normalized)) {
+            return { state: 'invalid', value: null };
+        }
+        const val = parseFloat(normalized);
+        if (!isFinite(val) || val < 0) {
+            return { state: 'invalid', value: null };
+        }
+        if (maxScore !== null && maxScore > 0 && val > maxScore) {
+            return { state: 'exceeds', value: val };
+        }
+        return { state: 'valid', value: val };
+    }
+
+    function parsePassThreshold(raw) {
+        const normalized = normalizeNumberInput(raw);
+        if (!normalized || !/^\\d+(?:\\.\\d+)?$/.test(normalized)) return null;
+        const val = parseFloat(normalized);
+        if (!isFinite(val) || val < 0 || val > 20) return null;
+        return Math.round((val + Number.EPSILON) * 100) / 100;
+    }
+
+    function loadPassRulePrefs() {
+        let rule = 'manual';
+        let threshold = 8;
+        try {
+            const savedRule = localStorage.getItem(PASS_RULE_KEY);
+            if (savedRule && ALLOWED_PASS_RULES.indexOf(savedRule) !== -1) rule = savedRule;
+            const savedTh = localStorage.getItem(PASS_THRESHOLD_KEY);
+            const parsedTh = parsePassThreshold(savedTh);
+            if (parsedTh !== null) threshold = parsedTh;
+        } catch (e) {}
+        return { rule: rule, threshold: threshold };
+    }
+
+    function savePassRulePref(rule) {
+        if (ALLOWED_PASS_RULES.indexOf(rule) === -1) return;
+        try { localStorage.setItem(PASS_RULE_KEY, rule); } catch (e) {}
+    }
+
+    function savePassThresholdPref(threshold) {
+        if (typeof threshold !== 'number' || !isFinite(threshold) || threshold < 0 || threshold > 20) return;
+        try { localStorage.setItem(PASS_THRESHOLD_KEY, formatClean(threshold)); } catch (e) {}
+    }
+
+    function getActivePassRuleState() {
+        const ruleSelect = document.getElementById('bulletin-pass-rule-select');
+        const thresholdInput = document.getElementById('bulletin-pass-threshold-input');
+        const prefs = loadPassRulePrefs();
+        const rule = (ruleSelect && ALLOWED_PASS_RULES.indexOf(ruleSelect.value) !== -1)
+            ? ruleSelect.value
+            : prefs.rule;
+        let threshold = prefs.threshold;
+        let thresholdInvalid = false;
+        if (thresholdInput) {
+            const parsed = parsePassThreshold(thresholdInput.value);
+            if (parsed !== null) {
+                threshold = parsed;
+            } else {
+                thresholdInvalid = true;
+            }
+        }
+        return { rule: rule, threshold: threshold, thresholdInvalid: thresholdInvalid };
+    }
+
+    function updatePassRuleUI() {
+        const ruleSelect = document.getElementById('bulletin-pass-rule-select');
+        const thresholdWrap = document.getElementById('bulletin-threshold-wrap');
+        const thresholdInput = document.getElementById('bulletin-pass-threshold-input');
+        if (!ruleSelect) return;
+        const st = getActivePassRuleState();
+        if (thresholdWrap) {
+            thresholdWrap.style.display = (st.rule === 'threshold') ? 'inline-flex' : 'none';
+        }
+        if (thresholdInput) {
+            thresholdInput.classList.toggle('is-threshold-invalid', st.rule === 'threshold' && st.thresholdInvalid);
+        }
+        document.querySelectorAll('.bulletin-preset-btn').forEach(function (btn) {
+            const pv = parseFloat(btn.getAttribute('data-threshold'));
+            btn.classList.toggle('is-active', !st.thresholdInvalid && Math.abs(pv - st.threshold) < 0.001);
+        });
+    }
+
+    function loadDraft() {
+        try {
+            const raw = localStorage.getItem(DRAFT_KEY);
+            if (!raw) return;
+            const parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== 'object') return;
+            if (LEVEL_META[parsed.level]) state.level = parsed.level;
+            if (TERM_META[parsed.term]) state.term = parsed.term;
+            if (parsed.sheetMode === 'duplicate' || parsed.sheetMode === 'two_students') {
+                state.sheetMode = parsed.sheetMode;
+            }
+            if (parsed.shared && typeof parsed.shared === 'object') {
+                Object.keys(state.shared).forEach(function (k) {
+                    if (typeof parsed.shared[k] === 'string') state.shared[k] = parsed.shared[k];
+                });
+            }
+            if (Array.isArray(parsed.cards)) {
+                [0, 1].forEach(function (idx) {
+                    const src = parsed.cards[idx];
+                    if (!src || typeof src !== 'object') return;
+                    state.cards[idx] = {
+                        name: typeof src.name === 'string' ? src.name : '',
+                        rim: typeof src.rim === 'string' ? src.rim : '',
+                        scores: (src.scores && typeof src.scores === 'object') ? src.scores : {},
+                        termAvgs: {
+                            t1: src.termAvgs && typeof src.termAvgs.t1 === 'string' ? src.termAvgs.t1 : '',
+                            t2: src.termAvgs && typeof src.termAvgs.t2 === 'string' ? src.termAvgs.t2 : '',
+                            t3: src.termAvgs && typeof src.termAvgs.t3 === 'string' ? src.termAvgs.t3 : ''
+                        },
+                        annualAvgOverride: typeof src.annualAvgOverride === 'string' ? src.annualAvgOverride : '',
+                        rank: typeof src.rank === 'string' ? src.rank : '',
+                        notes: typeof src.notes === 'string' ? src.notes : '',
+                        notesManual: Boolean(src.notesManual)
+                    };
+                });
+            }
+        } catch (e) {}
+    }
+
+    function saveDraft(silent) {
+        try {
+            localStorage.setItem(DRAFT_KEY, JSON.stringify(state));
+            const badge = document.getElementById('pb-save-status');
+            if (badge) badge.textContent = silent ? 'تم الحفظ تلقائياً' : 'تم الحفظ محلياً';
+        } catch (e) {}
+    }
+
+    function scheduleSave() {
+        clearTimeout(autoSaveTimer);
+        const badge = document.getElementById('pb-save-status');
+        if (badge) badge.textContent = 'جاري الحفظ...';
+        autoSaveTimer = setTimeout(function () { saveDraft(true); }, 300);
+    }
+
+    function buildHeaderHtml(cardIdx) {
+        const level = LEVEL_META[state.level] || LEVEL_META['1AF'];
+        const term = TERM_META[state.term] || TERM_META.t1;
+        const isBulletin = state.term === 'bulletin';
+        return \`
+        <header class="pb-header">
+            <div class="pb-header-ar" dir="rtl">
+                <div>الجمهورية الإسلامية الموريتانية</div>
+                <div>شرف - إخاء - عدل</div>
+                <div>وزارة التربية وإصلاح النظام التعليمي</div>
+                <div class="pb-header-line">
+                    <span class="pb-lbl" dir="rtl"><span>الإدارة الجهوية للتربية في</span><span>:</span></span>
+                    <span class="pb-edit pb-header-field" contenteditable="true" data-card="\${cardIdx}" data-shared="drenAr" data-placeholder="">\${escapeHtml(state.shared.drenAr)}</span>
+                </div>
+                <div class="pb-header-line">
+                    <span class="pb-lbl" dir="rtl"><span>مفتشية مقاطعة</span><span>:</span></span>
+                    <span class="pb-edit pb-header-field" contenteditable="true" data-card="\${cardIdx}" data-shared="idenAr" data-placeholder="">\${escapeHtml(state.shared.idenAr)}</span>
+                </div>
+                <div class="pb-header-line">
+                    <span class="pb-lbl" dir="rtl"><span>مدرسة</span><span>:</span></span>
+                    <span class="pb-edit pb-header-field" contenteditable="true" data-card="\${cardIdx}" data-shared="schoolAr" data-placeholder="">\${escapeHtml(state.shared.schoolAr)}</span>
+                </div>
+            </div>
+
+            <div class="pb-header-center">
+                <div class="pb-seal-wrap">
+                    <img class="pb-seal-img" src="\${SEAL_URL}" crossorigin="anonymous" alt="الختم الرسمي" loading="eager" decoding="sync">
+                    <div class="pb-seal-fallback" aria-hidden="true">
+                        <svg viewBox="0 0 36 36" width="32" height="32">
+                            <circle cx="18" cy="18" r="16" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                            <path d="M18 10a7.5 7.5 0 1 0 6.8 10.6 6 6 0 1 1-6.8-10.6z" fill="#000"/>
+                            <polygon points="18,12 19.2,15.5 22.8,15.5 19.9,17.6 21,21 18,18.9 15,21 16.1,17.6 13.2,15.5 16.8,15.5" fill="#000"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="pb-doc-title-ar">\${escapeHtml(term.ar)}</div>
+                <div class="pb-doc-title-fr" dir="ltr">\${escapeHtml(term.fr)}</div>
+                \${isBulletin ? \`
+                    <div class="pb-level-band">
+                        <div class="pb-class-meta-row">
+                            <span class="pb-lbl" dir="rtl"><span>القسم</span><span>:</span></span>
+                            <span dir="ltr" class="pb-fr-inline">\${escapeHtml(level.code)}</span>
+                            <span class="pb-fr-inline">/ Classe</span>
+                        </div>
+                    </div>
+                \` : \`
+                    <div class="pb-level-band">
+                        <div>\${escapeHtml(level.arTitle)}</div>
+                        <div class="pb-fr-inline" style="font-size:8.1px;">\${escapeHtml(level.frTitle)}</div>
+                    </div>
+                \`}
+                <div class="pb-year-inline">
+                    <span class="pb-lbl" dir="rtl"><span>السنة الدراسية</span><span>:</span></span>
+                    <span class="pb-edit pb-year-val" dir="ltr" contenteditable="true" data-card="\${cardIdx}" data-shared="year" data-placeholder="2026 / 2027">\${escapeHtml(state.shared.year)}</span>
+                    <span class="pb-fr-inline" style="font-size:7.6px;">Année scolaire</span>
+                </div>
+            </div>
+
+            <div class="pb-header-fr" dir="ltr">
+                <div>République Islamique de Mauritanie</div>
+                <div>Honneur - Fraternité - Justice</div>
+                <div>Ministère de l'Éducation et de la RSE</div>
+                <div class="pb-header-line">
+                    <span>DREN de :</span>
+                    <span class="pb-edit pb-header-field" contenteditable="true" data-card="\${cardIdx}" data-shared="drenFr" data-placeholder="">\${escapeHtml(state.shared.drenFr)}</span>
+                </div>
+                <div class="pb-header-line">
+                    <span>IDEN de :</span>
+                    <span class="pb-edit pb-header-field" contenteditable="true" data-card="\${cardIdx}" data-shared="idenFr" data-placeholder="">\${escapeHtml(state.shared.idenFr)}</span>
+                </div>
+                <div class="pb-header-line">
+                    <span>Ecole :</span>
+                    <span class="pb-edit pb-header-field" contenteditable="true" data-card="\${cardIdx}" data-shared="schoolFr" data-placeholder="">\${escapeHtml(state.shared.schoolFr)}</span>
+                </div>
+            </div>
+        </header>\`;
+    }
+
+    function buildCardHtml(cardIdx) {
+        const isMirror = (state.sheetMode === 'duplicate' && cardIdx === 1);
+        const dataIdx = (state.sheetMode === 'duplicate') ? 0 : cardIdx;
+        const cardData = state.cards[dataIdx] || makeEmptyCard();
+        const level = LEVEL_META[state.level] || LEVEL_META['1AF'];
+        const isBulletin = state.term === 'bulletin';
+        const rowCount = isBulletin ? 5 : level.subjects.length;
+
+        let tableHtml = '';
+        if (!isBulletin) {
+            const rowsHtml = level.subjects.map(function (sub) {
+                const rawVal = (cardData.scores && typeof cardData.scores[sub.key] === 'string') ? cardData.scores[sub.key] : '';
+                return \`
+                <tr>
+                    <td class="pb-col-ar-name">\${escapeHtml(sub.ar)}</td>
+                    <td class="pb-score-td pb-center-divider">
+                        <span class="pb-score-pair" dir="ltr">
+                            <span class="pb-edit pb-score-input" contenteditable="true" inputmode="decimal" data-card="\${cardIdx}" data-score-key="\${sub.key}" data-side="ar" data-max="\${sub.max}" data-label="\${escapeHtml(sub.ar)}">\${escapeHtml(rawVal)}</span>
+                            <span class="pb-score-max">/ \${sub.max}</span>
+                        </span>
+                    </td>
+                    <td class="pb-score-td">
+                        <span class="pb-score-pair" dir="ltr">
+                            <span class="pb-edit pb-score-input" contenteditable="true" inputmode="decimal" data-card="\${cardIdx}" data-score-key="\${sub.key}" data-side="fr" data-max="\${sub.max}" data-label="\${escapeHtml(sub.ar)}">\${escapeHtml(rawVal)}</span>
+                            <span class="pb-score-max">/ \${sub.max}</span>
+                        </span>
+                    </td>
+                    <td class="pb-col-fr-name" dir="ltr">\${escapeHtml(sub.fr)}</td>
+                </tr>\`;
+            }).join('');
+
+            tableHtml = \`
+            <table class="pb-table">
+                <colgroup>
+                    <col style="width: 28%;">
+                    <col style="width: 22%;">
+                    <col style="width: 22%;">
+                    <col style="width: 28%;">
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th>المواد</th>
+                        <th class="pb-center-divider">الدرجات</th>
+                        <th dir="ltr">Les Notes</th>
+                        <th dir="ltr">Les Matières</th>
+                    </tr>
+                </thead>
+                <tbody>\${rowsHtml}</tbody>
+            </table>
+
+            <div class="pb-summary-split">
+                <div class="pb-summary-half-right">
+                    <table class="pb-summary-table">
+                        <colgroup>
+                            <col style="width: 34%;">
+                            <col style="width: 34%;">
+                            <col style="width: 32%;">
+                        </colgroup>
+                        <tbody>
+                            <tr>
+                                <td class="pb-sum-ar">المجموع</td>
+                                <td class="pb-sum-val">
+                                    <span class="pb-score-pair" dir="ltr">
+                                        <span class="pb-total-out" data-card="\${cardIdx}"></span>
+                                        <span class="pb-score-max">/ 200</span>
+                                    </span>
+                                </td>
+                                <td class="pb-sum-fr" dir="ltr">Total</td>
+                            </tr>
+                            <tr class="pb-avg-highlight">
+                                <td class="pb-sum-ar">المعدل العام</td>
+                                <td class="pb-sum-val">
+                                    <span class="pb-score-pair" dir="ltr">
+                                        <span class="pb-avg-out" data-card="\${cardIdx}"></span>
+                                        <span class="pb-score-max">/ 20</span>
+                                    </span>
+                                </td>
+                                <td class="pb-sum-fr" dir="ltr">Moyenne Générale</td>
+                            </tr>
+                            <tr>
+                                <td class="pb-sum-ar">الرتبة</td>
+                                <td class="pb-sum-val">
+                                    <span class="pb-edit pb-score-input" contenteditable="true" data-card="\${cardIdx}" data-field="rank">\${escapeHtml(cardData.rank)}</span>
+                                </td>
+                                <td class="pb-sum-fr" dir="ltr">Rang</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pb-summary-half-left">
+                    <table class="pb-summary-table">
+                        <colgroup>
+                            <col style="width: 36%;">
+                            <col style="width: 30%;">
+                            <col style="width: 34%;">
+                        </colgroup>
+                        <tbody>
+                            \${['1', '2', '3'].map(function (num) {
+                                const tKey = 't' + num;
+                                const frLbl = num === '1' ? 'M. 1er trimestre' : ('M. ' + num + 'ème trimestre');
+                                const val = cardData.termAvgs[tKey] || '';
+                                return \`
+                                <tr>
+                                    <td class="pb-sum-ar"><span class="pb-lbl-num" dir="rtl"><span>معدل الفصل</span><span>\${num}</span></span></td>
+                                    <td class="pb-sum-val">
+                                        <span class="pb-score-pair" dir="ltr">
+                                            <span class="pb-edit pb-score-input" contenteditable="true" inputmode="decimal" data-card="\${cardIdx}" data-term-avg="\${tKey}" data-max="20" data-label="معدل الفصل \${num}">\${escapeHtml(val)}</span>
+                                            <span class="pb-score-max">/ 20</span>
+                                        </span>
+                                    </td>
+                                    <td class="pb-sum-fr" dir="ltr">\${frLbl}</td>
+                                </tr>\`;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            </div>\`;
+        } else {
+            const compRows = [
+                { key: 't1', ar: 'معدل الفصل الأول', fr: 'Moyenne de la 1ère composition' },
+                { key: 't2', ar: 'معدل الفصل الثاني', fr: 'Moyenne de la 2ème composition' },
+                { key: 't3', ar: 'معدل الفصل الثالث', fr: 'Moyenne de la 3ème composition' }
+            ].map(function (row) {
+                const val = cardData.termAvgs[row.key] || '';
+                return \`
+                <tr>
+                    <td class="pb-col-ar-name">\${row.ar}</td>
+                    <td class="pb-score-td pb-center-divider">
+                        <span class="pb-score-pair" dir="ltr">
+                            <span class="pb-edit pb-score-input" contenteditable="true" inputmode="decimal" data-card="\${cardIdx}" data-term-avg="\${row.key}" data-side="ar" data-max="20" data-label="\${row.ar}">\${escapeHtml(val)}</span>
+                            <span class="pb-score-max">/ 20</span>
+                        </span>
+                    </td>
+                    <td class="pb-score-td">
+                        <span class="pb-score-pair" dir="ltr">
+                            <span class="pb-edit pb-score-input" contenteditable="true" inputmode="decimal" data-card="\${cardIdx}" data-term-avg="\${row.key}" data-side="fr" data-max="20" data-label="\${row.ar}">\${escapeHtml(val)}</span>
+                            <span class="pb-score-max">/ 20</span>
+                        </span>
+                    </td>
+                    <td class="pb-col-fr-name" dir="ltr">\${row.fr}</td>
+                </tr>\`;
+            }).join('');
+
+            tableHtml = \`
+            <table class="pb-table">
+                <colgroup>
+                    <col style="width: 28%;">
+                    <col style="width: 22%;">
+                    <col style="width: 22%;">
+                    <col style="width: 28%;">
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th>الامتحانات</th>
+                        <th class="pb-center-divider">المعدلات</th>
+                        <th dir="ltr">Moyennes</th>
+                        <th dir="ltr">Les Compositions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    \${compRows}
+                    <tr class="pb-avg-highlight">
+                        <td class="pb-col-ar-name" style="font-weight:800;">المعدل العام</td>
+                        <td class="pb-score-td pb-center-divider">
+                            <span class="pb-score-pair" dir="ltr">
+                                <span class="pb-edit pb-score-input pb-annual-avg-out" contenteditable="true" inputmode="decimal" data-card="\${cardIdx}" data-annual-avg="1" data-side="ar" data-max="20" data-label="المعدل العام">\${escapeHtml(cardData.annualAvgOverride)}</span>
+                                <span class="pb-score-max">/ 20</span>
+                            </span>
+                        </td>
+                        <td class="pb-score-td">
+                            <span class="pb-score-pair" dir="ltr">
+                                <span class="pb-edit pb-score-input pb-annual-avg-out" contenteditable="true" inputmode="decimal" data-card="\${cardIdx}" data-annual-avg="1" data-side="fr" data-max="20" data-label="المعدل العام">\${escapeHtml(cardData.annualAvgOverride)}</span>
+                                <span class="pb-score-max">/ 20</span>
+                            </span>
+                        </td>
+                        <td class="pb-col-fr-name" dir="ltr" style="font-weight:800;">Moyenne générale</td>
+                    </tr>
+                    <tr>
+                        <td class="pb-col-ar-name" style="font-weight:800;">الرتبة</td>
+                        <td class="pb-score-td pb-center-divider">
+                            <span class="pb-edit pb-score-input" contenteditable="true" data-card="\${cardIdx}" data-field="rank" data-side="ar">\${escapeHtml(cardData.rank)}</span>
+                        </td>
+                        <td class="pb-score-td">
+                            <span class="pb-edit pb-score-input" contenteditable="true" data-card="\${cardIdx}" data-field="rank" data-side="fr">\${escapeHtml(cardData.rank)}</span>
+                        </td>
+                        <td class="pb-col-fr-name" dir="ltr" style="font-weight:800;">Rang</td>
+                    </tr>
+                </tbody>
+            </table>\`;
+        }
+
+        const nameLbl = isBulletin ? 'الاسم' : 'الاسم';
+        const rimLbl = isBulletin ? 'الرقم م' : 'الرقم';
+
+        return \`
+        <section class="pb-card\${isMirror ? ' is-dup-mirror' : ''}" data-card-index="\${cardIdx}" data-rows="\${rowCount}" dir="rtl">
+            \${buildHeaderHtml(cardIdx)}
+            <div class="pb-student-frame">
+                <div class="pb-student-strip">
+                    <div class="pb-student-cell">
+                        <span class="pb-lbl" dir="rtl"><span>\${nameLbl}</span><span>:</span></span>
+                        <span class="pb-edit pb-student-input" contenteditable="true" data-card="\${cardIdx}" data-field="name" data-placeholder="">\${escapeHtml(cardData.name)}</span>
+                        <span class="pb-fr-inline" dir="ltr">Nom:</span>
+                    </div>
+                    <div class="pb-student-cell">
+                        <span class="pb-lbl" dir="rtl"><span>\${rimLbl}</span><span>:</span></span>
+                        <span class="pb-edit pb-student-input is-rim" dir="ltr" contenteditable="true" data-card="\${cardIdx}" data-field="rim" data-placeholder="">\${escapeHtml(cardData.rim)}</span>
+                        <span class="pb-fr-inline" dir="ltr">RIM:</span>
+                    </div>
+                </div>
+                \${tableHtml}
+                <div class="pb-obs-row">
+                    <div class="pb-obs-lbl-ar">الملاحظات</div>
+                    <div class="pb-edit pb-obs-input" contenteditable="true" data-card="\${cardIdx}" data-field="notes" data-placeholder="">\${escapeHtml(cardData.notes)}</div>
+                    <div class="pb-obs-lbl-fr" dir="ltr">Observations</div>
+                </div>
+                <div class="pb-sign-row">
+                    <div class="pb-sign-col">
+                        <div>المعلم / <span class="pb-fr-inline" dir="ltr">L'enseignant</span></div>
+                        <div class="pb-sign-space"></div>
+                    </div>
+                    <div class="pb-sign-col">
+                        <div>المدير / <span class="pb-fr-inline" dir="ltr">Le directeur</span></div>
+                        <div class="pb-sign-space"></div>
+                    </div>
+                </div>
+            </div>
+        </section>\`;
+    }
+
+    function applySealFallbacks() {
+        document.querySelectorAll('.pb-seal-img').forEach(function (img) {
+            const fallback = img.nextElementSibling;
+            const showFallback = function () {
+                img.style.display = 'none';
+                if (fallback) fallback.style.display = 'flex';
+            };
+            img.addEventListener('error', function () {
+                if (img.getAttribute('data-retried') !== '1') {
+                    img.setAttribute('data-retried', '1');
+                    img.src = 'mauritania-seal.png.jpg';
+                } else {
+                    showFallback();
+                }
+            });
+            if (img.complete && img.naturalWidth === 0) {
+                showFallback();
+            }
+        });
+    }
+
+    function computeAndApplyCard(cardIdx, forceResult, warnings) {
+        const cardEl = document.querySelector('.pb-card[data-card-index="' + cardIdx + '"]');
+        if (!cardEl) return;
+        const dataIdx = (state.sheetMode === 'duplicate') ? 0 : cardIdx;
+        const cardData = state.cards[dataIdx];
+        if (!cardData) return;
+
+        const isBulletin = state.term === 'bulletin';
+        const level = LEVEL_META[state.level] || LEVEL_META['1AF'];
+        const ruleState = getActivePassRuleState();
+        const cardLabel = (state.sheetMode === 'two_students') ? (cardIdx === 0 ? 'الكشف العلوي: ' : 'الكشف السفلي: ') : '';
+
+        let computedAvg = null;
+
+        // إزالة علامات التنبيه السابقة
+        cardEl.querySelectorAll('.is-invalid').forEach(function (n) {
+            n.classList.remove('is-invalid');
+            n.removeAttribute('title');
+        });
+
+        if (!isBulletin) {
+            let total = 0;
+            let validCount = 0;
+            level.subjects.forEach(function (sub) {
+                const rawVal = cardData.scores[sub.key] || '';
+                const parsed = parseScore(rawVal, sub.max);
+                const inputs = cardEl.querySelectorAll('[data-score-key="' + sub.key + '"]');
+                if (parsed.state === 'valid') {
+                    total += parsed.value;
+                    validCount += 1;
+                } else if (parsed.state === 'exceeds') {
+                    total += parsed.value;
+                    validCount += 1;
+                    inputs.forEach(function (el) {
+                        el.classList.add('is-invalid');
+                        if (el.closest('td')) el.closest('td').classList.add('is-invalid');
+                        el.setAttribute('title', 'تجاوز الحد الأقصى (' + sub.max + ')');
+                    });
+                    if (warnings && (state.sheetMode === 'two_students' || cardIdx === 0)) {
+                        warnings.push(cardLabel + 'درجة «' + sub.ar + '» (' + formatClean(parsed.value) + ') تتجاوز الحد الأقصى (' + sub.max + ').');
+                    }
+                } else if (parsed.state === 'negative' || parsed.state === 'invalid') {
+                    inputs.forEach(function (el) {
+                        el.classList.add('is-invalid');
+                        if (el.closest('td')) el.closest('td').classList.add('is-invalid');
+                        el.setAttribute('title', 'يرجى إدخال قيمة رقمية صالحة');
+                    });
+                    if (warnings && (state.sheetMode === 'two_students' || cardIdx === 0)) {
+                        warnings.push(cardLabel + 'قيمة غير صالحة في «' + sub.ar + '» لم تُحتسب في المجموع.');
+                    }
+                }
+            });
+
+            const totalOut = cardEl.querySelector('.pb-total-out');
+            const avgOut = cardEl.querySelector('.pb-avg-out');
+            if (validCount > 0) {
+                const cleanTotal = formatClean(total);
+                computedAvg = Math.round(((total / 10) + Number.EPSILON) * 100) / 100;
+                const cleanAvg = formatClean(computedAvg);
+                if (totalOut) totalOut.textContent = cleanTotal;
+                if (avgOut) avgOut.textContent = cleanAvg;
+
+                // تعبئة معدل الفصل النشط تلقائياً إذا كان t1/t2/t3
+                if (state.term === 't1' || state.term === 't2' || state.term === 't3') {
+                    cardData.termAvgs[state.term] = cleanAvg;
+                    const tInput = cardEl.querySelector('[data-term-avg="' + state.term + '"]');
+                    if (tInput && document.activeElement !== tInput) {
+                        tInput.textContent = cleanAvg;
+                    }
+                }
+            } else {
+                if (totalOut) totalOut.textContent = '';
+                if (avgOut) avgOut.textContent = '';
+            }
+
+            // التحقق اللطيف من معدلات الفصول في النصف الأيسر
+            ['t1', 't2', 't3'].forEach(function (tk) {
+                const parsedT = parseScore(cardData.termAvgs[tk] || '', 20);
+                if (parsedT.state === 'exceeds' || parsedT.state === 'negative' || parsedT.state === 'invalid') {
+                    cardEl.querySelectorAll('[data-term-avg="' + tk + '"]').forEach(function (el) {
+                        el.classList.add('is-invalid');
+                        if (el.closest('td')) el.closest('td').classList.add('is-invalid');
+                    });
+                    if (warnings && (state.sheetMode === 'two_students' || cardIdx === 0)) {
+                        warnings.push(cardLabel + 'قيمة معدل الفصل غير صالحة أو تتجاوز 20.');
+                    }
+                }
+            });
+        } else {
+            // وضع الكشف السنوي النهائي (Bulletin des notes)
+            let sum = 0;
+            let count = 0;
+            ['t1', 't2', 't3'].forEach(function (tk) {
+                const parsedT = parseScore(cardData.termAvgs[tk] || '', 20);
+                const els = cardEl.querySelectorAll('[data-term-avg="' + tk + '"]');
+                if (parsedT.state === 'valid') {
+                    sum += parsedT.value;
+                    count += 1;
+                } else if (parsedT.state === 'exceeds') {
+                    sum += parsedT.value;
+                    count += 1;
+                    els.forEach(function (el) {
+                        el.classList.add('is-invalid');
+                        if (el.closest('td')) el.closest('td').classList.add('is-invalid');
+                    });
+                    if (warnings && (state.sheetMode === 'two_students' || cardIdx === 0)) {
+                        warnings.push(cardLabel + 'معدل فصل يتجاوز الحد الأقصى (20).');
+                    }
+                } else if (parsedT.state === 'negative' || parsedT.state === 'invalid') {
+                    els.forEach(function (el) {
+                        el.classList.add('is-invalid');
+                        if (el.closest('td')) el.closest('td').classList.add('is-invalid');
+                    });
+                    if (warnings && (state.sheetMode === 'two_students' || cardIdx === 0)) {
+                        warnings.push(cardLabel + 'قيمة معدل فصل غير صالحة.');
+                    }
+                }
+            });
+
+            const annualOverrideParsed = parseScore(cardData.annualAvgOverride || '', 20);
+            if (annualOverrideParsed.state === 'valid' || annualOverrideParsed.state === 'exceeds') {
+                computedAvg = Math.round((annualOverrideParsed.value + Number.EPSILON) * 100) / 100;
+            } else if (count > 0) {
+                computedAvg = Math.round(((sum / count) + Number.EPSILON) * 100) / 100;
+                const cleanAnn = formatClean(computedAvg);
+                cardEl.querySelectorAll('[data-annual-avg="1"]').forEach(function (el) {
+                    if (document.activeElement !== el) el.textContent = cleanAnn;
+                });
+            } else {
+                cardEl.querySelectorAll('[data-annual-avg="1"]').forEach(function (el) {
+                    if (document.activeElement !== el) el.textContent = '';
+                });
+            }
+        }
+
+        // تطبيق قاعدة النتيجة على صف الملاحظات (قابل للتعديل اليدوي دائماً)
+        const obsEl = cardEl.querySelector('[data-field="notes"]');
+        if (obsEl) {
+            if (forceResult || !cardData.notesManual) {
+                let nextText = cardData.notes || '';
+                if (ruleState.rule === 'manual') {
+                    if (forceResult) {
+                        nextText = '';
+                        cardData.notes = '';
+                        cardData.notesManual = false;
+                    }
+                } else if (computedAvg === null) {
+                    if (forceResult || !cardData.notesManual) {
+                        nextText = '';
+                        cardData.notes = '';
+                        cardData.notesManual = false;
+                    }
+                } else if (ruleState.rule === 'auto_pass') {
+                    nextText = 'ناجح / Admis(e)';
+                    cardData.notes = nextText;
+                    cardData.notesManual = false;
+                } else if (ruleState.rule === 'threshold' && !ruleState.thresholdInvalid) {
+                    nextText = (computedAvg >= ruleState.threshold) ? 'ناجح / Admis(e)' : 'راسب / Redouble';
+                    cardData.notes = nextText;
+                    cardData.notesManual = false;
+                }
+                if (document.activeElement !== obsEl) {
+                    obsEl.textContent = nextText;
+                }
+            }
+            const t = (obsEl.textContent || '').trim();
+            obsEl.classList.toggle('is-pass', /ناجح|Admis/i.test(t));
+            obsEl.classList.toggle('is-fail', /راسب|Redouble/i.test(t));
+        }
+    }
+
+    function recalcAll(forceResult) {
+        const warnings = [];
+        computeAndApplyCard(0, forceResult === true, warnings);
+        computeAndApplyCard(1, forceResult === true, warnings);
+
+        const banner = document.getElementById('pb-warning-banner');
+        if (banner) {
+            if (warnings.length > 0) {
+                banner.textContent = 'تنبيه لطيف: ' + warnings.join(' | ');
+                banner.style.display = 'block';
+            } else {
+                banner.textContent = '';
+                banner.style.display = 'none';
+            }
+        }
+        updatePassRuleUI();
+    }
+
+    function mirrorDuplicateField(selector, value, exceptEl) {
+        if (state.sheetMode !== 'duplicate') return;
+        const mirrorCard = document.querySelector('.pb-card[data-card-index="1"]');
+        if (!mirrorCard) return;
+        mirrorCard.querySelectorAll(selector).forEach(function (el) {
+            if (el !== exceptEl && document.activeElement !== el) {
+                el.textContent = value;
+            }
+        });
+    }
+
+    function syncSharedToDOM(key, value, exceptEl) {
+        const toolbarMap = {
+            drenAr: 'pb-shared-dren-ar',
+            idenAr: 'pb-shared-iden-ar',
+            schoolAr: 'pb-shared-school-ar',
+            drenFr: 'pb-shared-dren-fr',
+            idenFr: 'pb-shared-iden-fr',
+            schoolFr: 'pb-shared-school-fr',
+            year: 'pb-shared-year'
+        };
+        const tbInput = document.getElementById(toolbarMap[key]);
+        if (tbInput && tbInput !== exceptEl) tbInput.value = value;
+        document.querySelectorAll('[data-shared="' + key + '"]').forEach(function (el) {
+            if (el !== exceptEl && document.activeElement !== el) {
+                el.textContent = value;
+            }
+        });
+    }
+
+    function bindCardEvents() {
+        // الحقول المشتركة للترويسة داخل الكشفين
+        document.querySelectorAll('[data-shared]').forEach(function (el) {
+            el.addEventListener('input', function () {
+                const key = el.getAttribute('data-shared');
+                const val = el.textContent || '';
+                state.shared[key] = val;
+                syncSharedToDOM(key, val, el);
+                scheduleSave();
+            });
+        });
+
+        // حقول درجات المواد (مزامنة تلقائية بين العربي والفرنسي)
+        document.querySelectorAll('[data-score-key]').forEach(function (el) {
+            el.addEventListener('input', function () {
+                const cardIdx = parseInt(el.getAttribute('data-card'), 10) || 0;
+                const dataIdx = (state.sheetMode === 'duplicate') ? 0 : cardIdx;
+                const key = el.getAttribute('data-score-key');
+                const val = el.textContent || '';
+                state.cards[dataIdx].scores[key] = val;
+
+                const sameCard = el.closest('.pb-card');
+                if (sameCard) {
+                    sameCard.querySelectorAll('[data-score-key="' + key + '"]').forEach(function (peer) {
+                        if (peer !== el && document.activeElement !== peer) peer.textContent = val;
+                    });
+                }
+                if (state.sheetMode === 'duplicate') {
+                    const otherIdx = cardIdx === 0 ? 1 : 0;
+                    const otherCard = document.querySelector('.pb-card[data-card-index="' + otherIdx + '"]');
+                    if (otherCard) {
+                        otherCard.querySelectorAll('[data-score-key="' + key + '"]').forEach(function (peer) {
+                            if (document.activeElement !== peer) peer.textContent = val;
+                        });
+                    }
+                    if (cardIdx === 1) {
+                        const c0 = document.querySelector('.pb-card[data-card-index="0"]');
+                        if (c0) c0.querySelectorAll('[data-score-key="' + key + '"]').forEach(function (peer) {
+                            if (document.activeElement !== peer) peer.textContent = val;
+                        });
+                    }
+                }
+                recalcAll(getActivePassRuleState().rule !== 'manual');
+                scheduleSave();
+            });
+        });
+
+        // حقول معدلات الفصول الثلاثة
+        document.querySelectorAll('[data-term-avg]').forEach(function (el) {
+            el.addEventListener('input', function () {
+                const cardIdx = parseInt(el.getAttribute('data-card'), 10) || 0;
+                const dataIdx = (state.sheetMode === 'duplicate') ? 0 : cardIdx;
+                const tk = el.getAttribute('data-term-avg');
+                const val = el.textContent || '';
+                state.cards[dataIdx].termAvgs[tk] = val;
+
+                const scope = (state.sheetMode === 'duplicate') ? document : el.closest('.pb-card');
+                if (scope) {
+                    scope.querySelectorAll('[data-term-avg="' + tk + '"]').forEach(function (peer) {
+                        if (peer !== el && document.activeElement !== peer) peer.textContent = val;
+                    });
+                }
+                recalcAll(getActivePassRuleState().rule !== 'manual');
+                scheduleSave();
+            });
+        });
+
+        // التعديل اليدوي للمعدل العام في وضع الكشف السنوي
+        document.querySelectorAll('[data-annual-avg="1"]').forEach(function (el) {
+            el.addEventListener('input', function () {
+                const cardIdx = parseInt(el.getAttribute('data-card'), 10) || 0;
+                const dataIdx = (state.sheetMode === 'duplicate') ? 0 : cardIdx;
+                const val = el.textContent || '';
+                state.cards[dataIdx].annualAvgOverride = val;
+
+                const scope = (state.sheetMode === 'duplicate') ? document : el.closest('.pb-card');
+                if (scope) {
+                    scope.querySelectorAll('[data-annual-avg="1"]').forEach(function (peer) {
+                        if (peer !== el && document.activeElement !== peer) peer.textContent = val;
+                    });
+                }
+                recalcAll(getActivePassRuleState().rule !== 'manual');
+                scheduleSave();
+            });
+        });
+
+        // حقول الاسم، الرقم المدرسي، الرتبة، الملاحظات
+        document.querySelectorAll('[data-field]').forEach(function (el) {
+            el.addEventListener('input', function () {
+                const cardIdx = parseInt(el.getAttribute('data-card'), 10) || 0;
+                const dataIdx = (state.sheetMode === 'duplicate') ? 0 : cardIdx;
+                const field = el.getAttribute('data-field');
+                const val = el.textContent || '';
+                state.cards[dataIdx][field] = val;
+                if (field === 'notes') {
+                    state.cards[dataIdx].notesManual = true;
+                }
+                const scope = (state.sheetMode === 'duplicate') ? document : el.closest('.pb-card');
+                if (scope) {
+                    scope.querySelectorAll('[data-field="' + field + '"]').forEach(function (peer) {
+                        if (peer !== el && document.activeElement !== peer) peer.textContent = val;
+                    });
+                }
+                if (field === 'notes') {
+                    recalcAll(false);
+                }
+                scheduleSave();
+            });
+        });
+    }
+
+    function renderSheets() {
+        const root = document.getElementById('pb-paper-root');
+        if (!root) return;
+        root.innerHTML =
+            buildCardHtml(0) +
+            '<div class="pb-cut-line" aria-hidden="true"><span>خط القص</span></div>' +
+            buildCardHtml(1);
+        applySealFallbacks();
+        bindCardEvents();
+        recalcAll(false);
+    }
+
+    function syncToolbarValuesFromState() {
+        const levelSel = document.getElementById('pb-level-select');
+        const termSel = document.getElementById('pb-term-select');
+        const modeSel = document.getElementById('pb-sheet-mode-select');
+        if (levelSel) levelSel.value = state.level;
+        if (termSel) termSel.value = state.term;
+        if (modeSel) modeSel.value = state.sheetMode;
+
+        const map = {
+            'pb-shared-dren-ar': 'drenAr',
+            'pb-shared-iden-ar': 'idenAr',
+            'pb-shared-school-ar': 'schoolAr',
+            'pb-shared-dren-fr': 'drenFr',
+            'pb-shared-iden-fr': 'idenFr',
+            'pb-shared-school-fr': 'schoolFr',
+            'pb-shared-year': 'year'
+        };
+        Object.keys(map).forEach(function (id) {
+            const el = document.getElementById(id);
+            if (el) el.value = state.shared[map[id]] || '';
+        });
+
+        const prefs = loadPassRulePrefs();
+        const ruleSel = document.getElementById('bulletin-pass-rule-select');
+        const thInput = document.getElementById('bulletin-pass-threshold-input');
+        if (ruleSel) ruleSel.value = prefs.rule;
+        if (thInput) thInput.value = formatClean(prefs.threshold);
+        updatePassRuleUI();
+    }
+
+    async function exportPortraitPdf() {
+        const paper = document.getElementById('pb-paper-root');
+        if (!paper) return;
+        if (typeof html2pdf !== 'function') {
+            alert('تعذر تحميل محرك PDF حالياً. سيتم فتح طباعة المتصفح A4.');
+            window.print();
+            return;
+        }
+
+        const btn = document.getElementById('pb-btn-pdf');
+        const oldTxt = btn ? btn.textContent : '';
+        if (btn) {
+            btn.disabled = true;
+            btn.textContent = 'جاري تجهيز PDF...';
+        }
+
+        try {
+            if (document.fonts && document.fonts.ready) {
+                await Promise.race([
+                    document.fonts.ready,
+                    new Promise(function (resolve) { setTimeout(resolve, 1500); })
+                ]);
+            }
+        } catch (e) {}
+
+        document.body.classList.add('is-exporting-pdf');
+        paper.classList.add('is-exporting-pdf');
+
+        const fileName = 'كشف_' + state.level + '_' + state.term + '.pdf';
+        const opt = {
+            margin: [5, 5, 5, 5],
+            filename: fileName,
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: {
+                scale: 2,
+                useCORS: true,
+                letterRendering: false,
+                scrollX: 0,
+                scrollY: 0,
+                backgroundColor: '#ffffff',
+                onclone: function (clonedDoc) {
+                    if (clonedDoc.documentElement) {
+                        clonedDoc.documentElement.setAttribute('dir', 'rtl');
+                        clonedDoc.documentElement.style.direction = 'rtl';
+                    }
+                    if (clonedDoc.body) {
+                        clonedDoc.body.style.direction = 'rtl';
+                    }
+                    const clonedPaper = clonedDoc.getElementById('pb-paper-root');
+                    if (clonedPaper) {
+                        clonedPaper.setAttribute('dir', 'rtl');
+                        clonedPaper.style.setProperty('direction', 'rtl', 'important');
+                        clonedPaper.style.setProperty('letter-spacing', '0px', 'important');
+                        clonedPaper.style.setProperty('word-spacing', 'normal', 'important');
+                        clonedPaper.style.setProperty('font-variant-ligatures', 'normal', 'important');
+                        clonedPaper.style.setProperty('font-feature-settings', '"liga" 1, "kern" 1', 'important');
+                        clonedPaper.querySelectorAll('*').forEach(function (node) {
+                            if (!node || !node.style) return;
+                            node.style.setProperty('letter-spacing', '0px', 'important');
+                            node.style.setProperty('word-spacing', 'normal', 'important');
+                            node.style.setProperty('font-variant-ligatures', 'normal', 'important');
+                            node.style.setProperty('font-feature-settings', '"liga" 1, "kern" 1', 'important');
+                            const isLtr = (
+                                node.getAttribute('dir') === 'ltr' ||
+                                (node.classList && (
+                                    node.classList.contains('pb-header-fr') ||
+                                    node.classList.contains('pb-col-fr-name') ||
+                                    node.classList.contains('pb-sum-fr') ||
+                                    node.classList.contains('pb-obs-lbl-fr') ||
+                                    node.classList.contains('pb-fr-inline') ||
+                                    node.classList.contains('pb-year-val') ||
+                                    node.classList.contains('is-rim') ||
+                                    node.classList.contains('pb-score-pair')
+                                ))
+                            );
+                            if (isLtr) {
+                                node.setAttribute('dir', 'ltr');
+                                node.style.setProperty('direction', 'ltr', 'important');
+                                node.style.setProperty('unicode-bidi', 'isolate', 'important');
+                            }
+                        });
+                    }
+                }
+            },
+            jsPDF: {
+                unit: 'mm',
+                format: 'a4',
+                orientation: 'portrait'
+            },
+            pagebreak: {
+                mode: ['css', 'legacy'],
+                avoid: ['.pb-card', '.pb-cut-line', '.pb-summary-split', '.pb-obs-row', '.pb-sign-row']
+            }
+        };
+
+        const cleanup = function () {
+            document.body.classList.remove('is-exporting-pdf');
+            paper.classList.remove('is-exporting-pdf');
+            if (btn) {
+                btn.disabled = false;
+                btn.textContent = oldTxt;
+            }
+        };
+
+        html2pdf().set(opt).from(paper).save().then(cleanup).catch(function () {
+            cleanup();
+            window.print();
+        });
+    }
+
+    function bindToolbarEvents() {
+        const levelSel = document.getElementById('pb-level-select');
+        const termSel = document.getElementById('pb-term-select');
+        const modeSel = document.getElementById('pb-sheet-mode-select');
+        if (levelSel) {
+            levelSel.addEventListener('change', function () {
+                state.level = LEVEL_META[levelSel.value] ? levelSel.value : '1AF';
+                renderSheets();
+                scheduleSave();
+            });
+        }
+        if (termSel) {
+            termSel.addEventListener('change', function () {
+                state.term = TERM_META[termSel.value] ? termSel.value : 't1';
+                renderSheets();
+                scheduleSave();
+            });
+        }
+        if (modeSel) {
+            modeSel.addEventListener('change', function () {
+                state.sheetMode = (modeSel.value === 'two_students') ? 'two_students' : 'duplicate';
+                renderSheets();
+                scheduleSave();
+            });
+        }
+
+        const sharedMap = {
+            'pb-shared-dren-ar': 'drenAr',
+            'pb-shared-iden-ar': 'idenAr',
+            'pb-shared-school-ar': 'schoolAr',
+            'pb-shared-dren-fr': 'drenFr',
+            'pb-shared-iden-fr': 'idenFr',
+            'pb-shared-school-fr': 'schoolFr',
+            'pb-shared-year': 'year'
+        };
+        Object.keys(sharedMap).forEach(function (id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('input', function () {
+                const key = sharedMap[id];
+                state.shared[key] = el.value;
+                syncSharedToDOM(key, el.value, el);
+                scheduleSave();
+            });
+        });
+
+        // أحداث قاعدة النتيجة (محفوظة في nour_exam_pass_rule و nour_exam_pass_threshold)
+        const ruleSel = document.getElementById('bulletin-pass-rule-select');
+        const thInput = document.getElementById('bulletin-pass-threshold-input');
+        if (ruleSel) {
+            ruleSel.addEventListener('change', function () {
+                const next = ALLOWED_PASS_RULES.indexOf(ruleSel.value) !== -1 ? ruleSel.value : 'manual';
+                savePassRulePref(next);
+                state.cards[0].notesManual = false;
+                state.cards[1].notesManual = false;
+                updatePassRuleUI();
+                recalcAll(true);
+                scheduleSave();
+            });
+        }
+        if (thInput) {
+            thInput.addEventListener('input', function () {
+                const parsed = parsePassThreshold(thInput.value);
+                if (parsed !== null) {
+                    savePassThresholdPref(parsed);
+                    state.cards[0].notesManual = false;
+                    state.cards[1].notesManual = false;
+                    recalcAll(true);
+                    scheduleSave();
+                } else {
+                    updatePassRuleUI();
+                }
+            });
+            thInput.addEventListener('blur', function () {
+                const parsed = parsePassThreshold(thInput.value);
+                if (parsed !== null) {
+                    thInput.value = formatClean(parsed);
+                    savePassThresholdPref(parsed);
+                }
+                updatePassRuleUI();
+            });
+        }
+        document.querySelectorAll('.bulletin-preset-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const parsed = parsePassThreshold(btn.getAttribute('data-threshold'));
+                if (parsed === null) return;
+                if (thInput) thInput.value = formatClean(parsed);
+                savePassThresholdPref(parsed);
+                if (ruleSel && ruleSel.value !== 'threshold') {
+                    ruleSel.value = 'threshold';
+                    savePassRulePref('threshold');
+                }
+                state.cards[0].notesManual = false;
+                state.cards[1].notesManual = false;
+                updatePassRuleUI();
+                recalcAll(true);
+                scheduleSave();
+            });
+        });
+
+        // زر تفريغ بيانات التلميذ(ين) دون المساس ببيانات المدرسة أو العتبة
+        const clearBtn = document.getElementById('pb-btn-clear-students');
+        if (clearBtn) {
+            clearBtn.addEventListener('click', function () {
+                if (!confirm('هل تريد تفريغ بيانات التلميذ(ين) فقط مع الإبقاء على بيانات المدرسة وعتبة النجاح؟')) return;
+                state.cards = [makeEmptyCard(), makeEmptyCard()];
+                renderSheets();
+                saveDraft(true);
+            });
+        }
+
+        const printBtn = document.getElementById('pb-btn-print');
+        if (printBtn) {
+            printBtn.addEventListener('click', function () { window.print(); });
+        }
+
+        const pdfBtn = document.getElementById('pb-btn-pdf');
+        if (pdfBtn) {
+            pdfBtn.addEventListener('click', exportPortraitPdf);
+        }
+    }
+
+    loadDraft();
+    syncToolbarValuesFromState();
+    bindToolbarEvents();
+    renderSheets();
+})();
+<\/script>
+</body>
+</html>`);
+            editWindow.document.close();
+        }
+
         // توليد استمارات حقيبة المدرس
         function generateAndPrintDoc(docId, docTitle) {
             if (docId === 's_grades_landscape') {
                 openSecondaryGradesSheet(docTitle);
+                return;
+            }
+            if (docId === 'p_bulletin') {
+                openPrimaryOfficialBulletinSheet(docTitle);
                 return;
             }
             const editWindow = window.open('', '_blank');
@@ -7816,95 +10023,6 @@
                         ${NOUR_COPYRIGHT_FOOTER}
                     </div>
                 `;
-            } else if (docId === 'p_bulletin') {
-                customHeaderHtml = `
-                    <div style="border: 2px solid #111; padding: 14px; margin-bottom: 12px; border-radius: 6px;">
-                        ${buildOfficialPrimaryHeader(false)}
-                        <div style="text-align: center; margin: 6px 0;">
-                            <h2 contenteditable="true" style="margin: 0; font-size: 18px; font-weight: 800; background: #f1f5f9; display: inline-block; padding: 4px 25px; border: 1.5px solid #111; border-radius: 6px;">كشف الامتحان الفصلي</h2>
-                        </div>
-                        <div style="display: flex; justify-content: space-between; padding-top: 10px; font-size: 13px; font-weight: bold; border-top: 1.5px solid #111;">
-                            <div>الاسم الكامل: <span contenteditable="true" style="display: inline-block; min-width: 160px; border-bottom: 1px dotted #333;">....................................</span></div>
-                            <div>رقم النداء: <span contenteditable="true" style="display: inline-block; min-width: 50px; border-bottom: 1px dotted #333; text-align: center;">.......</span></div>
-                            <div>الرقم المدرسي: <span contenteditable="true" style="display: inline-block; min-width: 110px; border-bottom: 1px dotted #333;">....................</span></div>
-                        </div>
-                    </div>
-                `;
-
-                const primarySubjects = [
-                    { ar: 'التربية الإسلامية', fr: 'Education Islamique', max: '30', note: '' },
-                    { ar: 'اللغة العربية', fr: 'Langue arabe', max: '50', note: '' },
-                    { ar: 'الرياضيات', fr: 'Mathématiques', max: '40', note: '' },
-                    { ar: 'التربية المدنية', fr: 'Education Civique', max: '10', note: '' },
-                    { ar: 'التربية الفنية', fr: 'Education Technique', max: '10', note: '' },
-                    { ar: 'الفرنسية', fr: 'Français', max: '30', note: '' },
-                    { ar: 'التاريخ والجغرافيا', fr: 'Histoire Géographie', max: '10', note: '' },
-                    { ar: 'العلوم الطبيعية', fr: 'Sciences Naturelles', max: '10', note: '' },
-                    { ar: 'الرياضة البدنية', fr: 'Education Sportive', max: '10', note: '' }
-                ];
-
-                const primaryTotalMax = primarySubjects.reduce((acc, s) => acc + (parseFloat(s.max) || 0), 0);
-
-                tableContent = `
-                    <div style="display: flex; border: 1.5px solid #111;">
-                        <table id="printable-table" class="bulletin-auto-calc-table" data-total-max="${primaryTotalMax}" style="width: 75%; border-collapse: collapse; font-size: 12.5px;">
-                            <thead>
-                                <tr style="background: #d1d5db;">
-                                    <th style="border: 1px solid #111; padding: 7px;">المادة</th>
-                                    <th style="border: 1px solid #111; padding: 7px; width: 140px; text-align: center;">النقاط</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${primarySubjects.map(sub => `
-                                    <tr>
-                                        <td style="border: 1px solid #111; padding: 6px 10px; font-weight: bold;">
-                                            ${sub.ar} - <span style="font-size: 11px; color: #475569;">${sub.fr}</span>
-                                        </td>
-                                        <td class="bulletin-score-cell" style="border: 1px solid #111; padding: 6px; text-align: center; font-weight: bold; font-size: 13px;">
-                                            <span dir="ltr" style="display: inline-flex; align-items: center; justify-content: center; gap: 4px;">
-                                                <span contenteditable="true" class="bulletin-score-input" data-max="${sub.max}" data-subject="${sub.ar}" inputmode="decimal" aria-label="نقطة ${sub.ar} من ${sub.max}"></span>
-                                                <span class="bulletin-score-sep" style="color: #334155;">/ ${sub.max}</span>
-                                            </span>
-                                        </td>
-                                    </tr>
-                                `).join('')}
-                                <tr style="background: #f8fafc; font-weight: 800;">
-                                    <td style="border: 1px solid #111; padding: 7px 10px;">مجموع النقاط</td>
-                                    <td class="bulletin-total-cell" style="border: 1px solid #111; padding: 7px; text-align: center;">
-                                        <span dir="ltr" style="display: inline-flex; align-items: center; justify-content: center; gap: 4px;">
-                                            <span contenteditable="true" class="bulletin-total-output" aria-label="مجموع النقاط"></span>
-                                            <span style="color: #334155;">/ ${primaryTotalMax}</span>
-                                        </span>
-                                    </td>
-                                </tr>
-                                <tr style="background: #f8fafc; font-weight: 800;">
-                                    <td style="border: 1px solid #111; padding: 7px 10px;">معدل الفصل</td>
-                                    <td class="bulletin-avg-cell" style="border: 1px solid #111; padding: 7px; text-align: center; color: #0b4824; font-size: 14px;">
-                                        <span dir="ltr" style="display: inline-flex; align-items: center; justify-content: center; gap: 4px;">
-                                            <span contenteditable="true" class="bulletin-avg-output" aria-label="معدل الفصل من 20"></span>
-                                            <span style="color: #0b4824;">/ 20</span>
-                                        </span>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td style="border: 1px solid #111; padding: 6px 10px; font-weight: bold;">النتيجة</td>
-                                    <td contenteditable="true" class="bulletin-result-output" style="border: 1px solid #111; padding: 6px; text-align: center; font-weight: bold;"></td>
-                                </tr>
-                                <tr>
-                                    <td style="border: 1px solid #111; padding: 6px 10px; font-weight: bold;">الرتبة في القسم</td>
-                                    <td contenteditable="true" style="border: 1px solid #111; padding: 6px; text-align: center; font-weight: bold;"></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <div style="width: 25%; border-right: 1.5px solid #111; display: flex; flex-direction: column;">
-                            <div style="background: #d1d5db; border-bottom: 1px solid #111; padding: 7px; text-align: center; font-weight: bold; font-size: 12px;">الملاحظات والقرار</div>
-                            <div contenteditable="true" style="flex: 1; padding: 15px; font-weight: bold; font-size: 14px; text-align: center; display: flex; align-items: center; justify-content: center;"></div>
-                        </div>
-                    </div>
-                    <div class="bulletin-calc-warning no-print" role="alert" aria-live="polite"></div>
-                `;
-                customFooterHtml = buildOfficialPrimarySignFooter(false) + NOUR_COPYRIGHT_FOOTER;
-
             } else if (docId === 'p1') {
                 // لائحة تلاميذ القسم التفصيلية (124 تلميذ)
                 customHeaderHtml = `
@@ -8710,26 +10828,6 @@
                             <button class="action-btn btn-print" onclick="window.print()">🖨️ طباعة ملونة A4 / PDF</button>
                             <button class="action-btn btn-clear" onclick="clearData()">🗑️ تفريغ</button>
                         </div>
-                        ${docId === 'p_bulletin' ? `
-                        <div class="bulletin-rule-toolbar no-print" data-html2pdf-ignore="true" role="group" aria-label="إعداد قاعدة النتيجة">
-                            <label for="bulletin-pass-rule-select" class="bulletin-rule-label">قاعدة النتيجة:</label>
-                            <select id="bulletin-pass-rule-select" class="bulletin-rule-select">
-                                <option value="manual">يدوي (يحدّده المعلم)</option>
-                                <option value="auto_pass">الكل ناجح (سنة أولى / قسمين)</option>
-                                <option value="threshold">حسب عتبة النجاح</option>
-                            </select>
-                            <div id="bulletin-threshold-wrap" class="bulletin-threshold-wrap" style="display: none;">
-                                <label for="bulletin-pass-threshold-input" class="bulletin-rule-label">العتبة:</label>
-                                <input id="bulletin-pass-threshold-input" type="text" inputmode="decimal" min="0" max="20" step="0.25" value="8" placeholder="8" class="bulletin-threshold-input" aria-label="عتبة النجاح من 20">
-                                <div class="bulletin-threshold-presets" role="group" aria-label="عتبات سريعة">
-                                    <button type="button" class="bulletin-preset-btn" data-threshold="8">8</button>
-                                    <button type="button" class="bulletin-preset-btn" data-threshold="9">9</button>
-                                    <button type="button" class="bulletin-preset-btn" data-threshold="9.5">9.5</button>
-                                    <button type="button" class="bulletin-preset-btn" data-threshold="10">10</button>
-                                </div>
-                            </div>
-                        </div>
-                        ` : ''}
                     </div>
 
                     <div class="paper-container" id="printable-content">
