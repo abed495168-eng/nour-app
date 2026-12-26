@@ -10598,11 +10598,160 @@
             width: 100%;
         }
 
+        /* شريط التحكم المبسط الدائم أعلى الجدول والشريط السريع أسفله (مخفيان في الطباعة وPDF) */
+        .gm-quick-row-bar {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            direction: rtl;
+        }
+        .gm-stepper-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: nowrap;
+        }
+        .gm-stepper-btn {
+            min-width: 44px;
+            min-height: 44px;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1;
+            border-radius: 8px;
+            border: 1.5px solid #94a3b8;
+            background: #ffffff;
+            color: #0f172a;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: inherit;
+        }
+        .gm-stepper-btn.is-plus {
+            border-color: #166534;
+            background: #f0fdf4;
+            color: #166534;
+        }
+        .gm-stepper-btn.is-minus {
+            border-color: #b91c1c;
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+        .gm-stepper-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        .gm-stepper-input {
+            width: 68px;
+            min-height: 44px;
+            height: 44px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 800;
+            border: 1.5px solid #94a3b8;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #0f172a;
+            font-family: inherit;
+            direction: ltr;
+        }
+        .gm-touch-btn {
+            min-height: 44px;
+            padding: 0 12px;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #0f172a;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+        .gm-touch-btn.is-add {
+            border-color: #166534;
+            background: #f0fdf4;
+            color: #166534;
+        }
+        .gm-touch-btn.is-del {
+            border-color: #b91c1c;
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+        .gm-touch-btn.is-trim {
+            border-color: #1e40af;
+            background: #eff6ff;
+            color: #1e3a8a;
+        }
+        .gm-touch-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        .gm-quick-hint {
+            width: 100%;
+            font-size: 11.5px;
+            color: #475569;
+            line-height: 1.5;
+        }
+        .gm-bottom-row-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 10px 0 12px;
+            padding: 8px;
+            background: #f8fafc;
+            border: 1px dashed #94a3b8;
+            border-radius: 10px;
+            direction: rtl;
+        }
+        .gm-toast {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0f172a;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+            max-width: 92vw;
+            text-align: center;
+        }
+        .gm-toast.is-show {
+            opacity: 1;
+        }
+
         /* وضع التصدير عبر html2pdf */
         body.is-exporting-pdf .gm-toolbar,
         body.is-exporting-pdf .gm-warning-banner,
-        body.is-exporting-pdf .gm-scroll-hint {
+        body.is-exporting-pdf .gm-scroll-hint,
+        body.is-exporting-pdf .gm-quick-row-bar,
+        body.is-exporting-pdf .gm-bottom-row-bar,
+        body.is-exporting-pdf .gm-toast {
             display: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
         }
         body.is-exporting-pdf .gm-paper-scroll {
             overflow: visible !important;
@@ -10688,10 +10837,15 @@
             .gm-toolbar,
             .gm-warning-banner,
             .gm-scroll-hint,
+            .gm-quick-row-bar,
+            .gm-bottom-row-bar,
+            .gm-toast,
             .gm-col-gender,
             .gm-col-gender-col,
             .no-print {
                 display: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
             }
             .gm-paper-scroll {
                 overflow: visible !important;
@@ -10760,7 +10914,7 @@
         <div class="gm-toolbar-row">
             <div class="gm-toolbar-group">
                 <span class="gm-toolbar-title">مذكرة رفع درجات امتحان الفصل</span>
-                <span id="gm-mode-pill" class="gm-mode-pill">الصفحة الأولى (60 صفاً)</span>
+                <span id="gm-mode-pill" class="gm-mode-pill">الصفحة الأولى (100 صفاً)</span>
                 <span id="gm-save-pill" class="gm-save-pill">الحفظ التلقائي مفعل</span>
             </div>
             <div class="gm-toolbar-group">
@@ -10807,13 +10961,14 @@
                 <div class="gm-toolbar-group">
                     <div class="gm-row-combo">
                         <label for="gm-row-count-input" class="gm-ctrl-label">عدد الصفوف:</label>
-                        <input id="gm-row-count-input" type="number" min="1" max="150" value="60" class="gm-ctrl-input">
+                        <input id="gm-row-count-input" type="number" min="1" max="150" value="100" class="gm-ctrl-input">
                         <button type="button" id="gm-btn-apply-count" class="gm-btn gm-btn-apply">تطبيق</button>
                     </div>
                     <button type="button" class="gm-btn gm-btn-quick" data-quick-rows="40">40</button>
-                    <button type="button" class="gm-btn gm-btn-quick is-active" data-quick-rows="60">60</button>
+                    <button type="button" class="gm-btn gm-btn-quick" data-quick-rows="60">60</button>
                     <button type="button" class="gm-btn gm-btn-quick" data-quick-rows="80">80</button>
-                    <button type="button" class="gm-btn gm-btn-quick" data-quick-rows="100">100</button>
+                    <button type="button" class="gm-btn gm-btn-quick is-active" data-quick-rows="100">100</button>
+                    <button type="button" class="gm-btn gm-btn-quick" data-quick-rows="120">120</button>
                 </div>
 
                 <div class="gm-toolbar-group">
@@ -10860,6 +11015,20 @@
     </div>
 
     <div id="gm-warning-banner" class="gm-warning-banner no-print" data-html2pdf-ignore="true" role="alert" aria-live="polite"></div>
+
+    <!-- شريط التحكم السريع الدائم أعلى الجدول (خارج لوحة الخيارات المطوية ومخفي عند الطباعة وPDF) -->
+    <div id="gm-quick-row-bar" class="gm-quick-row-bar no-print" data-html2pdf-ignore="true" role="region" aria-label="التحكم السريع بعدد صفوف التلاميذ">
+        <div class="gm-stepper-group">
+            <label for="gm-top-count-input" class="gm-ctrl-label" style="white-space: nowrap;">عدد التلاميذ:</label>
+            <button type="button" id="gm-top-btn-dec" class="gm-stepper-btn is-minus" aria-label="حذف آخر صف">−</button>
+            <input id="gm-top-count-input" type="number" inputmode="numeric" min="1" max="150" value="100" class="gm-stepper-input" aria-label="عدد صفوف التلاميذ">
+            <button type="button" id="gm-top-btn-inc" class="gm-stepper-btn is-plus" aria-label="إضافة صف جديد">+</button>
+        </div>
+        <button type="button" id="gm-top-btn-add5" class="gm-touch-btn is-add">+ إضافة 5</button>
+        <button type="button" id="gm-top-btn-trim" class="gm-touch-btn is-trim">حذف الصفوف الفارغة الزائدة</button>
+        <div class="gm-quick-hint">لمبتدئي الهاتف: اضغط (+) لإضافة صف، أو (−) لحذف آخر صف، أو «حذف الصفوف الفارغة الزائدة» لتقليص الجدول حسب عدد تلاميذك.</div>
+    </div>
+
     <div class="gm-scroll-hint no-print" data-html2pdf-ignore="true">اسحب أفقياً لعرض كامل اللائحة ←→</div>
 
     <div class="gm-paper-scroll">
@@ -10916,6 +11085,13 @@
                 <tbody id="gm-tbody"></tbody>
             </table>
 
+            <!-- شريط سريع إضافي أسفل آخر صف في الجدول مباشرةً (خارج وسم table ومخفي عند الطباعة وPDF) -->
+            <div id="gm-bottom-row-bar" class="gm-bottom-row-bar no-print" data-html2pdf-ignore="true" role="region" aria-label="أزرار سريعة أسفل الجدول">
+                <button type="button" id="gm-bot-btn-add1" class="gm-touch-btn is-add">+ إضافة صف (101)</button>
+                <button type="button" id="gm-bot-btn-del1" class="gm-touch-btn is-del">− حذف آخر صف</button>
+                <button type="button" id="gm-bot-btn-trim" class="gm-touch-btn is-trim">حذف الصفوف الفارغة الزائدة</button>
+            </div>
+
             <!-- جدول الإحصائيات الختامي والتوقيعات (في نهاية آخر صفحة فقط) -->
             <div class="gm-footer-block">
                 <table class="gm-stats-table">
@@ -10958,10 +11134,12 @@
     </div>
 </div>
 
+<div id="gm-toast" class="gm-toast no-print" data-html2pdf-ignore="true" role="status" aria-live="polite"></div>
+
 <script>
 (function () {
     const DRAFT_KEY = 'nour_prim_memo_draft';
-    const MAIN_DEFAULT_ROWS = 60;
+    const MAIN_DEFAULT_ROWS = 100;
     const MAIN_MAX_ROWS = 150;
     const CONT_DEFAULT_ROWS = 45;
     const CONT_MAX_ROWS = 100;
@@ -11044,6 +11222,7 @@
         isContinuation: false,
         mainRowCount: MAIN_DEFAULT_ROWS,
         contRowCount: CONT_DEFAULT_ROWS,
+        rowCountDefaultV2: true,
         passRule: 'manual',
         passThreshold: 8,
         header: { wilaya: '', iden: '', school: '', className: '', year: '' },
@@ -11054,6 +11233,8 @@
 
     let statsTimer = null;
     let saveTimer = null;
+    let toastTimer = null;
+    let shouldPersistMigration = false;
 
     function escapeHtml(str) {
         return String(str == null ? '' : str)
@@ -11427,6 +11608,7 @@
                 isContinuation: state.isContinuation,
                 mainRowCount: state.mainRowCount,
                 contRowCount: state.contRowCount,
+                rowCountDefaultV2: true,
                 passRule: state.passRule,
                 passThreshold: state.passThreshold,
                 header: state.header,
@@ -11455,6 +11637,36 @@
         const pill = document.getElementById('gm-save-pill');
         if (pill && !pill.classList.contains('is-warn')) pill.textContent = 'جاري الحفظ...';
         saveTimer = setTimeout(saveDraftNow, 350);
+    }
+
+    function savedRowHasData(r) {
+        if (!r || typeof r !== 'object') return false;
+        if ((r.name && String(r.name).trim()) ||
+            (r.rim && String(r.rim).trim()) ||
+            (r.gender && String(r.gender).trim()) ||
+            (r.total && String(r.total).trim()) ||
+            (r.avg && String(r.avg).trim()) ||
+            (r.rank && String(r.rank).trim()) ||
+            (r.notes && String(r.notes).trim())) {
+            return true;
+        }
+        if (r.scores && typeof r.scores === 'object') {
+            return Object.keys(r.scores).some(function (k) {
+                return r.scores[k] !== undefined && r.scores[k] !== null && String(r.scores[k]).trim() !== '';
+            });
+        }
+        return false;
+    }
+
+    function showToast(msg) {
+        const el = document.getElementById('gm-toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+            el.classList.remove('is-show');
+        }, 2500);
     }
 
     function loadDraft() {
@@ -11488,6 +11700,16 @@
                 });
             }
             if (Array.isArray(parsed.rows)) state.savedRows = parsed.rows;
+
+            // ترقية آمنة للمسودات الفارغة السابقة إلى 100 صف لمرة واحدة فقط
+            if (!parsed.rowCountDefaultV2) {
+                const hasAnyStudentData = state.savedRows.some(savedRowHasData);
+                if (!hasAnyStudentData && state.mainRowCount < MAIN_DEFAULT_ROWS) {
+                    state.mainRowCount = MAIN_DEFAULT_ROWS;
+                }
+                state.rowCountDefaultV2 = true;
+                shouldPersistMigration = true;
+            }
         } catch (err) {}
     }
 
@@ -11508,6 +11730,31 @@
         if (countInput) {
             countInput.max = String(max);
             countInput.value = String(count);
+        }
+
+        const topCountInput = document.getElementById('gm-top-count-input');
+        if (topCountInput) {
+            topCountInput.max = String(max);
+            topCountInput.value = String(count);
+        }
+
+        const topDec = document.getElementById('gm-top-btn-dec');
+        const botDel = document.getElementById('gm-bot-btn-del1');
+        const del1Panel = document.getElementById('gm-btn-del-1');
+        if (topDec) topDec.disabled = (count <= 1);
+        if (botDel) botDel.disabled = (count <= 1);
+        if (del1Panel) del1Panel.disabled = (count <= 1);
+
+        const topInc = document.getElementById('gm-top-btn-inc');
+        const topAdd5 = document.getElementById('gm-top-btn-add5');
+        const botAdd1 = document.getElementById('gm-bot-btn-add1');
+        if (topInc) topInc.disabled = (count >= max);
+        if (topAdd5) topAdd5.disabled = (count >= max);
+        if (botAdd1) {
+            botAdd1.disabled = (count >= max);
+            botAdd1.textContent = count < max
+                ? ('+ إضافة صف (' + (count + 1) + ')')
+                : ('الحد الأقصى (' + max + ')');
         }
 
         const contBtn = document.getElementById('gm-btn-toggle-cont');
@@ -11608,24 +11855,29 @@
         recalcAllRows(false);
     }
 
-    function applyRowCount(requested, skipConfirm) {
-        const parsed = parseInt(requested, 10);
-        if (!isFinite(parsed) || parsed < 1) return;
+    function applyRowCount(requested, skipConfirm, options) {
+        const parsed = parseInt(normalizeNumberInput(requested), 10);
+        if (!isFinite(parsed) || parsed < 1) {
+            updateStatusUI();
+            return;
+        }
         const max = getActiveMaxRows();
         const nextCount = Math.max(1, Math.min(max, parsed));
         const tbody = document.getElementById('gm-tbody');
         if (!tbody) return;
         const rows = Array.from(tbody.querySelectorAll('tr'));
+        const prevCount = rows.length;
+        if (nextCount === prevCount) {
+            updateStatusUI();
+            return;
+        }
 
-        if (!skipConfirm && nextCount < rows.length) {
-            let hasFilled = false;
-            for (let i = nextCount; i < rows.length; i++) {
-                if (rowHasData(rows[i])) {
-                    hasFilled = true;
-                    break;
-                }
+        if (!skipConfirm && nextCount < prevCount) {
+            let filledCount = 0;
+            for (let i = nextCount; i < prevCount; i++) {
+                if (rowHasData(rows[i])) filledCount++;
             }
-            if (hasFilled && !confirm('تحتوي الصفوف التي سيتم حذفها على بيانات. هل تريد المتابعة وحذفها؟')) {
+            if (filledCount > 0 && !confirm('سيؤدي تقليص الجدول إلى ' + nextCount + ' صفاً إلى حذف بيانات ' + filledCount + ' صفوف معبأة. هل تريد المتابعة؟')) {
                 updateStatusUI();
                 return;
             }
@@ -11633,20 +11885,80 @@
 
         setActiveRowCount(nextCount);
         const subjects = LEVEL_SUBJECTS[state.level] || LEVEL_SUBJECTS['1AF'];
-        if (nextCount > rows.length) {
+        if (nextCount > prevCount) {
             const frag = document.createDocumentFragment();
-            for (let i = rows.length; i < nextCount; i++) {
+            for (let i = prevCount; i < nextCount; i++) {
                 frag.appendChild(createRowElement(i, subjects, null));
             }
             tbody.appendChild(frag);
-        } else if (nextCount < rows.length) {
-            for (let i = rows.length - 1; i >= nextCount; i--) {
+        } else if (nextCount < prevCount) {
+            for (let i = prevCount - 1; i >= nextCount; i--) {
                 tbody.removeChild(rows[i]);
             }
         }
         updateStatusUI();
         scheduleStatsUpdate();
         scheduleDraftSave();
+
+        if (!options || !options.silent) {
+            const delta = nextCount - prevCount;
+            if (delta === 1) {
+                showToast('تمت إضافة صف — العدد الآن ' + nextCount);
+            } else if (delta > 1) {
+                showToast('تمت إضافة ' + delta + ' صفوف — العدد الآن ' + nextCount);
+            } else if (delta === -1) {
+                showToast('تم حذف آخر صف — العدد الآن ' + nextCount);
+            } else if (delta < -1) {
+                showToast('تم تقليص الجدول — العدد الآن ' + nextCount);
+            }
+        }
+    }
+
+    function removeLastRowSafe() {
+        const tbody = document.getElementById('gm-tbody');
+        if (!tbody) return;
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+        if (rows.length <= 1) {
+            showToast('لا يمكن تقليص الجدول لأقل من صف واحد');
+            return;
+        }
+        const lastIdx = rows.length;
+        const lastRow = rows[rows.length - 1];
+        if (rowHasData(lastRow)) {
+            if (!confirm('الصف رقم ' + lastIdx + ' يحتوي على بيانات. هل تريد حذفه؟')) {
+                return;
+            }
+        }
+        applyRowCount(rows.length - 1, true, { silent: true });
+        showToast('تم حذف آخر صف (رقم ' + lastIdx + ') — العدد الآن ' + (rows.length - 1));
+    }
+
+    function trimTrailingEmptyRows() {
+        const tbody = document.getElementById('gm-tbody');
+        if (!tbody) return;
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+        let lastFilledIdx = -1;
+        for (let i = rows.length - 1; i >= 0; i--) {
+            if (rowHasData(rows[i])) {
+                lastFilledIdx = i;
+                break;
+            }
+        }
+        if (lastFilledIdx === -1) {
+            showToast('جميع الصفوف فارغة — استخدم زر (−) أو اكتب العدد المطلوب مباشرةً لتفادي تفريغ الجدول');
+            return;
+        }
+        const keepCount = lastFilledIdx + 1;
+        const emptyTail = rows.length - keepCount;
+        if (emptyTail <= 0) {
+            showToast('لا توجد صفوف فارغة زائدة في أسفل الجدول');
+            return;
+        }
+        if (!confirm('سيتم حذف ' + emptyTail + ' صفاً فارغاً في أسفل الجدول والإبقاء على ' + keepCount + ' صفاً. هل تريد المتابعة؟')) {
+            return;
+        }
+        applyRowCount(keepCount, true, { silent: true });
+        showToast('تم حذف ' + emptyTail + ' صفاً فارغاً — العدد الآن ' + keepCount);
     }
 
     function calculateRanks() {
@@ -11787,7 +12099,7 @@
                         clonedPaper.style.setProperty('word-spacing', 'normal', 'important');
                         clonedPaper.style.setProperty('font-variant-ligatures', 'normal', 'important');
                         clonedPaper.style.setProperty('font-feature-settings', '"liga" 1, "kern" 1', 'important');
-                        clonedPaper.querySelectorAll('.gm-col-gender, .gm-col-gender-col').forEach(function (g) {
+                        clonedPaper.querySelectorAll('.gm-col-gender, .gm-col-gender-col, .gm-quick-row-bar, .gm-bottom-row-bar, .gm-toast').forEach(function (g) {
                             g.parentNode && g.parentNode.removeChild(g);
                         });
                         clonedPaper.querySelectorAll('*').forEach(function (node) {
@@ -12051,10 +12363,34 @@
         const add10Btn = document.getElementById('gm-btn-add-10');
         if (add10Btn) add10Btn.addEventListener('click', function () { applyRowCount(getActiveRowCount() + 10, false); });
         const del1Btn = document.getElementById('gm-btn-del-1');
-        if (del1Btn) del1Btn.addEventListener('click', function () {
-            if (getActiveRowCount() <= 1) return;
-            applyRowCount(getActiveRowCount() - 1, false);
-        });
+        if (del1Btn) del1Btn.addEventListener('click', removeLastRowSafe);
+
+        // أزرار الشريط المبسط الدائم أعلى الجدول والشريط السريع أسفله
+        const topDecBtn = document.getElementById('gm-top-btn-dec');
+        const topIncBtn = document.getElementById('gm-top-btn-inc');
+        const topCountInput = document.getElementById('gm-top-count-input');
+        const topAdd5Btn = document.getElementById('gm-top-btn-add5');
+        const topTrimBtn = document.getElementById('gm-top-btn-trim');
+        const botAdd1Btn = document.getElementById('gm-bot-btn-add1');
+        const botDel1Btn = document.getElementById('gm-bot-btn-del1');
+        const botTrimBtn = document.getElementById('gm-bot-btn-trim');
+
+        if (topDecBtn) topDecBtn.addEventListener('click', removeLastRowSafe);
+        if (topIncBtn) topIncBtn.addEventListener('click', function () { applyRowCount(getActiveRowCount() + 1, false); });
+        if (topAdd5Btn) topAdd5Btn.addEventListener('click', function () { applyRowCount(getActiveRowCount() + 5, false); });
+        if (topTrimBtn) topTrimBtn.addEventListener('click', trimTrailingEmptyRows);
+        if (topCountInput) {
+            topCountInput.addEventListener('change', function () { applyRowCount(topCountInput.value, false); });
+            topCountInput.addEventListener('keydown', function (ev) {
+                if (ev.key === 'Enter') {
+                    ev.preventDefault();
+                    applyRowCount(topCountInput.value, false);
+                }
+            });
+        }
+        if (botAdd1Btn) botAdd1Btn.addEventListener('click', function () { applyRowCount(getActiveRowCount() + 1, false); });
+        if (botDel1Btn) botDel1Btn.addEventListener('click', removeLastRowSafe);
+        if (botTrimBtn) botTrimBtn.addEventListener('click', trimTrailingEmptyRows);
 
         const contBtn = document.getElementById('gm-btn-toggle-cont');
         if (contBtn) {
@@ -12116,6 +12452,7 @@
     bindSealFallback();
     bindEvents();
     renderTable(state.savedRows);
+    if (shouldPersistMigration) saveDraftNow();
 })();
 <\/script>
 </body>
