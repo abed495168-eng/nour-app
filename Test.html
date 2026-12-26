@@ -11202,10 +11202,7 @@
     const LEVEL_SUBJECTS = {
         '1AF': [
             { key: 'isl', label: 'التربية الإسلامية', max: 40, fr: false },
-            { key: 'read', label: 'القراءة', max: 30, fr: false },
-            { key: 'expr', label: 'التعبير', max: 20, fr: false },
-            { key: 'write', label: 'الكتابة', max: 20, fr: false },
-            { key: 'chant', label: 'الأناشيد والمحفوظات', max: 10, fr: false },
+            { key: 'arb', label: 'اللغة العربية', max: 80, fr: false },
             { key: 'math', label: 'الرياضيات', max: 40, fr: false },
             { key: 'civ', label: 'الإيقاظ والسلوك المدني', max: 15, fr: false },
             { key: 'craft', label: 'الأعمال اليدوية والرسم', max: 15, fr: false },
@@ -11277,6 +11274,7 @@
         mainRowCount: MAIN_DEFAULT_ROWS,
         contRowCount: CONT_DEFAULT_ROWS,
         rowCountDefaultV2: true,
+        arabicMergedV1: true,
         passRule: 'manual',
         passThreshold: 8,
         header: { wilaya: '', iden: '', school: '', className: '', year: '' },
@@ -11663,6 +11661,7 @@
                 mainRowCount: state.mainRowCount,
                 contRowCount: state.contRowCount,
                 rowCountDefaultV2: true,
+                arabicMergedV1: true,
                 passRule: state.passRule,
                 passThreshold: state.passThreshold,
                 header: state.header,
@@ -11762,6 +11761,38 @@
                     state.mainRowCount = MAIN_DEFAULT_ROWS;
                 }
                 state.rowCountDefaultV2 = true;
+                shouldPersistMigration = true;
+            }
+
+            // ترحيل آمن لفروع اللغة العربية القديمة في 1AF (read/expr/write/chant) إلى عمود واحد arb (80)
+            if (!parsed.arabicMergedV1) {
+                const legacyArabicKeys = ['read', 'expr', 'write', 'chant'];
+                state.savedRows.forEach(function (r) {
+                    if (!r || typeof r !== 'object' || !r.scores || typeof r.scores !== 'object') return;
+                    let hasLegacyKey = false;
+                    let hasNumericLegacy = false;
+                    let sum = 0;
+                    legacyArabicKeys.forEach(function (k) {
+                        if (Object.prototype.hasOwnProperty.call(r.scores, k)) {
+                            hasLegacyKey = true;
+                            const p = parseScore(r.scores[k], null);
+                            if (p.state === 'valid' && isFinite(p.value) && p.value >= 0) {
+                                sum += p.value;
+                                hasNumericLegacy = true;
+                            }
+                            delete r.scores[k];
+                        }
+                    });
+                    if (hasLegacyKey && hasNumericLegacy) {
+                        const existingArb = parseScore(r.scores.arb, null);
+                        if (existingArb.state === 'valid' && isFinite(existingArb.value) && existingArb.value >= 0) {
+                            sum += existingArb.value;
+                        }
+                        const clamped = Math.max(0, Math.min(80, Math.round(sum * 100) / 100));
+                        r.scores.arb = formatClean(clamped);
+                    }
+                });
+                state.arabicMergedV1 = true;
                 shouldPersistMigration = true;
             }
         } catch (err) {}
@@ -11872,10 +11903,12 @@
         if (!colgroup || !thead || !tbody) return;
 
         // توزيع عروض الأعمدة بدقة (عمود الجنس للشاشة فقط لا يؤثر على الطباعة)
-        const fixedSum = 4.5 + 21.5 + 10.5 + 6.5 + 6.5 + 5 + 9.5; // 64%
+        // عند تقليص المواد إلى 6 في السنة الأولى يتسع عمود الاسم الكامل وتتسع خانات الدرجات معاً
+        const nameW = subjects.length <= 6 ? 24.5 : 21.5;
+        const fixedSum = 4.5 + nameW + 10.5 + 6.5 + 6.5 + 5 + 9.5;
         const subWidth = (100 - fixedSum) / subjects.length;
 
-        let colsHtml = '<col style="width:4.5%;"><col style="width:21.5%;"><col class="gm-col-gender-col" data-html2pdf-ignore="true" style="width:28px;"><col style="width:10.5%;">';
+        let colsHtml = '<col style="width:4.5%;"><col style="width:' + nameW + '%;"><col class="gm-col-gender-col" data-html2pdf-ignore="true" style="width:28px;"><col style="width:10.5%;">';
         subjects.forEach(function () {
             colsHtml += '<col style="width:' + subWidth.toFixed(2) + '%;">';
         });
